@@ -1,0 +1,39 @@
+\Hint{methods-1:Q1}{Use the product rule in part (a). For part (b), split the fraction into a linear term and a reciprocal term before differentiating.}
+\Hint{methods-1:Q2}{Integrate both terms and retain a constant. Use the given function value only after integrating.}
+\Hint{methods-2:B1}{Use the factored form throughout. Analyse the intercept at zero as a one-variable function of the parameter. Then compare the three roots pairwise, checking their signs where required.}
+
+\Worked{methods-1:Q1}{Two derivative strategies}{
+\begin{enumerate}
+\item[(a)] Differentiate each factor in turn:
+\[
+  \frac{d}{dx}\bigl[e^x(x-1)^2\bigr]
+  =e^x(x-1)^2+2e^x(x-1)=\boxed{e^x(x-1)(x+1)}.
+\]
+\item[(b)] For $x\ne0$, write $f(x)=x/2-4x^{-1}$. Thus
+$f'(x)=1/2+4x^{-2}$ and
+$f'(3)=1/2+4/9=\boxed{17/18}$.
+\end{enumerate}
+\BankCheck The negative exponent changes the sign of the reciprocal term's derivative.
+}
+
+\Worked{methods-1:Q2}{Antiderivative with a point condition}{
+Integrating gives $f(x)=e^{3x}/3+5x+C$.
+The condition at $x=2$ gives $e^6=e^6/3+10+C$ and hence
+$C=2e^6/3-10$. Therefore
+\[
+   \boxed{f(x)=\tfrac13 e^{3x}+5(x-2)+\tfrac23 e^6.}
+\]
+\BankCheck Differentiating restores $e^{3x}+5$, while setting $x=2$ gives $e^6$.
+}
+
+\Worked{methods-2:B1}{Roots and intercepts of a parameterised cubic}{
+\begin{enumerate}
+\item[(a)(i)] At $x=0$, multiply $(-6d)(1-d)(-d^2)$ to obtain $\boxed{6d^3(1-d)}$.
+\item[(a)(ii)] For positivity, $d^3$ and $1-d$ must have the same nonzero sign. Both are positive precisely for $\boxed{0<d<1}$, and both cannot be negative.
+\item[(a)(iii)] Let $h(d)=6d^3(1-d)$. On $(0,1)$, its derivative is $6d^2(3-4d)$, so $h$ increases to $d=3/4$ and decreases afterwards. At that maximum $h(3/4)=81/128$. The required value is uniquely $\boxed{d=3/4}$.
+\item[(b)(i)] All roots $6d$, $d-1$ and $d^2$ are positive precisely when $\boxed{d>1}$.
+\item[(b)(ii)] A turning point on the axis requires a repeated root of multiplicity two. Equating $6d$ and $d-1$ gives $d=-1/5$. Equating $6d$ and $d^2$ gives $d=0$ or $d=6$. Equating $d-1$ and $d^2$ gives a quadratic with discriminant $-3$, so there are no other cases. The third root is distinct in each valid case. Hence $\boxed{d\in\{-1/5,0,6\}}$.
+\item[(b)(iii)] Since $d^2\ge0$, the two negative roots would have to be $6d$ and $d-1$, which requires $d<0$. Their separation is $|5d+1|$. Setting it equal to $5$ gives $d=4/5$ or $d=-6/5$. Only $\boxed{d=-6/5}$ satisfies the sign condition.
+\end{enumerate}
+\BankCheck The positive intercept in part (a)(iii) occurs at a maximum. A solver may display the same repeated solution twice.
+}

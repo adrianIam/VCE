@@ -1,0 +1,19 @@
+ref|marks|first|last|open|parts|topic|note
+Q1|2|2|3||a,b|Range and percentage from a data table|
+Q2|4|4|5||a,b,c,d|Grouped data and a histogram|
+Q3|4|6|||a,b,c|Normal model, quartiles and upper fence|
+Q4|2|7|||a,b|Percentages in a two-way table|
+Q5|8|8|10||a,b,c,d,e,f,g|Regression, residuals and linearisation|
+Q6|2|11||||Interpreting a time series plot|
+Q7|2|12||||Imputing values in a time series|
+Q8|3|13|||a,b,c|Depreciation by recurrence|
+Q9|3|13|||a,b|Simple interest and a combined recurrence|
+Q10|4|14|||a,b,c,d|Annuity recurrence and final payment|
+Q11|2|15||||Fortnightly reducing-balance loan|
+Q12|4|16|17||a,b,c,d|Basketball scores and matrix products|
+Q13|2|18|||a,b|Direct and two-step communication|
+Q14|2|19|||a,b|Representing court allocations in a matrix|
+Q15|4|20|21||a,b(i),b(ii),c|Transitions, steady state and membership|
+Q16|3|22|23||a,b,c|Representing electoral boundaries as a graph|
+Q17|3|24|25||a,b,c|Shortest routes and Hamiltonian cycles|
+Q18|6|26|27||a,b,c,d,e,f|Critical path, project crashing and precedence|

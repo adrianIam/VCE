@@ -1,0 +1,26 @@
+ref|marks|first|last|open|parts|topic|note
+A1|1|2||||Sequence of point transformations|
+A2|1|2||||Parallel lines and a parameter|
+A3|1|3||||Tracing a piecewise algorithm|
+A4|1|4||||Discrete probability distribution|
+A5|1|5||||Stationary points from a derivative|
+A6|1|5||||Normal line and axis quadrants|
+A7|1|6||||Definite integrals from graphs|
+A8|1|7||||Range of a difference of functions|
+A9|1|7||||Conditional probability from a density|
+A10|1|8||||Transforming a trigonometric derivative|
+A11|1|8||||Differentiability at a piecewise join|
+A12|1|9||||Geometric probability on a dartboard|
+A13|1|10||||Signed area under a curve|
+A14|1|11||||Intercepts under function composition|
+A15|1|11||||Conditional probability without replacement|
+A16|1|12||||Exact area for an exponential graph|
+A17|1|13||||Dilations and translations of a sine graph|
+A18|1|13||||Tangent to a rational function|
+A19|1|14||||Transformations that preserve line gradient|
+A20|1|15||||Matching linear and quadratic graphs|
+B1|9|16|17||a(i),a(ii),a(iii),b(i),b(ii),b(iii)|Roots and intercepts of a parameterised cubic|
+B2|11|18|21||a(i),a(ii),a(iii),a(iv),b(i),b(ii),b(iii),c(i),c(ii),c(iii)|Pendulum model, rates and areas|
+B3|10|22|23||a,b,c,d(i),d(ii)|Logarithmic graph and Newton iteration|
+B4|15|24|27||a(i),a(ii),a(iii),a(iv),b(i),b(ii),c(i),c(ii),d(i),d(ii)|Continuous distributions and a confidence interval|
+B5|15|28|31||a(i),a(ii),b,c,d(i),d(ii),d(iii),e,f,g|Inverses, composition and intersections|

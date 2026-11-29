@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=17mm,includefoot,footskip=9mm]{geometry}
+\usepackage{booktabs,longtable,array,ragged2e,needspace}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{pdfpages}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{13233B}
+\definecolor{muted}{HTML}{4D5D72}
+\definecolor{accent}{HTML}{124B78}
+\definecolor{rulegray}{HTML}{C7D3E0}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,
+  pdftitle={2026 VCE Mathematics Question Bank},
+  pdfsubject={Source-linked question bank and independent pilot guides}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{7pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small\textcolor{muted}{VCE Mathematics\quad /\quad 2026 pilot}}
+\fancyfoot[R]{\small\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\BankCover}[4]{%
+  \pdfbookmark[0]{Paper index}{contents}
+  {\sffamily\bfseries\large\color{accent} VCE MATHEMATICS\par}
+  \vspace{5mm}
+  {\sffamily\bfseries\color{ink}\fontsize{32}{36}\selectfont
+   2026 question bank\par}
+  {\sffamily\Large\color{muted} #1\par}
+  \vspace{3mm}
+  {\color{rulegray}\rule{\linewidth}{0.7pt}}\par
+  \textbf{#2~\ifnum#2=1 paper\else papers\fi\quad\textperiodcentered\quad #3 questions\quad
+  \textperiodcentered\quad #4 marks}\par
+  \ifdefined\BankLocal
+    Select a page number in the index to jump to the original question pages in
+    the appendix. The full government PDFs also contain the exam instructions and formula sheets.
+  \else
+    Select a page number in the index to open the official PDF. Some PDF viewers
+    open at the cover. Use the listed page number to find the question.
+  \fi
+  \par
+  A dagger (\textdagger) marks a shared stimulus on an earlier page. Open the hint separately from the worked solution when practising.
+  \vspace{4mm}\par
+  \begin{tabular}{@{}p{.65\linewidth}rr@{}}
+    \toprule
+    \textbf{Paper} & \textbf{Questions} & \textbf{Marks}\\
+    \midrule
+}
+\newcommand{\PaperSummary}[4]{\hyperlink{paper.#1}{#2} & #3 & #4\\}
+\newcommand{\BankCoverEnd}{%
+    \bottomrule
+  \end{tabular}\par
+  \vspace{5mm}
+  \textbf{Official answers}\quad Pending\par
+  \textbf{Official marking schemes}\quad Pending\par
+  \vspace{3mm}
+  {\small
+    The original exams are credited to the Victorian Curriculum and Assessment
+    Authority. See the
+    \href{https://www.vic.gov.au/vcaa-examinations-2026}{Victorian Government's 2026 examination listing}
+    for official sources.\par
+  }
+}
+
+\newcommand{\BankPaper}[7]{%
+  \clearpage
+  \def\PaperId{#1}\def\PaperTitle{#2}\def\PaperExam{#3}\def\PaperURL{#7}%
+  \pdfbookmark[0]{#2, #3}{outline.#1}%
+  \hypertarget{paper.#1}{}%
+  {\sffamily\bfseries\LARGE\color{ink} #2\par}
+  {\sffamily\Large\color{muted} #3\par}
+  {\small #4\quad\textperiodcentered\quad #6 minutes writing
+  \quad\textperiodcentered\quad #5\par}
+  \href{#7}{Official VCAA paper and formula sheet}\par
+}
+
+\newcommand{\BeginQuestionTable}[1]{%
+  \subsection*{#1}
+  \begingroup\setlength{\parskip}{0pt}
+  \begin{longtable}{@{}>{\RaggedRight}p{.071\linewidth}
+    >{\Centering}p{.075\linewidth}
+    >{\RaggedRight}p{.102\linewidth}
+    >{\RaggedRight\small}p{.198\linewidth}
+    >{\RaggedRight}p{.363\linewidth}
+    >{\RaggedRight\small}p{.126\linewidth}@{}}
+  \toprule
+  \textbf{Ref.} & \textbf{Marks} & \textbf{PDF p.} & \textbf{Parts} &
+  \textbf{Topic} & \textbf{Pilot guide}\tabularnewline
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Ref.} & \textbf{Marks} & \textbf{PDF p.} & \textbf{Parts} &
+  \textbf{Topic} & \textbf{Pilot guide}\tabularnewline
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+}
+\newcommand{\EndQuestionTable}{\end{longtable}\endgroup}
+
+% The PDF page target may precede the question when a stimulus is shared.
+\newcommand{\PageRange}[2]{\ifnumequal{#1}{#2}{#1}{#1--#2}}
+\newcommand{\PaperPageLink}[3]{%
+  \ifdefined\BankLocal
+    \hyperlink{source.\PaperId.#1}{\PageRange{#1}{#3}}%
+  \else
+    \href{\PaperURL\#page=#1}{\PageRange{#1}{#3}}%
+  \fi
+  \ifnum#1<#2\relax\textsuperscript{\textdagger}\fi
+}
+\newcommand{\BankQuestion}[8]{%
+  \csxdef{label@\PaperId:#1}{\PaperTitle\space/\space\PaperExam\space/\space#1}%
+  \hypertarget{index.\PaperId:#1}{\bfseries #1} &
+  #2 & \PaperPageLink{#5}{#3}{#4} & #6 &
+  #7\ifstrempty{#8}{}{\textsuperscript{#8}} &
+  \ifcsdef{guide@\PaperId:#1}{%
+    \hyperlink{hint.\PaperId:#1}{Hint}\quad\hyperlink{worked.\PaperId:#1}{Work}%
+  }{}%
+  \ifcsdef{official@\PaperId:#1}{\hyperlink{official.\PaperId:#1}{Official}}{}%
+  \tabularnewline
+}
+\newcommand{\SourceNote}[2]{\smallskip {\small\textbf{#1 source note.} #2\par}}
+
+\newcommand{\HintEntries}{}
+\newcommand{\WorkedEntries}{}
+\newcommand{\OfficialEntries}{}
+\newcommand{\Hint}[2]{\gappto\HintEntries{\PrintHint{#1}{#2}}}
+\newcommand{\Worked}[3]{%
+  \csgdef{guide@#1}{1}%
+  \gappto\WorkedEntries{\PrintWorked{#1}{#2}{#3}}%
+}
+\newcommand{\PrintHint}[2]{%
+  \par\smallskip
+  \hypertarget{hint.#1}{\textbf{\csuse{label@#1}}}\par
+  #2\par
+  {\small \hyperlink{index.#1}{Question index}\quad
+  \hyperlink{worked.#1}{Worked solution}\par}
+}
+\newcommand{\PrintWorked}[3]{
+  \Needspace{8\baselineskip}%
+  \subsection*{\hypertarget{worked.#1}{#2}}%
+  {\small\color{muted}\csuse{label@#1}\par}
+  #3\par
+  {\small \hyperlink{index.#1}{Question index}\quad
+  \hyperlink{hint.#1}{Hint}\par}
+}
+\newcommand{\BankCheck}{\par\textbf{Check.}\enspace}
+\newcommand{\OfficialAnswer}[2]{\StoreOfficial{#1}{Answer}{#2}}
+\newcommand{\OfficialMarking}[2]{\StoreOfficial{#1}{Marking scheme}{#2}}
+\newcommand{\StoreOfficial}[3]{%
+  \ifcsundef{official@#1}{%
+    \csgdef{official@#1}{1}\gappto\OfficialEntries{\PrintOfficial{#1}}%
+  }{}%
+  \csgdef{official-#2@#1}{#3}%
+}
+\newcommand{\PrintOfficial}[1]{%
+  \subsection*{\hypertarget{official.#1}{\csuse{label@#1}}}%
+  \textbf{Answer.} \ifcsdef{official-Answer@#1}{\csuse{official-Answer@#1}}{Pending}\par
+  \textbf{Marking scheme.} \ifcsdef{official-Marking scheme@#1}{\csuse{official-Marking scheme@#1}}{Pending}\par
+}
+\newcommand{\PrintEditorial}{%
+  \clearpage
+  \pdfbookmark[0]{Pilot hints}{hints}
+  \section*{Pilot hints}
+  \HintEntries
+  \clearpage
+  \pdfbookmark[0]{Pilot worked solutions}{worked}
+  \section*{Pilot worked solutions}
+  These explanations are for practice. Official answers and marking schemes are pending.\par
+  \WorkedEntries
+  \ifdefempty{\OfficialEntries}{}{%
+    \clearpage
+    \pdfbookmark[0]{Official records}{official}
+    \section*{Official records}
+    \OfficialEntries
+  }%
+}
+\newcommand{\OfficialPages}[3]{%
+  \ifdefined\BankLocal
+    \includepdf[pages={#3},link=true,linkname=source.#1,
+      pagecommand={\thispagestyle{empty}}]{sources/#2}%
+  \fi
+}
