@@ -1,0 +1,13 @@
+{
+  "year": 2026,
+  "officialIndex": "https://www.vic.gov.au/vcaa-examinations-2026",
+  "papers": [
+    {"subject": "general-mathematics", "id": "exam-1", "bank": "general-1", "label": "Exam 1"},
+    {"subject": "general-mathematics", "id": "exam-2", "bank": "general-2", "label": "Exam 2"},
+    {"subject": "mathematical-methods", "id": "exam-1", "bank": "methods-1", "label": "Exam 1"},
+    {"subject": "mathematical-methods", "id": "exam-2", "bank": "methods-2", "label": "Exam 2"},
+    {"subject": "specialist-mathematics", "id": "exam-1", "bank": "specialist-1", "label": "Exam 1"},
+    {"subject": "specialist-mathematics", "id": "exam-2", "bank": "specialist-2", "label": "Exam 2"},
+    {"subject": "foundation-mathematics", "id": "exam", "bank": "foundation", "label": "Exam"}
+  ]
+}

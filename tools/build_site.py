@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""Build the static VCE exam guide catalogue and study pages."""
+
+import argparse
+import html
+import json
+from pathlib import Path
+import posixpath
+import re
+import shutil
+import subprocess
+from urllib.parse import urlsplit
+
+from bank import ORIGIN, ROOT, read_papers, require, validate_editorial
+
+SITE = ROOT / "site"
+GITHUB = "https://github.com/adrianIam/VCE"
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+REF = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
+SECTIONS = {"A": "Section A · Multiple choice", "B": "Section B · Written response",
+            "Q": "Questions"}
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def script_data(value, identifier):
+    payload = json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
+    return f'<script type="application/json" id="{identifier}">{payload}</script>'
+
+
+def https_url(value):
+    parsed = urlsplit(value)
+    require(parsed.scheme == "https" and parsed.hostname and not parsed.fragment,
+            f"Source must be an HTTPS URL without a fragment: {value}")
+    return value
+
+
+def latex_macros(path):
+    """Read balanced groups for the two editorial macros used by the LaTeX bank."""
+    source = path.read_text(encoding="utf-8")
+    for match in re.finditer(r"^\\(Hint|Worked)\{", source, re.MULTILINE):
+        cursor = match.end() - 1
+        args = []
+        for _ in range(2 if match[1] == "Hint" else 3):
+            require(source[cursor] == "{", f"{path}: expected argument for {match[1]}")
+            depth = 1
+            first = cursor + 1
+            cursor = first
+            while cursor < len(source) and depth:
+                character = source[cursor]
+                if character == "\\" and source[cursor + 1:cursor + 2] in ("{", "}", "%", "\\"):
+                    cursor += 2
+                    continue
+                if character == "{":
+                    depth += 1
+                elif character == "}":
+                    depth -= 1
+                cursor += 1
+            require(depth == 0, f"{path}: unterminated {match[1]} argument")
+            args.append(source[first:cursor - 1].strip())
+        yield match[1], args
+
+
+def markup(text, kind):
+    if kind == "latex":
+        # The PDF diagram has a live counterpart in the specialist study page.
+        text = re.sub(r"\\begin\{center\}\s*\\setlength\{\\unitlength\}.*?"
+                      r"\\end\{center\}", "", text, flags=re.DOTALL)
+        text = text.replace(r"\BankCheck", r"\par\textbf{Check.} ")
+        # Preserve printed part labels, which the LaTeX enumerate uses as explicit labels.
+        text = re.sub(r"\\item(?:\[([^]]+)\])", r"\\item \\textbf{\1} ", text)
+    result = subprocess.run(
+        ["pandoc", "--from", kind, "--to", "html5", "--mathml", "--fail-if-warnings"],
+        input=text, encoding="utf-8", stdout=subprocess.PIPE, check=True
+    ).stdout.strip()
+    if kind == "latex":
+        result = re.sub(r'<ol(?: type="[^"]+")?>\s*(?=<li>\s*<p><strong>\()',
+                        '<ol class="part-steps">\n', result)
+    return result
+
+
+def load_catalogue():
+    subjects = read_json(SITE / "subjects.json")
+    by_subject = {subject["id"]: subject for subject in subjects}
+    require(len(by_subject) == len(subjects) and all(SLUG.fullmatch(key) for key in by_subject),
+            "Subject IDs must be unique URL segments")
+    bank_papers = read_papers()
+    validate_editorial(bank_papers)
+    bank = {paper["id"]: paper for paper in bank_papers}
+    editorial = {}
+    for subject in {paper["subject"] for paper in bank_papers}:
+        for kind, args in latex_macros(ROOT / subject / "guides.tex"):
+            editorial.setdefault(args[0], {})[kind] = args[1:]
+    papers = []
+    archive_index = {}
+    for archive_file in sorted((SITE / "archive").glob("*.json")):
+        archive = read_json(archive_file)
+        year = archive["year"]
+        require(isinstance(year, int) and 1900 <= year <= 9999 and str(year) == archive_file.stem
+                and year not in archive_index,
+                f"Invalid or duplicate archive year in {archive_file}")
+        archive_index[year] = https_url(archive["officialIndex"])
+        guide_file = SITE / "guides" / f"{year}.json"
+        guides = read_json(guide_file) if guide_file.is_file() else {}
+        seen_guides = set()
+        for entry in archive["papers"]:
+            subject = by_subject[entry["subject"]]
+            paper_slug = entry["id"]
+            require(SLUG.fullmatch(paper_slug), f"Invalid paper ID {paper_slug}")
+            base = f'subjects/{subject["id"]}/{year}/{paper_slug}'
+            paper = {**entry, "subject": subject, "year": year, "route": base}
+            require(not any(item["route"] == base for item in papers), f"Duplicate paper {base}")
+            if "bank" in entry:
+                record = bank[entry["bank"]]
+                paper.update(source=ORIGIN + record["file"], minutes=record["minutes"],
+                             equipment=record["equipment"], date=record["date"])
+                rows = record["questions"]
+                guide_prefix = entry["bank"]
+            else:
+                rows = entry["questions"]
+                guide_prefix = f'{subject["id"]}/{paper_slug}'
+            https_url(paper["source"])
+            paper["questions"] = []
+            seen_refs = set()
+            for row in rows:
+                ref = row["ref"]
+                require(REF.fullmatch(ref) and ref.casefold() not in seen_refs, f"Invalid or duplicate question {base}/{ref}")
+                seen_refs.add(ref.casefold())
+                key = f"{guide_prefix}:{ref}"
+                question = {**row, "marks": int(row["marks"]), "route": f"{base}/{ref.lower()}",
+                            "section": row.get("section", SECTIONS.get(ref[0], "Questions"))}
+                require(question["marks"] > 0 and bool(question.get("topic")), f"Invalid question {key}")
+                if "first" in row:
+                    question.update(first=int(row["first"]), last=int(row.get("last") or row["first"]),
+                                    open=int(row.get("open") or row["first"]))
+                    require(0 < question["open"] <= question["first"] <= question["last"],
+                            f"Invalid source pages for {key}")
+                if key in guides:
+                    seen_guides.add(key)
+                    guide = guides[key]
+                    validate_guide(key, guide)
+                    if "bank" in entry:
+                        require(key in editorial, f"Missing LaTeX teaching text for {key}")
+                        hint = markup(editorial[key]["Hint"][0], "latex")
+                        worked = markup(editorial[key]["Worked"][1], "latex")
+                    else:
+                        hint = markup(guide["hintMarkdown"], "markdown")
+                        worked = markup(guide["workedMarkdown"], "markdown")
+                    require(hint and worked, f"Empty guide text for {key}")
+                    question["guide"] = {**guide, "hint": hint, "worked": worked}
+                paper["questions"].append(question)
+            require(paper["questions"], f"Paper {base} has no questions")
+            papers.append(paper)
+        require(seen_guides == guides.keys(), f"Unknown guide IDs for {year}: {guides.keys() - seen_guides}")
+    require(papers, "Expected at least one archived paper")
+    return subjects, papers, archive_index
+
+
+def validate_guide(key, guide):
+    check = guide["check"]
+    activity = guide["activity"]
+    for item in (check, activity):
+        if "options" in item:
+            require(0 <= item["answer"] < len(item["options"]), f"Invalid choice answer for {key}")
+    require("value" in check or "options" in check, f"Missing checkpoint answer for {key}")
+    for field in ("officialAnswer", "markingScheme"):
+        if field in guide:
+            https_url(guide[field])
+    kind = activity["kind"]
+    require(kind in {"choice", "median", "tangent", "lights", "percentage"}, f"Unknown activity for {key}")
+    if kind == "choice":
+        require(bool(activity.get("options")), f"Missing activity options for {key}")
+    else:
+        require(activity["min"] <= activity["start"] <= activity["max"] and activity["step"] > 0,
+                f"Invalid activity range for {key}")
+
+
+def link(current, target="", anchor=None):
+    relative = posixpath.relpath(target or ".", current or ".")
+    return (f"{relative}/" if relative != "." else "./") + (f"#{anchor}" if anchor else "")
+
+
+def home_href(current):
+    return link(current)
+
+
+def source(paper, question=None):
+    return paper["source"] + (f'#page={question["open"]}' if question and "open" in question else "")
+
+
+def source_pages(question):
+    if "open" not in question:
+        return ""
+    first, last = question["open"], question["last"]
+    return f"p. {first}" if first == last else f"pp. {first}–{last}"
+
+
+def count_guides(papers):
+    return sum("guide" in q for p in papers for q in p["questions"])
+
+
+def count_questions(papers):
+    return sum(len(p["questions"]) for p in papers)
+
+
+def wording(count, singular):
+    return f"{count} {singular}{'' if count == 1 else 's'}"
+
+
+def crumbs(current, entries):
+    items = [f'<li><a href="{home_href(current)}">Catalogue</a></li>']
+    items.extend(f'<li><a href="{link(current, route)}">{esc(label)}</a></li>' if route is not None
+                 else f'<li aria-current="page">{esc(label)}</li>' for label, route in entries)
+    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(items) + "</ol></nav>"
+
+
+def subject_route(subject):
+    return f'subjects/{subject["id"]}'
+
+
+def subject_mark(subject):
+    return f'<span class="subject-mark theme-{esc(subject["theme"])}" aria-hidden="true">{esc(subject["symbol"])}</span>'
+
+
+def shell(route, title, body, latest, page_class="", active="catalogue"):
+    def nav(label, key, target):
+        current = ' aria-current="page"' if active == key else ""
+        return f'<a href="{link(route, target)}"{current}>{label}</a>'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
+<title>{esc(title)} · VCE Exam Guides</title>
+<link rel="stylesheet" href="{link(route, "assets")}site.css">
+<script src="{link(route, "assets")}site.js" defer></script>
+</head>
+<body class="{page_class}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="{home_href(route)}"><span class="brand-mark" aria-hidden="true">V</span><span>VCE Exam Guides</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      {nav("Catalogue", "catalogue", "")}
+      {nav("How to study", "study", "how-to-study")}
+      {nav("Sources", "sources", "sources")}
+    </nav>
+    <span class="archive-year">{latest} archive</span>
+  </div>
+</header>
+<main id="main">{body}</main>
+<footer class="site-foot">
+  <div class="wrap footer-inner">
+    <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
+    <a href="{link(route, "sources")}">Sources and attribution</a>
+    <a href="{GITHUB}">Project repository</a>
+  </div>
+</footer>
+</body>
+</html>'''
+
+
+def guide_link(current, paper, question):
+    return link(current, question["route"]) if "guide" in question else link(current, paper["route"], question["ref"].lower())
+
+
+def search_payload(papers):
+    return [{"subject": p["subject"]["name"], "year": p["year"], "paper": p["label"],
+             "ref": q["ref"], "topic": q["topic"], "guide": "guide" in q,
+             "url": guide_link("", p, q)}
+            for p in papers for q in p["questions"]]
+
+
+def paper_card(current, paper):
+    guides = count_guides([paper])
+    return f'''<article class="paper-card">
+<div class="paper-card-top"><h3><a href="{link(current, paper["route"])}">{esc(paper["label"])}</a></h3><span class="pill">{paper["year"]}</span></div>
+<p>{esc(paper.get("equipment", ""))}</p>
+<div class="paper-meta">{wording(len(paper["questions"]), "question")} <span>·</span> {wording(guides, "guide")}</div>
+<a class="text-link" href="{link(current, paper["route"])}">Browse questions</a>
+</article>'''
+
+
+def home(subjects, papers, latest):
+    cards = []
+    for subject in subjects:
+        items = [p for p in papers if p["subject"] == subject]
+        if not items:
+            continue
+        years = sorted({p["year"] for p in items}, reverse=True)
+        newest = [p for p in items if p["year"] == years[0]]
+        quick = "".join(f'<a href="{link("", p["route"])}">{esc(p["label"])}</a>' for p in newest)
+        cards.append(f'''<article class="subject-card" data-group="{esc(subject["group"])}">
+{subject_mark(subject)}
+<h3><a href="{link("", subject_route(subject))}">{esc(subject["name"])}</a></h3>
+<p>{esc(subject["description"])}</p>
+<div class="subject-count">{wording(count_questions(items), "question")} <span>·</span> {wording(count_guides(items), "interactive guide")}</div>
+<div class="quick-links" aria-label="{years[0]} papers">{quick}</div>
+</article>''')
+    featured = []
+    for subject in subjects:
+        candidates = [(p, q) for p in papers if p["subject"] == subject
+                      for q in p["questions"] if "guide" in q]
+        if not candidates:
+            continue
+        paper, question = next(((p, q) for p, q in candidates if q["guide"]["activity"]["kind"] != "choice"),
+                               candidates[0])
+        featured.append(f'''<a class="featured-card" href="{link("", question["route"])}">
+<span class="eyebrow">{esc(subject["name"])} · {paper["year"]} · {esc(paper["label"])} · {esc(question["ref"])}</span>
+<strong>{esc(question["topic"])}</strong>
+<span>{esc(question["guide"]["activity"]["title"])}</span></a>''')
+    groups = sorted({s["group"] for s in subjects})
+    group_filter = "" if len(groups) < 2 else '''<label class="filter-label">Learning area
+<select id="group-filter"><option value="">All learning areas</option>''' + "".join(
+        f'<option>{esc(group)}</option>' for group in groups) + "</select></label>"
+    tangent_route = next((q["route"] for p in papers for q in p["questions"]
+                          if q.get("guide", {}).get("activity", {}).get("kind") == "tangent"), None)
+    visual = f'''<figure class="hero-visual">
+<div class="hero-plot-title"><span>Mathematical Methods</span><span>Functions &amp; calculus</span></div>
+<canvas data-hero-graph role="img" aria-label="The curve y equals x squared and its tangent at x equals one."></canvas>
+<figcaption><span><i class="legend-line"></i> y = x²</span><span><i class="legend-line tangent"></i> Tangent at x = 1</span>
+<a href="{link("", tangent_route, "activity")}">Explore activity</a></figcaption>
+</figure>''' if tangent_route else ""
+    year_options = "".join(f'<option>{year}</option>' for year in sorted({p["year"] for p in papers}, reverse=True))
+    body = f'''
+<section class="hero-band"><div class="wrap hero">
+  <div class="hero-copy"><p class="eyebrow">{latest} pilot</p>
+  <h1>VCE past exam guides</h1>
+  <p class="lede">Try a past exam question, get a hint when you need one, and check your reasoning with a worked solution.</p>
+  <a class="button primary" href="#subjects">Browse subjects</a>
+  </div>{visual}
+</div></section>
+<div class="wrap">
+  <div class="stats" aria-label="Archive counts">
+     <div><strong>{len(cards)}</strong><span>Subjects</span></div>
+     <div><strong>{len(papers)}</strong><span>Official papers</span></div>
+     <div><strong>{count_questions(papers)}</strong><span>Indexed questions</span></div>
+     <div><strong>{count_guides(papers)}</strong><span>Interactive guides</span></div>
+  </div>
+  <section class="home-section" id="subjects">
+    <div class="section-heading"><div><h2>Browse by subject</h2><p>Select a subject to explore its years and papers.</p></div>{group_filter}</div>
+    <div class="subject-grid">{"".join(cards)}</div>
+  </section>
+  <section class="home-section search-section" id="search" data-question-search>
+    <div><h2>Find a question</h2><p>Search by topic, subject or question reference.</p></div>
+    <form class="search-fields" role="search">
+      <label class="search-input"><span class="sr-only">Search questions</span><input type="search" id="question-search" placeholder="e.g. vectors or B4" autocomplete="off"></label>
+      <label><span class="sr-only">Exam year</span><select id="search-year"><option value="">All years</option>{year_options}</select></label>
+      <label class="check-filter"><input type="checkbox" id="search-guides"> Guides only</label>
+    </form>
+    <p class="muted search-status" id="search-status" role="status"></p>
+    <ol class="search-results" id="search-results" hidden></ol>
+    <button class="button secondary" type="button" id="search-more" hidden>Show more results</button>
+    {script_data(search_payload(papers), "question-index")}
+  </section>
+  <section class="home-section featured-section">
+     <div class="section-heading"><div><h2>Try an interactive guide</h2><p>Start with a question and try the related activity.</p></div></div>
+     <div class="featured-grid">{"".join(featured)}</div>
+  </section>
+</div>'''
+    return shell("", "Catalogue", body, latest, "home-page")
+
+
+def subject_page(subject, papers, latest):
+    route = subject_route(subject)
+    years = sorted({p["year"] for p in papers}, reverse=True)
+    items = []
+    for year in years:
+        group = [p for p in papers if p["year"] == year]
+        items.append(f'''<a class="year-card" href="{link(route, f"{route}/{year}")}">
+<strong>{year}</strong><span>{wording(len(group), "paper")} · {wording(count_guides(group), "guide")}</span></a>''')
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [(subject["name"], None)])}
+<header class="page-intro">{subject_mark(subject)}<h1>{esc(subject["name"])}</h1><p>{esc(subject["description"])}</p></header>
+<section class="page-section"><h2>Exam years</h2><div class="year-cards">{"".join(items)}</div></section>
+<section class="page-section"><h2>{years[0]} papers</h2>
+<div class="paper-grid">{"".join(paper_card(route, p) for p in papers if p["year"] == years[0])}</div></section>
+</div>'''
+    return shell(route, subject["name"], body, latest)
+
+
+def year_page(subject, year, papers, years, latest):
+    subject_base = subject_route(subject)
+    route = f"{subject_base}/{year}"
+    choices = []
+    for other in years:
+        current = ' aria-current="page"' if other == year else ""
+        choices.append(f'<a class="pill" href="{link(route, f"{subject_base}/{other}")}"{current}>{other}</a>')
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [(subject["name"], subject_base), (year, None)])}
+<header class="page-intro">{subject_mark(subject)}<h1>{esc(subject["name"])} <span class="title-year">{year}</span></h1>
+<p>{wording(count_questions(papers), "question")} across {wording(len(papers), "paper")}.</p>
+<nav aria-label="Exam years" class="year-tabs">{"".join(choices)}</nav></header>
+<section class="page-section"><h2>Exam papers</h2><div class="paper-grid">{"".join(paper_card(route, p) for p in papers)}</div></section>
+</div>'''
+    return shell(route, f'{subject["name"]} {year}', body, latest)
+
+
+def paper_crumbs(paper):
+    subject = paper["subject"]
+    base = subject_route(subject)
+    return [(subject["name"], base), (paper["year"], f'{base}/{paper["year"]}')]
+
+
+def paper_page(paper, latest):
+    route = paper["route"]
+    sections = {}
+    for question in paper["questions"]:
+        sections.setdefault(question["section"], []).append(question)
+    tables = []
+    for i, (heading, questions) in enumerate(sections.items()):
+        rows = []
+        for q in questions:
+            code = q["ref"].lower()
+            guide = "guide" in q
+            topic = f'<a href="{link(route, q["route"])}">{esc(q["topic"])}</a>' if guide else esc(q["topic"])
+            badge = f'<a class="pill available" href="{link(route, q["route"])}">Open guide</a>' if guide else '<span class="muted">Paper only</span>'
+            note = f'<div class="source-note">{esc(q["note"])}</div>' if q.get("note") else ""
+            rows.append(f'''<tr id="{code}" data-question data-guide="{str(guide).lower()}" data-query="{esc(q["ref"] + " " + q["topic"])}">
+<th scope="row">{esc(q["ref"])}</th><td>{topic}{note}</td><td>{q["marks"]}</td>
+<td><a href="{esc(source(paper, q))}" target="_blank" rel="noopener" aria-label="{esc(q["ref"])} in official PDF">{source_pages(q) or "PDF"}</a></td>
+<td>{badge}</td></tr>''')
+        tables.append(f'''<section class="paper-section" data-question-section aria-labelledby="section-{i}">
+<h2 id="section-{i}">{esc(heading)}</h2><div class="table-scroll" tabindex="0" aria-label="{esc(heading)} table">
+<table><thead><tr><th>Ref.</th><th>Question topic</th><th>Marks</th><th>Official PDF</th><th>Guide</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div></section>''')
+    metadata = " · ".join(filter(None, [paper.get("date"),
+                                       f'{paper["minutes"]} min writing' if paper.get("minutes") else "",
+                                       paper.get("equipment")]))
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [*paper_crumbs(paper), (paper["label"], None)])}
+<header class="page-intro with-action">
+<div><p class="eyebrow">{esc(paper["subject"]["name"])} · {paper["year"]}</p>
+<h1>{esc(paper["label"])}</h1><p>{esc(metadata)}</p></div>
+<a class="button secondary" href="{esc(source(paper))}" target="_blank" rel="noopener">Open official paper</a>
+</header>
+<div class="paper-filter">
+<label><span class="sr-only">Filter this paper</span><input id="paper-filter" type="search" placeholder="Filter by topic or question…"></label>
+<label class="check-filter"><input type="checkbox" id="paper-guides"> Guides only</label>
+<span class="muted" id="paper-count" role="status">{wording(len(paper["questions"]), "question")} · {wording(count_guides([paper]), "guide")}</span>
+</div>
+{"".join(tables)}
+<p id="paper-empty" hidden>No questions match those filters.</p>
+</div>'''
+    return shell(route, f'{paper["subject"]["name"]} {paper["year"]} {paper["label"]}', body, latest)
+
+
+def choice_buttons(options, name):
+    return "".join(f'<label class="choice"><input type="radio" name="{name}" value="{i}"><span>{esc(option)}</span></label>'
+                   for i, option in enumerate(options))
+
+
+def activity_markup(activity):
+    if activity["kind"] == "choice":
+        controls = f'''<form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend>{choice_buttons(activity["options"], "variation")}</fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form>'''
+    else:
+        canvas = ""
+        if activity["kind"] in {"tangent", "lights"}:
+            description = "Curve and tangent" if activity["kind"] == "tangent" else "Projected vectors and the three moving lights"
+            canvas = f'<canvas class="lab-canvas" data-lab-graph role="img" aria-label="{description}"></canvas>'
+        controls = f'''<label class="slider-label" for="activity-slider">{esc(activity["label"])}
+<output for="activity-slider" id="activity-value">{activity["start"]}</output></label>
+<input id="activity-slider" type="range" min="{activity["min"]}" max="{activity["max"]}"
+ step="{activity["step"]}" value="{activity["start"]}">
+{canvas}<div id="activity-output" class="activity-output" role="status" aria-live="polite"></div>'''
+    return f'''<details class="activity-panel" id="activity-details">
+<summary>{esc(activity["title"])}</summary>
+<div class="details-content"><p>{esc(activity["prompt"])}</p>{controls}</div></details>'''
+
+
+def guide_page(paper, question, latest):
+    guide = question["guide"]
+    route = question["route"]
+    ref = question["ref"]
+    check = guide["check"]
+    if "options" in check:
+        inputs = f'''<fieldset><legend>{esc(check["prompt"])}</legend>{choice_buttons(check["options"], "checkpoint")}</fieldset>'''
+    else:
+        inputs = f'''<label for="checkpoint">{esc(check["prompt"])}</label>
+<input id="checkpoint" name="checkpoint" type="text" inputmode="text" autocomplete="off" placeholder="Enter a number">'''
+    source_label = f'Official paper · {source_pages(question)}' if source_pages(question) else "Official paper"
+    note = f'<p class="notice">{esc(question["note"])}</p>' if question.get("note") else ""
+    config = {"key": route, "check": check, "activity": guide["activity"]}
+    official = []
+    for field, label in (("officialAnswer", "Official answer"), ("markingScheme", "Official marking scheme")):
+        if field in guide:
+            official.append(f'<a href="{esc(guide[field])}" target="_blank" rel="noopener">{label}</a>')
+        else:
+            official.append(f"{label} pending")
+    official_status = " · ".join(official)
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [*paper_crumbs(paper), (paper["label"], paper["route"]), (ref, None)])}
+<header class="page-intro guide-intro">
+<p class="eyebrow">{esc(paper["label"])} · {esc(ref)} · {wording(question["marks"], "mark")}</p>
+<h1>{esc(question["topic"])}</h1><p>{esc(guide["focus"])}</p>
+</header>
+<div class="guide-layout">
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Official question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="question"><h2>Official question</h2>
+<p>Open {esc(ref)} in the official paper. Keep it alongside this guide as you work.</p>
+<a class="button secondary" href="{esc(source(paper, question))}" target="_blank" rel="noopener">{esc(source_label)}</a>
+{note}</section>
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+{inputs}<button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden>{guide["hint"]}</li><li hidden><p>{esc(guide["nextHint"])}</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content">{guide["worked"]}</div></details>
+<p class="muted official-status">{official_status}</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2>{activity_markup(guide["activity"])}</section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The official source and worked solution are available above.</p></noscript>
+</div></div></div>{script_data(config, "guide-config")}'''
+    return shell(route, f'{question["topic"]} · {paper["year"]} {ref}', body, latest, "guide-page")
+
+
+def study_page(latest):
+    route = "how-to-study"
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [("How to study", None)])}
+<header class="page-intro"><h1>How to study</h1><p>Use the original paper alongside each interactive guide.</p></header>
+<ol class="instruction-list">
+<li><h2>Try the exam question</h2><p>Choose a subject, year and paper. Open the official PDF at the listed page and attempt the original question.</p></li>
+<li><h2>Check a step</h2><p>Enter a checkpoint answer for immediate feedback. Reveal one hint at a time when you get stuck.</p></li>
+<li><h2>Review the reasoning</h2><p>Open the worked solution or switch to Learn to see the reasoning. Use the related activity to test the method in another case.</p></li>
+<li><h2>Keep track</h2><p>Mark questions as practised. Your drafts and progress are stored in your current browser.</p></li>
+</ol></div>'''
+    return shell(route, "How to study", body, latest, active="study")
+
+
+def sources_page(papers, indexes, latest):
+    route = "sources"
+    groups = []
+    for year, index in sorted(indexes.items(), reverse=True):
+        rows = []
+        for p in papers:
+            if p["year"] == year:
+                rows.append(f'<li><a href="{esc(source(p))}" target="_blank" rel="noopener">'
+                            f'{esc(p["subject"]["name"])} · {esc(p["label"])}</a></li>')
+        groups.append(f'<section class="page-section"><h2>{year}</h2><p><a href="{esc(index)}">'
+                      f'Official examination listing</a></p><ul class="source-list">{"".join(rows)}</ul></section>')
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [("Sources", None)])}
+<header class="page-intro"><h1>Sources and attribution</h1>
+<p>The Victorian Curriculum and Assessment Authority owns the original exam papers. The pilot guides provide independent hints, activities and worked solutions.</p></header>
+{"".join(groups)}</div>'''
+    return shell(route, "Sources and attribution", body, latest, active="sources")
+
+
+def write_page(output, route, body):
+    destination = output / route / "index.html"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(body, encoding="utf-8")
+
+
+def build(output):
+    subjects, papers, indexes = load_catalogue()
+    latest = max(indexes)
+    output.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(SITE / "assets", output / "assets", dirs_exist_ok=True)
+    write_page(output, "", home(subjects, papers, latest))
+    write_page(output, "how-to-study", study_page(latest))
+    write_page(output, "sources", sources_page(papers, indexes, latest))
+    for subject in subjects:
+        items = [p for p in papers if p["subject"] == subject]
+        if not items:
+            continue
+        years = sorted({p["year"] for p in items}, reverse=True)
+        base = subject_route(subject)
+        write_page(output, base, subject_page(subject, items, latest))
+        for year in years:
+            write_page(output, f"{base}/{year}", year_page(subject, year,
+                       [p for p in items if p["year"] == year], years, latest))
+    for paper in papers:
+        write_page(output, paper["route"], paper_page(paper, latest))
+        for question in paper["questions"]:
+            if "guide" in question:
+                write_page(output, question["route"], guide_page(paper, question, latest))
+    print(f"Built {len(papers)} papers, {count_questions(papers)} questions, "
+          f"and {count_guides(papers)} guides in {output}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    args = parser.parse_args()
+    build(args.output.resolve())

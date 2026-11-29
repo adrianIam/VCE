@@ -13,6 +13,41 @@ solutions across all seven papers.
 | Foundation Mathematics | [foundation/bank.tex](foundation/bank.tex) | 1 | 32 | 80 |
 | All subjects | [bank.tex](bank.tex) | 7 | 161 | 420 |
 
+## Interactive guide website
+
+Build the static site with Python 3.10+ and Pandoc 3.x, then serve `dist/`.
+
+```sh
+python3 tools/build_site.py
+python3 -m http.server 8000 --directory dist
+```
+
+The pilot covers seven papers and includes 11 interactive guides. Practice mode
+starts with hints and worked solutions closed. Drafts, checkpoint entries and
+practice status stay in the current browser. The original question opens in the
+official PDF. Each pilot guide has an original checkpoint and a related
+activity. Official answers and marking schemes have placeholders.
+
+### Extend the archive
+
+- Register a subject in [site/subjects.json](site/subjects.json) using a stable
+  URL slug and its learning-area name. Study flows and catalogue navigation are
+  shared across subjects.
+- Put papers in one [site/archive/](site/archive/) JSON file per exam year. Paper
+  IDs are scoped to their subject and year. The 2026 maths papers point to their
+  existing bank records using `bank`. Other papers can supply `source` and a
+  `questions` array directly, with each item's `ref`, `topic`, `marks`, optional
+  `section`, and optional `first`, `last`, `open` and `note` fields. Paper
+  `date`, `minutes` and `equipment` are optional.
+- Add a [site/guides/](site/guides/) JSON file keyed by year. Keys are
+  `bank-id:ref` for LaTeX-bank papers, or `subject-id/paper-id:ref` for other
+  subjects. Each guide contains a focus, a follow-up hint, a checkpoint and an
+  activity. The maths pilot loads its first hint and solution from the existing
+  LaTeX. Other guides can use `hintMarkdown` and `workedMarkdown` in their JSON.
+  Add HTTPS URLs in `officialAnswer` and `markingScheme` as these become available.
+- Guide URLs include subject, year, paper and question. Use a new archive file
+  when adding an exam year so those URLs and saved practice remain stable.
+
 ## Build and read
 
 Run these commands from the repository root. Index builds require Python 3.10+

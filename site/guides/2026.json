@@ -1,0 +1,68 @@
+{
+  "general-1:Q1": {
+    "focus": "Find the middle ranked observation in a split stem plot.",
+    "nextHint": "The two lowest nonempty rows contain eight observations altogether. Keep counting in the next row.",
+    "check": {"prompt": "Which rank is the median in the original question?", "value": 13, "success": "Yes. The 13th observation has 12 values on either side."},
+    "activity": {"kind": "median", "title": "Move one observation", "prompt": "Vary the extra observation. When does the median move, and when does it stay fixed?", "min": 0, "max": 16, "step": 1, "start": 8, "label": "Extra observation"}
+  },
+  "general-1:Q2": {
+    "focus": "Use the lower and upper halves of the same stem plot to find the IQR.",
+    "nextHint": "Use ranks 6 and 7 for the lower quartile, and ranks 19 and 20 for the upper quartile.",
+    "check": {"prompt": "What upper quartile do you get?", "value": 28, "success": "Yes. The mean of the 19th and 20th observations gives the upper quartile."},
+    "activity": {"kind": "choice", "title": "Shift every observation", "prompt": "Suppose every score is increased by 3. What happens to the IQR?", "options": ["It increases by 3", "It stays the same", "It increases by 6"], "answer": 1, "reason": "Both quartiles increase by 3, so their difference is unchanged."}
+  },
+  "general-2:Q3": {
+    "focus": "Translate between original scores, standard deviations and the normal model.",
+    "nextHint": "The empirical rule puts 68% within one standard deviation and 95% within two. The extra mass is split equally across the tails.",
+    "check": {"prompt": "How many students are expected below 64 in part (b)?", "value": 320, "success": "Yes. The lower tail contains 16% of the 2,000 students."},
+    "activity": {"kind": "choice", "title": "Change the group size", "prompt": "Keep the mean and standard deviation fixed. If there are 500 students, how many are expected below one standard deviation from the mean?", "options": ["80", "160", "340"], "answer": 0, "reason": "The lower tail still holds 16%, and 0.16 × 500 = 80."}
+  },
+  "methods-1:Q1": {
+    "focus": "Choose a differentiation strategy that matches each expression.",
+    "nextHint": "In part (b), write the reciprocal term as −4x⁻¹. Check the sign after differentiating.",
+    "check": {"prompt": "Enter f′(3) for part (b), as a fraction or decimal.", "value": 0.9444444444444444, "tolerance": 0.00005, "success": "Yes. The two derivative terms at x = 3 are 1/2 and 4/9."},
+    "activity": {"kind": "tangent", "title": "Move the tangent", "prompt": "This example uses y = x². Predict where the tangent is horizontal, then move the point to check.", "min": -3, "max": 3, "step": 0.25, "start": 1, "label": "Point x-coordinate"}
+  },
+  "methods-1:Q2": {
+    "focus": "Recover a function from its derivative and one point on its graph.",
+    "nextHint": "Differentiating e³ˣ introduces a factor of 3, so its antiderivative needs a coefficient of 1/3.",
+    "check": {"prompt": "What coefficient must multiply e³ˣ in an antiderivative?", "value": 0.3333333333333333, "tolerance": 0.00005, "success": "Yes. Differentiating (1/3)e³ˣ gives e³ˣ."},
+    "activity": {"kind": "choice", "title": "Change the point condition", "prompt": "For the same derivative, what happens if the required value of f(2) increases by 4?", "options": ["The graph moves up 4", "The graph moves right 4", "The gradient increases by 4"], "answer": 0, "reason": "The derivative fixes the shape. Only the integration constant increases by 4."}
+  },
+  "methods-2:B1": {
+    "focus": "Read roots from factors and reason about how they move as the parameter changes.",
+    "nextHint": "To get a turning point on the x-axis, equate pairs of roots. Check that the third root stays distinct.",
+    "check": {"prompt": "Which condition gives three positive roots, counting multiplicity?", "options": ["d > 0", "d > 1", "0 < d < 1"], "answer": 1, "success": "Yes. The factor with root d − 1 imposes the strongest restriction."},
+    "activity": {"kind": "choice", "title": "Compare root multiplicities", "prompt": "Replace the cubic with (x − 2)³. What happens at x = 2?", "options": ["The graph turns on the axis", "The graph crosses the axis with a horizontal tangent", "The graph has a vertical asymptote"], "answer": 1, "reason": "The odd multiplicity produces a sign change. The derivative vanishes there, so it is a stationary point of inflection."}
+  },
+  "specialist-1:Q3": {
+    "focus": "Find a common perpendicular and rescale it to unit length.",
+    "nextHint": "One direction vector has components (−1, 1, 0) and the other has (1, 0, 1). Their cross product has a nonzero component in each coordinate.",
+    "check": {"prompt": "How many distinct unit vectors are perpendicular to both directions?", "value": 2, "success": "Yes. The common perpendicular is a line with two opposite unit directions."},
+    "activity": {"kind": "choice", "title": "Reverse one direction", "prompt": "If you replace AB with BA before taking the cross product, what changes?", "options": ["The cross product reverses direction", "The cross product doubles in length", "The result becomes zero"], "answer": 0, "reason": "Reversing AB multiplies one input by −1. It reverses the product while preserving its magnitude and the two possible unit vectors."}
+  },
+  "specialist-1:Q7": {
+    "focus": "Carry an induction hypothesis from the first k terms to the first k + 1 terms.",
+    "nextHint": "After factoring out (2k + 1)/3, the bracket should factor as (k + 1)(2k + 3).",
+    "check": {"prompt": "Which term must you add in the inductive step?", "options": ["(2k − 1)²", "(2k)²", "(2k + 1)²"], "answer": 2, "success": "Yes. Substituting i = k + 1 into (2i − 1)² gives that term."},
+    "activity": {"kind": "choice", "title": "Start a different induction", "prompt": "To prove a claim for every integer n ≥ 4 by the step k to k + 1, which base case is required?", "options": ["n = 1", "n = 3", "n = 4"], "answer": 2, "reason": "The first allowed value is 4. The induction step then reaches every larger integer."}
+  },
+  "specialist-2:B4": {
+    "focus": "Use position and velocity vectors to reason about distance and triangle area.",
+    "nextHint": "Each light starts at a different positive axis intercept and travels to the next one. Cyclic permutations preserve distances.",
+    "check": {"prompt": "What is the angle between the red and yellow velocity vectors, in degrees?", "value": 120, "success": "Yes. Their dot product is −100 and the product of their magnitudes is 200."},
+    "activity": {"kind": "lights", "title": "Follow the three lights", "prompt": "Predict when the lights are closest together. Move time and compare the distance with your prediction.", "min": 0, "max": 10, "step": 0.25, "start": 0, "label": "Time in seconds"}
+  },
+  "foundation:A1": {
+    "focus": "Find a percentage of a duration without changing its units.",
+    "nextHint": "Twenty per cent is one fifth. Divide the total minutes into five equal parts.",
+    "check": {"prompt": "How many minutes did the taxi spend stationary?", "value": 16, "success": "Yes. One fifth of 80 minutes is 16 minutes."},
+    "activity": {"kind": "percentage", "title": "Adjust the stopped time", "prompt": "Try different stopped percentages for a 90-minute trip. What percentage makes the stopped time exactly 45 minutes?", "min": 0, "max": 100, "step": 5, "start": 25, "label": "Stopped percentage"}
+  },
+  "foundation:B4": {
+    "focus": "Match units before calculating and use ceilings for the quantities requested.",
+    "nextHint": "A full truck contains 20 × 0.8 cubic metres. If the total needs a fraction of another truckload, count one more trip.",
+    "check": {"prompt": "How many truckloads are needed in part (b)?", "value": 219, "success": "Yes. The last load is partial, so 218 full loads are not enough."},
+    "activity": {"kind": "choice", "title": "Change the truck capacity", "prompt": "Suppose a truck carries 25 m³ and the excavation produces 251 m³. How many trips are needed?", "options": ["10", "10.04", "11"], "answer": 2, "reason": "Ten full loads remove 250 m³. A final trip is needed for the remaining cubic metre."}
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {"id": "general-mathematics", "name": "General Mathematics", "group": "Mathematics", "theme": "blue", "symbol": "▥", "description": "Data analysis, financial modelling, matrices and networks."},
+  {"id": "mathematical-methods", "name": "Mathematical Methods", "group": "Mathematics", "theme": "purple", "symbol": "ƒ", "description": "Functions, calculus, probability and statistics."},
+  {"id": "specialist-mathematics", "name": "Specialist Mathematics", "group": "Mathematics", "theme": "teal", "symbol": "∑", "description": "Proof, complex numbers, vectors and advanced calculus."},
+  {"id": "foundation-mathematics", "name": "Foundation Mathematics", "group": "Mathematics", "theme": "amber", "symbol": "%", "description": "Applied numeracy, measurement, finance and data."}
+]
