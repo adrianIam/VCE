@@ -86,6 +86,21 @@ def markup(text, kind):
     return result
 
 
+def question_prompt(year, subject, paper, ref, guide, route):
+    directory = SITE / "questions" / str(year) / subject / paper
+    path = directory / f"{ref.lower()}.md"
+    require(path.is_file(), f"Missing question prompt {path.relative_to(ROOT)}")
+    content = path.read_text(encoding="utf-8").strip()
+    require(bool(content), f"Empty question prompt {path.relative_to(ROOT)}")
+    if "questionContext" in guide:
+        name = guide["questionContext"]
+        require(SLUG.fullmatch(name), f"Invalid shared question context {name}")
+        context = (directory / f"{name}.md").read_text(encoding="utf-8").strip()
+        require(bool(context), f"Empty shared question context {name}")
+        content = f"{context}\n\n{content}"
+    return markup(content, "markdown").replace('src="assets/', f'src="{link(route, "assets")}')
+
+
 def load_catalogue():
     subjects = read_json(SITE / "subjects.json")
     by_subject = {subject["id"]: subject for subject in subjects}
@@ -154,7 +169,8 @@ def load_catalogue():
                         hint = markup(guide["hintMarkdown"], "markdown")
                         worked = markup(guide["workedMarkdown"], "markdown")
                     require(hint and worked, f"Empty guide text for {key}")
-                    question["guide"] = {**guide, "hint": hint, "worked": worked}
+                    prompt = question_prompt(year, subject["id"], paper_slug, ref, guide, question["route"])
+                    question["guide"] = {**guide, "prompt": prompt, "hint": hint, "worked": worked}
                 paper["questions"].append(question)
             require(paper["questions"], f"Paper {base} has no questions")
             papers.append(paper)
@@ -520,8 +536,6 @@ def guide_page(paper, question, latest):
     else:
         inputs = f'''<label for="checkpoint">{esc(check["prompt"])}</label>
 <input id="checkpoint" name="checkpoint" type="text" inputmode="text" autocomplete="off" placeholder="Enter a number">'''
-    source_label = f'Official paper · {source_pages(question)}' if source_pages(question) else "Official paper"
-    note = f'<p class="notice">{esc(question["note"])}</p>' if question.get("note") else ""
     supplement = series_markup(question["supplement"]) if "supplement" in question else ""
     config = {"key": route, "check": check, "activity": guide["activity"]}
     official = []
@@ -538,18 +552,17 @@ def guide_page(paper, question, latest):
 <h1>{esc(question["topic"])}</h1><p>{esc(guide["focus"])}</p>
 </header>
 <div class="guide-layout">
+<section class="guide-card guide-question" id="question"><h2>Question</h2>
+<div class="question-content">{guide["prompt"]}</div>
+{supplement}<p class="muted question-credit">Adapted from the VCAA exam question.</p></section>
 <aside class="guide-sidebar" aria-label="Study controls">
 <div class="guide-sidebar-inner">
 <div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
 <p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
-<nav aria-label="On this guide"><a href="#question">Official question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
 <button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
 </div></aside>
 <div class="guide-main">
-<section class="guide-card" id="question"><h2>Official question</h2>
-<p>Open {esc(ref)} in the official paper. Keep it alongside this guide as you work.</p>
-<a class="button secondary" href="{esc(source(paper, question))}" target="_blank" rel="noopener">{esc(source_label)}</a>
-{note}{supplement}</section>
 <section class="guide-card" id="attempt"><h2>Your attempt</h2>
 <label for="attempt-draft" class="sr-only">Write your attempt</label>
 <textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
@@ -569,7 +582,7 @@ def guide_page(paper, question, latest):
 <div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
 <button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
 </section>
-<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The official source and worked solution are available above.</p></noscript>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
 </div></div></div>{script_data(config, "guide-config")}'''
     return shell(route, f'{question["topic"]} · {paper["year"]} {ref}', body, latest, "guide-page")
 
@@ -578,9 +591,9 @@ def study_page(latest):
     route = "how-to-study"
     body = f'''<div class="wrap inner-page">
 {crumbs(route, [("How to study", None)])}
-<header class="page-intro"><h1>How to study</h1><p>Use the original paper alongside each interactive guide.</p></header>
+<header class="page-intro"><h1>How to study</h1><p>Start with the question at the top of each interactive guide.</p></header>
 <ol class="instruction-list">
-<li><h2>Try the exam question</h2><p>Choose a subject, year and paper. Open the official PDF at the listed page and attempt the original question.</p></li>
+<li><h2>Try the exam question</h2><p>Choose a subject, year and paper, then open a guide and try the question before revealing hints.</p></li>
 <li><h2>Check a step</h2><p>Enter a checkpoint answer for immediate feedback. Reveal one hint at a time when you get stuck.</p></li>
 <li><h2>Review the reasoning</h2><p>Open the worked solution or switch to Learn to see the reasoning. Use the related activity to test the method in another case.</p></li>
 <li><h2>Keep track</h2><p>Mark questions as practised. Your drafts and progress are stored in your current browser.</p></li>

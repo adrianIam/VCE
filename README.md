@@ -24,9 +24,10 @@ python3 -m http.server 8000 --directory dist
 
 The pilot covers seven papers and includes 12 interactive guides. Practice mode
 starts with hints and worked solutions closed. Drafts, checkpoint entries and
-practice status stay in the current browser. The original question opens in the
-official PDF. Each pilot guide has an original checkpoint and a related
-activity. Official answers and marking schemes have placeholders.
+practice status stay in the current browser. Each guide starts with an adapted
+exam question, with LaTeX maths rendered as MathML. Each pilot guide has an
+original checkpoint and a related activity. Official answers and marking
+schemes have placeholders.
 
 ### Extend the archive
 
@@ -45,6 +46,12 @@ activity. Official answers and marking schemes have placeholders.
   activity. The maths pilot loads its first hint and solution from the existing
   LaTeX. Other guides can use `hintMarkdown` and `workedMarkdown` in their JSON.
   Add HTTPS URLs in `officialAnswer` and `markingScheme` as these become available.
+- Add each guide's prompt under [site/questions/](site/questions/) using
+  `year/subject-id/paper-id/ref.md`, with a lowercase reference. Use `$...$`
+  for inline LaTeX and `$$...$$` for display maths. If multiple questions
+  share context, set `questionContext` to the shared Markdown file's stem in
+  the same directory. Store redrawn figures in `site/assets/problem-figures/`
+  and reference them as `assets/problem-figures/file.svg` in Markdown.
 - Guide URLs include subject, year, paper and question. Use a new archive file
   when adding an exam year so those URLs and saved practice remain stable.
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260">
+  <title>Blank three-dimensional axes for sketching the paths</title>
+  <g fill="none" stroke="#526580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 170H315m-8-4 8 4-8 4M142 170V18m-4 8 4-8 4 8M142 170 30 246m9-2-9 2 5-8"/>
+    <path d="M137 107h10m-10-64h10m62 122v10m63-10v10m-174 21 6 8m-48 22 6 8"/>
+  </g>
+  <g fill="#243650" font-family="system-ui, sans-serif" font-size="13">
+    <text x="126" y="160">O</text>
+    <text x="154" y="26">z</text>
+    <text x="153" y="48">100</text>
+    <text x="153" y="112">50</text>
+    <text x="201" y="191">50</text>
+    <text x="260" y="191">100</text>
+    <text x="323" y="175">y</text>
+    <text x="111" y="213">50</text>
+    <text x="66" y="246">100</text>
+    <text x="15" y="251">x</text>
+  </g>
+</svg>

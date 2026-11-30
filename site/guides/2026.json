@@ -1,11 +1,13 @@
 {
   "general-1:Q1": {
+    "questionContext": "rugby-scores",
     "focus": "Find the middle ranked observation in a split stem plot.",
     "nextHint": "The two lowest nonempty rows contain eight observations altogether. Keep counting in the next row.",
     "check": {"prompt": "Which rank is the median in the original question?", "value": 13, "success": "Yes. The 13th observation has 12 values on either side."},
     "activity": {"kind": "median", "title": "Move one observation", "prompt": "Vary the extra observation. When does the median move, and when does it stay fixed?", "min": 0, "max": 16, "step": 1, "start": 8, "label": "Extra observation"}
   },
   "general-1:Q2": {
+    "questionContext": "rugby-scores",
     "focus": "Use the lower and upper halves of the same stem plot to find the IQR.",
     "nextHint": "Use ranks 6 and 7 for the lower quartile, and ranks 19 and 20 for the upper quartile.",
     "check": {"prompt": "What upper quartile do you get?", "value": 28, "success": "Yes. The mean of the 19th and 20th observations gives the upper quartile."},
