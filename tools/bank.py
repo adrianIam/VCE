@@ -15,6 +15,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "sources"
 BUILD = ROOT / "build"
+TRANSCRIPTIONS = ROOT / "transcriptions"
 ORIGIN = "https://www.vic.gov.au/sites/default/files/2026-11/"
 SUBJECTS = {
     "general": "General Mathematics",
@@ -178,7 +179,7 @@ def generate(papers):
             content += macro("input", f"{group}/official.tex")
         for paper in active:
             content += macro("input", Path(paper["table"]).with_suffix(".tex").as_posix())
-        content += "\\PrintEditorial\n"
+        content += "\\PrintTranscriptions\n\\PrintEditorial\n"
         for paper in active:
             ranges = ",".join(f"{first}-{last}" for first, last in paper["question_pages"])
             content += macro("OfficialPages", paper["id"], paper["file"], ranges)
@@ -187,6 +188,43 @@ def generate(papers):
 
 def matches_hash(path, expected):
     return hashlib.sha256(path.read_bytes()).hexdigest() == expected
+
+
+def read_transcriptions(papers):
+    """Load reviewed question files tied to a specific official PDF edition."""
+    transcriptions = {}
+    for paper in papers:
+        directory = TRANSCRIPTIONS / paper["id"]
+        if not directory.exists():
+            continue
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        require(manifest["source_sha256"] == paper["sha256"],
+                f"{paper['id']}: transcription was checked against a different source PDF")
+        questions = manifest["questions"]
+        require(questions.keys() <= {row["ref"] for row in paper["questions"]},
+                f"{paper['id']}: unknown question in transcription manifest")
+        for row in paper["questions"]:
+            ref = row["ref"]
+            if ref not in questions:
+                continue
+            key = f"{paper['id']}:{ref}"
+            record = questions[ref]
+            path = directory / f"{ref}.tex"
+            require(matches_hash(path, record["sha256"]), f"{key}: transcription checksum differs")
+            content = path.read_text(encoding="utf-8").strip()
+            require(bool(content), f"{key}: empty transcription")
+            figures = record.get("figures", {})
+            used = set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", content))
+            require(used == figures.keys(), f"{key}: figure references differ from the manifest")
+            for name, figure in figures.items():
+                require(re.fullmatch(r"[a-z0-9-]+\.png", name) and figure["alt"].strip(),
+                        f"{key}: invalid figure name or missing alternative text")
+                image = directory / "figures" / name
+                require(matches_hash(image, figure["sha256"]), f"{key}: figure checksum differs: {name}")
+            transcriptions[key] = {"path": path, "content": content, "figures": figures,
+                                   "marks": row["marks"], "source": ORIGIN + paper["file"],
+                                   "open": row["open"], "last": row["last"]}
+    return transcriptions
 
 
 def obtain(papers, cache=None):
@@ -240,12 +278,23 @@ def verify_sources(papers):
         print(f"{paper['id']}: {len(observed)} questions match the official PDF")
 
 
-def build(subject, local, engine):
+def build(subject, local, engine, transcriptions=None):
     BUILD.mkdir(exist_ok=True)
-    edition = "full" if local else "index"
+    edition = "transcribed" if transcriptions else ("full" if local else "index")
     name = f"VCE-2026-{subject}-{edition}"
     job = BUILD / f"{name}.tex"
     body = (r"\def\BankLocal{1}" + "\n" if local else "")
+    if transcriptions:
+        entries = BUILD / f"{name}-entries.tex"
+        write(entries, "".join(
+            macro("DeclareTranscription", key, item["marks"],
+                  item["path"].relative_to(ROOT).as_posix(),
+                  item["path"].parent.relative_to(ROOT).as_posix(),
+                  item["source"], item["open"], item["last"])
+            for key, item in transcriptions.items()
+        ))
+        body += r"\def\BankTranscriptions{" + entries.relative_to(ROOT).as_posix() + "}\n"
+        body += r"\def\BankTranscriptionCount{" + str(len(transcriptions)) + "}\n"
     body += macro("input", "bank.tex" if subject == "all" else f"{subject}/bank.tex")
     write(job, body)
     command = [engine, "-interaction=nonstopmode", "-halt-on-error",
@@ -262,8 +311,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("generate", "build", "verify"))
     parser.add_argument("--subject", choices=("all", *SUBJECTS), default="all")
-    parser.add_argument("--with-official-pages", action="store_true",
-                        help="fetch and compile exact source pages on this computer")
+    edition = parser.add_mutually_exclusive_group()
+    edition.add_argument("--with-official-pages", action="store_true",
+                         help="fetch and compile exact source pages on this computer")
+    edition.add_argument("--with-transcriptions", action="store_true",
+                         help="load the reviewed LaTeX question statements")
     parser.add_argument("--from-directory", type=Path, metavar="DIR",
                         help="use existing canonical PDF filenames from DIR")
     parser.add_argument("--engine", default=os.environ.get("VCE_LATEX", "pdflatex"))
@@ -271,16 +323,22 @@ def main():
     papers = read_papers()
     validate_editorial(papers)
     active = [paper for paper in papers if args.subject in ("all", paper["subject"])]
+    transcriptions = None
+    if args.with_transcriptions:
+        transcriptions = read_transcriptions(active)
+        require(bool(transcriptions), "No reviewed transcriptions for the selected subject")
     if args.action == "verify":
         obtain(active, args.from_directory)
         verify_sources(active)
+        if args.with_transcriptions:
+            print(f"Verified source pins and file checksums for {len(transcriptions)} transcriptions")
     else:
         generate(papers)
         if args.action == "build":
             if args.with_official_pages:
                 obtain(active, args.from_directory)
                 verify_sources(active)
-            build(args.subject, args.with_official_pages, args.engine)
+            build(args.subject, args.with_official_pages, args.engine, transcriptions)
 
 
 if __name__ == "__main__":

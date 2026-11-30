@@ -1,17 +1,18 @@
 # 2026 VCE Mathematics Question Bank
 
-A LaTeX pilot covering every numbered question in the seven 2026 VCE mathematics
+A pilot indexing all 161 numbered questions in the seven 2026 VCE mathematics
 papers. Each entry keeps the original paper, section, question number, marks,
-part labels and PDF pages. The 12 pilot guides offer original hints and worked
-solutions across all seven papers.
+part labels and PDF pages. The 12 pilot guides offer independent hints and worked
+solutions across all seven papers. The editable LaTeX bank currently covers all
+nine questions in Mathematical Methods Examination 1.
 
-| Subject | LaTeX entry point | Papers | Questions | Marks |
-| --- | --- | ---: | ---: | ---: |
-| General Mathematics | [general/bank.tex](general/bank.tex) | 2 | 58 | 100 |
-| Mathematical Methods | [methods/bank.tex](methods/bank.tex) | 2 | 34 | 120 |
-| Specialist Mathematics | [specialist/bank.tex](specialist/bank.tex) | 2 | 37 | 120 |
-| Foundation Mathematics | [foundation/bank.tex](foundation/bank.tex) | 1 | 32 | 80 |
-| All subjects | [bank.tex](bank.tex) | 7 | 161 | 420 |
+| Subject | LaTeX entry point | Papers | Indexed | Transcribed | Marks |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| General Mathematics | [general/bank.tex](general/bank.tex) | 2 | 58 | 0 | 100 |
+| Mathematical Methods | [methods/bank.tex](methods/bank.tex) | 2 | 34 | 9 | 120 |
+| Specialist Mathematics | [specialist/bank.tex](specialist/bank.tex) | 2 | 37 | 0 | 120 |
+| Foundation Mathematics | [foundation/bank.tex](foundation/bank.tex) | 1 | 32 | 0 | 80 |
+| All subjects | [bank.tex](bank.tex) | 7 | 161 | 9 | 420 |
 
 ## Interactive guide website
 
@@ -24,10 +25,11 @@ python3 -m http.server 8000 --directory dist
 
 The pilot covers seven papers and includes 12 interactive guides. Practice mode
 starts with hints and worked solutions closed. Drafts, checkpoint entries and
-practice status stay in the current browser. Each guide starts with an adapted
-exam question, with LaTeX maths rendered as MathML. Each pilot guide has an
-original checkpoint and a related activity. Official answers and marking
-schemes have placeholders.
+practice status stay in the current browser. Question pages and guides use the
+same editable LaTeX as the PDF bank, with maths rendered as MathML. Where
+transcription is pending, the guide links to the official question. Each pilot
+guide has an independent checkpoint and a related activity. Official answers
+and marking schemes have placeholders.
 
 ### Extend the archive
 
@@ -46,12 +48,8 @@ schemes have placeholders.
   activity. The maths pilot loads its first hint and solution from the existing
   LaTeX. Other guides can use `hintMarkdown` and `workedMarkdown` in their JSON.
   Add HTTPS URLs in `officialAnswer` and `markingScheme` as these become available.
-- Add each guide's prompt under [site/questions/](site/questions/) using
-  `year/subject-id/paper-id/ref.md`, with a lowercase reference. Use `$...$`
-  for inline LaTeX and `$$...$$` for display maths. If multiple questions
-  share context, set `questionContext` to the shared Markdown file's stem in
-  the same directory. Store redrawn figures in `site/assets/problem-figures/`
-  and reference them as `assets/problem-figures/file.svg` in Markdown.
+- Add reviewed question LaTeX and figure records under
+  [transcriptions/](transcriptions/). The PDF bank and site use the same files.
 - Guide URLs include subject, year, paper and question. Use a new archive file
   when adding an exam year so those URLs and saved practice remain stable.
 
@@ -64,7 +62,7 @@ require Poppler's `pdftotext`.
 
 ```sh
 python3 tools/bank.py build
-python3 tools/bank.py build --subject methods
+python3 tools/bank.py build --subject methods --with-transcriptions
 python3 tools/bank.py build --subject methods --with-official-pages
 ```
 
@@ -73,6 +71,10 @@ to build one subject. The default, `all`, builds a combined index. The page
 number for each question links to the official paper. A dagger marks a shared
 stimulus that begins on an earlier page. Follow **Hint** and **Work** separately
 to practise before seeing a solution.
+
+The transcribed edition links each transcribed question reference to its
+typeset statement. See the [transcription format and source receipts](transcriptions/)
+to add a paper or correct an existing statement.
 
 The full build fetches and verifies the pinned Victorian Government PDFs and
 appends the original question pages locally. Index links then jump to the
@@ -107,8 +109,8 @@ marks and starting pages against all pinned PDFs.
   material for B9(b).
 - Specialist Mathematics Examination 2, Section B, Question 4(c)(i) uses the
   coefficient set in the corrected official PDF.
-- The Victorian Curriculum and Assessment Authority owns the original
-  examination material. The project links to the original papers, and the
-  full-page build uses local copies. See the
+- © Victorian Curriculum and Assessment Authority. Questions and diagrams are
+  reproduced with permission. Each question page links to the relevant
+  official paper. See the
   [Victorian Government's list of the 2026 papers](https://www.vic.gov.au/vcaa-examinations-2026)
   and the [VCAA copyright policy](https://www.vcaa.vic.edu.au/footer/copyright).

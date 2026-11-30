@@ -1,0 +1,71 @@
+{
+  "source_sha256": "3cf1f333545fa61709cf54506c5d51aa449d938e61e6d1b86170c1277864fb2f",
+  "questions": {
+    "Q1": {
+      "sha256": "22d58c1f72f871fed6ec9fc119dda79ab57e9dd11b2e24f5e62681381a62face"
+    },
+    "Q2": {
+      "sha256": "a996b6f0212ce76e356d5871e96144ea59af2cc25a1e387e023f19696c82f88d"
+    },
+    "Q3": {
+      "sha256": "ff740d8a332ef3963547e9aae8ff4482713df95b74ced988393c9b1f6a25dd87"
+    },
+    "Q4": {
+      "sha256": "2c58c02521e97dbc105b09552f07458d2acb53721af1315cc4f21bcaf6a61613"
+    },
+    "Q5": {
+      "sha256": "e409ff99f4988b748b4ea78f9ea602c518909069161833d383ec9b07d9e858ef",
+      "figures": {
+        "q5-graph.png": {
+          "sha256": "cc47b07a49aed3ba117c38f2b7cefe84cea3de36cb9f0945dea11a5ac8ff2adf",
+          "page": 6,
+          "clip": [
+            67,
+            128,
+            451,
+            478
+          ],
+          "alt": "Graph of y = g(x) on a unit grid. The curve starts at (−4, −4), passes through (0, 2), and rises with decreasing slope."
+        }
+      }
+    },
+    "Q6": {
+      "sha256": "455897fab22405cf7a8df970d9717c1f127f0d3c45c2c1ea87f0313428ff54dd",
+      "figures": {
+        "q6-graph.png": {
+          "sha256": "d9f5e229f9a76aecf6aed9ebf8d569e2d49d965ea24bbd8007afe02076974b81",
+          "page": 8,
+          "clip": [
+            99,
+            382,
+            418,
+            667
+          ],
+          "alt": "Graph of y = f(x) from x = 0 to x = 6, plotted on a grid. It passes through (0, 1), (2, 1), (4, 1) and (6, 1), with troughs at (1, −1) and (5, −1) and a crest at (3, 3)."
+        }
+      }
+    },
+    "Q7": {
+      "sha256": "42fbdfdb5ee0f32ddf2f6f79c794d4e00f1268415ca688ba6e27cc9fee594d5d",
+      "figures": {
+        "q7-triangles.png": {
+          "sha256": "76e883e9262a03c5e4f5d929e0c1816e44e36fb18030d0db1f0e27088f738f57",
+          "page": 10,
+          "clip": [
+            35,
+            181,
+            486,
+            357
+          ],
+          "alt": "Two coordinate diagrams show the right-angled triangle OQP when P is on y = f(x), first above the x-axis and then below it. In each, O is the origin and Q(x, 0) is vertically aligned with P(x, f(x))."
+        }
+      }
+    },
+    "Q8": {
+      "sha256": "7d4dea48828ae4dbaaed60c3e4c3fe4ed4f2b5322d28445cd06f68abe48dc672"
+    },
+    "Q9": {
+      "sha256": "dd7328ee5767ee75c2697bde7aaffde4dd7c3c53bc1ae1725e6f790e2609c68d"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# Exam question transcriptions
+
+Each paper has a directory named after its ID in [the paper manifest](../data/papers.json).
+Put the LaTeX body in `<paper-id>/<reference>.tex` using the original section,
+question and part labels. The catalogue supplies the title, question number,
+total marks and official page link. Keep the wording, maths, options and tables
+editable, with `\item[a.]` or `\item[i.]` for printed part labels and marks beside
+the relevant parts. Preserve original references to other questions and pages.
+
+For a source diagram or graph, crop only the figure and include it with
+`\includegraphics[width=...]{name.png}`. Put the image in the paper's `figures/`
+directory. Name it with lowercase letters, digits and hyphens. The manifest
+records the figure's checksum, source PDF page, crop coordinates in PDF points
+from the top left, and alternative text for the website.
+
+Compare each transcription with the official paper before recording it in
+`manifest.json`. Check the wording, notation, part labels, marks and any
+figure, choice, table or shared stimulus. Record the official PDF's
+`source_sha256` and each reviewed question file's `sha256` under `questions`.
+List figure records under the relevant question's `figures` key. The [first
+paper's manifest](methods-1/manifest.json) demonstrates the format.
+
+Build and check the reviewed statements from the repository root.
+
+```sh
+python3 tools/bank.py verify --with-transcriptions
+python3 tools/bank.py build --with-transcriptions
+python3 tools/build_site.py
+```
+
+© Victorian Curriculum and Assessment Authority. The official questions and
+diagrams are reproduced with permission. Current versions are available from
+the [Victorian Government's 2026 examinations listing](https://www.vic.gov.au/vcaa-examinations-2026#2026-mathematics-examinations).

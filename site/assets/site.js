@@ -52,7 +52,7 @@ function initSearch() {
       topic.textContent = row.topic;
       context.textContent = `${row.subject} · ${row.year} · ${row.paper} · ${row.ref}`;
       kind.className = row.guide ? "pill available" : "pill";
-      kind.textContent = row.guide ? "Interactive guide" : "Paper only";
+      kind.textContent = row.guide ? "Interactive guide" : row.transcribed ? "Read question" : "Paper only";
       anchor.append(topic, context, kind);
       item.append(anchor);
       list.append(item);

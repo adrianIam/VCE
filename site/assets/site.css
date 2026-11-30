@@ -203,7 +203,7 @@ table { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .guide-card > h2, .card-heading { margin-bottom: .6rem; }
 .guide-card > p:not(.official-status) { margin-bottom: .72rem; }
 .question-content > * + * { margin-top: .75rem; }
-.question-content ol { padding-left: 1.5rem; }
+.question-content ol { list-style: none; padding-left: 1.5rem; }
 .question-content li + li { margin-top: .45rem; }
 .question-content li > ol, .question-content li > p + p { margin-top: .4rem; }
 .question-content img { display: block; height: auto; margin-block: .65rem; }
