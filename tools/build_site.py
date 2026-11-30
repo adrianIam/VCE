@@ -240,6 +240,7 @@ def shell(route, title, body, latest, page_class="", active="catalogue"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>{esc(title)} · VCE Exam Guides</title>
+<link rel="icon" type="image/svg+xml" href="{link(route, "assets")}vce-logo.svg">
 <link rel="stylesheet" href="{link(route, "assets")}site.css">
 <script src="{link(route, "assets")}site.js" defer></script>
 </head>
@@ -247,7 +248,7 @@ def shell(route, title, body, latest, page_class="", active="catalogue"):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
-    <a class="brand" href="{home_href(route)}"><span class="brand-mark" aria-hidden="true">V</span><span>VCE Exam Guides</span></a>
+    <a class="brand" href="{home_href(route)}"><img class="brand-mark" src="{link(route, "assets")}vce-logo.svg" width="40" height="40" alt=""><span>VCE Exam Guides</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       {nav("Catalogue", "catalogue", "")}
       {nav("How to study", "study", "how-to-study")}

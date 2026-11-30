@@ -50,7 +50,7 @@ button:disabled { cursor: default; }
 .site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 70px; display: flex; align-items: center; gap: clamp(22px, 5vw, 76px); }
 .brand { display: inline-flex; align-items: center; gap: .7rem; flex-shrink: 0; font-weight: 780; letter-spacing: -.03em; color: var(--ink); text-decoration: none; }
-.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 9px; background: var(--blue); color: #fff; font-size: 1.16rem; font-weight: 800; }
+.brand-mark { display: block; width: 40px; height: 40px; flex: none; }
 .main-nav { display: flex; align-items: center; gap: clamp(17px, 3vw, 33px); align-self: stretch; }
 .main-nav a { position: relative; display: grid; place-items: center; text-decoration: none; color: var(--muted); font-size: .92rem; white-space: nowrap; }
 .main-nav a[aria-current] { color: var(--blue-dark); font-weight: 700; }
@@ -274,7 +274,7 @@ input[type="range"] { width: 100%; margin-inline: 0; }
   .wrap { width: calc(100% - 28px); }
   .header-inner { flex-wrap: wrap; min-height: unset; gap: 0 .65rem; padding-top: .65rem; }
   .brand { font-size: .95rem; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand-mark { width: 35px; height: 35px; }
   .main-nav { order: 3; width: 100%; gap: 1rem; }
   .main-nav a { min-height: 42px; font-size: .88rem; }
   .archive-year { font-size: .73rem; }
