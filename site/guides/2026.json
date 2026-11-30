@@ -64,5 +64,26 @@
     "nextHint": "A full truck contains 20 × 0.8 cubic metres. If the total needs a fraction of another truckload, count one more trip.",
     "check": {"prompt": "How many truckloads are needed in part (b)?", "value": 219, "success": "Yes. The last load is partial, so 218 full loads are not enough."},
     "activity": {"kind": "choice", "title": "Change the truck capacity", "prompt": "Suppose a truck carries 25 m³ and the excavation produces 251 m³. How many trips are needed?", "options": ["10", "10.04", "11"], "answer": 2, "reason": "Ten full loads remove 250 m³. A final trip is needed for the remaining cubic metre."}
+  },
+  "foundation:B6": {
+    "focus": "Compare consecutive bars, read a range and identify a median year.",
+    "nextHint": "Compare the highest and lowest bars for the range. With 15 bars, the median is the eighth height in ascending order.",
+    "check": {
+      "prompt": "Which year corresponds to the median attendance?",
+      "value": 2013,
+      "success": "Yes. The bar for 2013 has seven lower bars and seven higher bars."
+    },
+    "activity": {
+      "kind": "choice",
+      "title": "Extend the attendance series",
+      "prompt": "If the next year had an estimated 5.0 million visits, how would the range of the series change?",
+      "options": [
+        "It would increase",
+        "It would decrease",
+        "It would stay the same"
+      ],
+      "answer": 2,
+      "reason": "The added value is between the existing minimum and maximum, so neither endpoint changes."
+    }
   }
 }

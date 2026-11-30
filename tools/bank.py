@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -67,6 +68,8 @@ def read_papers():
                 f"{key}: question numbers or section order differ from the cover")
         allowed = selected_pages(paper)
         covered = set()
+        supplements = paper.get("supplements", {})
+        require(supplements.keys() <= set(expected), f"{key}: unknown supplement question")
         for row in rows:
             key_ref = key + ":" + row["ref"]
             require(REFERENCE.fullmatch(row["ref"]) and row["topic"] and int(row["marks"]) > 0,
@@ -79,6 +82,17 @@ def read_papers():
             pages = set(range(row["open"], row["last"] + 1))
             require(pages <= allowed, f"{key_ref}: a referenced page is outside the question book")
             covered.update(pages)
+            if row["ref"] in supplements:
+                path = (ROOT / supplements[row["ref"]]).resolve()
+                require(path.is_relative_to(ROOT), f"{key_ref}: supplement path is outside the project")
+                series = json.loads(path.read_text(encoding="utf-8"))
+                observations = series["observations"]
+                require(bool(observations) and all(isinstance(year, int) and 1900 <= year <= 9999
+                        and isinstance(value, (int, float)) and math.isfinite(value) and value >= 0
+                        for year, value in observations), f"{key_ref}: invalid attendance series")
+                years = [year for year, _ in observations]
+                require(years == sorted(set(years)), f"{key_ref}: supplement years must be unique and ascending")
+                row["supplement"] = series
         require(covered == allowed, f"{key}: question page coverage has gaps")
         paper["questions"] = rows
     return papers
@@ -129,7 +143,21 @@ def generate(papers):
         content += "\\EndQuestionTable\n"
         for row in paper["questions"]:
             if row["note"]:
-                content += macro("SourceNote", row["ref"], tex(row["note"]))
+                note = tex(row["note"])
+                if "supplement" in row:
+                    note += r" \hyperlink{supplement." + paper["id"] + ":" + row["ref"] + "}{View the data table.}"
+                content += macro("SourceNote", row["ref"], note)
+        for row in paper["questions"]:
+            if "supplement" not in row:
+                continue
+            series = row["supplement"]
+            values = [f"{year} & {value:.2f}" for year, value in series["observations"]]
+            half = (len(values) + 1) // 2
+            table = "".join(f"{left} & {right}\\\\\n"
+                            for left, right in zip(values[:half], values[half:] + [" & "] * (len(values) % 2)))
+            content += macro("BankSeriesSupplement", f'{paper["id"]}:{row["ref"]}',
+                             tex(f'{row["ref"]} supplement. {series["title"]}'), tex(series["unit"]),
+                             table, tex(f'{series["sourceNote"]} {series["methodNote"]}'))
         write(ROOT / Path(paper["table"]).with_suffix(".tex"), content)
 
     for subject in ("all", *SUBJECTS):

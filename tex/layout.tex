@@ -131,6 +131,18 @@
   \tabularnewline
 }
 \newcommand{\SourceNote}[2]{\smallskip {\small\textbf{#1 source note.} #2\par}}
+\newcommand{\BankSeriesSupplement}[5]{%
+  \Needspace{15\baselineskip}
+  \subsection*{\hypertarget{supplement.#1}{#2}}
+  \begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+    \toprule
+    Year & #3 & Year & #3\\
+    \midrule
+    #4
+    \bottomrule
+  \end{tabular}\par
+  {\small\color{muted}#5\par}%
+}
 
 \newcommand{\HintEntries}{}
 \newcommand{\WorkedEntries}{}

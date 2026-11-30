@@ -2,7 +2,7 @@
 
 A LaTeX pilot covering every numbered question in the seven 2026 VCE mathematics
 papers. Each entry keeps the original paper, section, question number, marks,
-part labels and PDF pages. The 11 pilot guides offer original hints and worked
+part labels and PDF pages. The 12 pilot guides offer original hints and worked
 solutions across all seven papers.
 
 | Subject | LaTeX entry point | Papers | Questions | Marks |
@@ -22,7 +22,7 @@ python3 tools/build_site.py
 python3 -m http.server 8000 --directory dist
 ```
 
-The pilot covers seven papers and includes 11 interactive guides. Practice mode
+The pilot covers seven papers and includes 12 interactive guides. Practice mode
 starts with hints and worked solutions closed. Drafts, checkpoint entries and
 practice status stay in the current browser. The original question opens in the
 official PDF. Each pilot guide has an original checkpoint and a related
@@ -92,9 +92,12 @@ marks and starting pages against all pinned PDFs.
 
 ## Source notes
 
-- Foundation Mathematics Section B, Questions 6 and 9 are indexed in full.
-  The official PDF omits the beach attendance graph for B6 and the
-  cappuccino price material for B9(b).
+- Foundation Mathematics B6 has a supplementary attendance series, credited
+  to Life Saving Victoria. The [series data](foundation/supplements/b6-beach-attendance.json)
+  were estimated from the supplied chart. The LaTeX bank includes the table,
+  and the interactive guide includes a redrawn graph.
+- The official Foundation Mathematics PDF omits the cappuccino price
+  material for B9(b).
 - Specialist Mathematics Examination 2, Section B, Question 4(c)(i) uses the
   coefficient set in the corrected official PDF.
 - The Victorian Curriculum and Assessment Authority owns the original

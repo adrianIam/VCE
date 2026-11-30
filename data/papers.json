@@ -46,6 +46,7 @@
     "table": "foundation/exam.tsv", "file": "2026-Foundation-Maths.pdf",
     "sha256": "67aea06aa4350c687bf30f8cc6c6bb1f875eb21ee2a8735789e8904efc0cc60e",
     "date": "17 November 2026", "minutes": 120, "equipment": "Scientific calculator permitted",
-    "pdf_pages": 48, "question_pages": [[3, 28], [30, 41]], "sections": {"A": [20, 20], "B": [12, 60]}
+    "pdf_pages": 48, "question_pages": [[3, 28], [30, 41]], "sections": {"A": [20, 20], "B": [12, 60]},
+    "supplements": {"B6": "foundation/supplements/b6-beach-attendance.json"}
   }
 ]

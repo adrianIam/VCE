@@ -4,6 +4,7 @@
 import argparse
 import html
 import json
+import math
 from pathlib import Path
 import posixpath
 import re
@@ -478,6 +479,36 @@ def activity_markup(activity):
 <div class="details-content"><p>{esc(activity["prompt"])}</p>{controls}</div></details>'''
 
 
+def series_markup(series):
+    observations = series["observations"]
+    largest = max(value for _, value in observations)
+    step = max(1, math.ceil(largest / 6))
+    ceiling = max(1, math.ceil(largest / step)) * step
+    ticks = "".join(f"<span>{tick}</span>" for tick in range(ceiling, -1, -step))
+    bars = "".join(
+        f'<li><div class="series-track"><span style="height:{100 * value / ceiling:.3f}%"></span>'
+        f'</div><span>{year}</span></li>'
+        for year, value in observations
+    )
+    rows = "".join(f'<tr><th scope="row">{year}</th><td>{value:.2f}</td></tr>'
+                   for year, value in observations)
+    title = esc(series["title"])
+    unit = esc(series["unit"])
+    return f'''<figure class="series-figure">
+<figcaption><h3>{title}</h3><p>{unit.capitalize()}</p></figcaption>
+<div class="series-scroll" tabindex="0" role="region" aria-label="Attendance graph. The values are listed in the table below.">
+<div class="series-chart" aria-hidden="true" style="--series-step:{100 * step / ceiling:.4f}%">
+<div class="series-ticks">{ticks}</div>
+<ol class="series-bars">{bars}</ol>
+</div></div>
+<p class="muted series-source">{esc(series["sourceNote"])} {esc(series["methodNote"])}</p>
+<details><summary>Show attendance values</summary>
+<div class="table-scroll"><table><caption class="sr-only">{title}</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">{unit.capitalize()}</th></tr></thead>
+<tbody>{rows}</tbody></table></div></details>
+</figure>'''
+
+
 def guide_page(paper, question, latest):
     guide = question["guide"]
     route = question["route"]
@@ -490,6 +521,7 @@ def guide_page(paper, question, latest):
 <input id="checkpoint" name="checkpoint" type="text" inputmode="text" autocomplete="off" placeholder="Enter a number">'''
     source_label = f'Official paper · {source_pages(question)}' if source_pages(question) else "Official paper"
     note = f'<p class="notice">{esc(question["note"])}</p>' if question.get("note") else ""
+    supplement = series_markup(question["supplement"]) if "supplement" in question else ""
     config = {"key": route, "check": check, "activity": guide["activity"]}
     official = []
     for field, label in (("officialAnswer", "Official answer"), ("markingScheme", "Official marking scheme")):
@@ -516,7 +548,7 @@ def guide_page(paper, question, latest):
 <section class="guide-card" id="question"><h2>Official question</h2>
 <p>Open {esc(ref)} in the official paper. Keep it alongside this guide as you work.</p>
 <a class="button secondary" href="{esc(source(paper, question))}" target="_blank" rel="noopener">{esc(source_label)}</a>
-{note}</section>
+{note}{supplement}</section>
 <section class="guide-card" id="attempt"><h2>Your attempt</h2>
 <label for="attempt-draft" class="sr-only">Write your attempt</label>
 <textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
