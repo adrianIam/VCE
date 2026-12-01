@@ -61,3 +61,225 @@ $Y\mathbin{\to}Z$ for yellow and $Z\mathbin{\to}X$ for blue.
 \item[(d)] Cycling coordinates permutes the light positions, so the three sides are equal for each $t$. For an equilateral triangle with squared side length $s^2$, the area is $(\sqrt3/4)s^2$. The minimum is therefore $5000\sqrt3/4=\boxed{1250\sqrt3\ \mathrm m^2}$.
 \end{enumerate}
 }
+
+\Hint{specialist-1:Q1}{Convert the original zeros to vertical asymptotes and inspect the original sign on each interval.}
+\Hint{specialist-1:Q2}{Find the arguments of z and w from their quadrants.}
+\Hint{specialist-1:Q4}{Use the product rule on both terms containing x and treat y as a function of x.}
+\Hint{specialist-1:Q5}{Use double-angle identities in both the numerator and denominator.}
+\Hint{specialist-1:Q6}{Use base change and integrate the natural logarithm by parts.}
+\Hint{specialist-1:Q8}{Differentiate each position component for velocity, then eliminate t with the secant and tangent identity.}
+\Hint{specialist-1:Q9}{Substitute the line's coordinates into the plane equation and use the plane normal for the angle.}
+\Hint{specialist-1:Q10}{Separate variables and split the reciprocal quadratic into partial fractions.}
+\Hint{specialist-1:Q11}{Write the dot product as a linear combination of the two normal variables.}
+\Hint{specialist-2:A1}{For an upper bound on a \ensuremath{-} b, find upper bounds on both a and \ensuremath{-}b.}
+\Hint{specialist-2:A2}{Trace exactly the loop iterations allowed by the strict comparison.}
+\Hint{specialist-2:A3}{Track zeros of the denominator and the sign of the quotient between those zeros.}
+\Hint{specialist-2:A4}{Count distinct real zeros of the denominator, then include the horizontal asymptote.}
+\Hint{specialist-2:A5}{Factor out z before considering roots of a nonzero complex number.}
+\Hint{specialist-2:A6}{A complex number equals its conjugate exactly when it is real.}
+\Hint{specialist-2:A7}{Transform the limits and include the derivative of secant.}
+\Hint{specialist-2:A8}{Check where the second derivative changes sign rather than just where it is zero.}
+\Hint{specialist-2:A9}{Apply two Euler updates, advancing both x and y after the first step.}
+\Hint{specialist-2:A10}{Translate proportionality into a constant times the current concentration.}
+\Hint{specialist-2:A11}{Represent the motion as a speed–time graph and find its area.}
+\Hint{specialist-2:A12}{Differentiate the position, then integrate the magnitude of the result.}
+\Hint{specialist-2:A13}{Project a onto the unit direction of b using the dot product.}
+\Hint{specialist-2:A14}{A velocity parallel to the plane has no vertical component.}
+\Hint{specialist-2:A15}{A counterexample must have different line directions and no common point.}
+\Hint{specialist-2:A16}{Take both the sum and difference of the two coordinate rules.}
+\Hint{specialist-2:A17}{Express the angle between planes using their normal lines.}
+\Hint{specialist-2:A18}{Rescale the second equation until the left sides match.}
+\Hint{specialist-2:A19}{Model the signed difference of the two independent times.}
+\Hint{specialist-2:A20}{Centre the interval on the observed sample mean and compute its standard error.}
+\Hint{specialist-2:B1}{Divide the numerator first, then use derivative signs and symmetry to organise the sketch and integrals.}
+\Hint{specialist-2:B2}{Rewrite modulus equalities as distance equations in the complex plane.}
+\Hint{specialist-2:B3}{Use constant acceleration in air and find the equilibrium speed for the water model.}
+\Hint{specialist-2:B5}{Use the same normal for projections, perpendicular lines and the Cartesian plane equation.}
+\Hint{specialist-2:B6}{Work with the distribution of the sample mean and use the rejection threshold from the null distribution.}
+
+\Worked{specialist-1:Q1}{Reciprocal graph and asymptotes}{
+The reciprocal is $4/[(x+2)(x-1)^2]$. Label the vertical asymptotes $x=-2,x=1$ and the horizontal asymptote $y=0$. There are no x-intercepts. For $x<-2$ the branch goes from $0^-$ to $-\infty$. Between $-2$ and $1$ the positive branch descends from $+\infty$ to its minimum $(-1,1)$, then rises to $+\infty$. For $x>1$ it decreases from $+\infty$ towards $0^+$. It also passes through $(0,2)$.
+}
+
+\Worked{specialist-1:Q2}{Principal argument of a complex quotient}{
+$z$ lies in quadrant I with argument $\arctan(\sqrt3)=\pi/3$. The reference angle for $w$ is $\pi/6$ in quadrant II, hence $\arg w=5\pi/6$. The quotient has argument $3(\pi/3)-4(5\pi/6)=-7\pi/3$. Adding $2\pi$ gives principal argument $-\pi/3$.
+}
+
+\Worked{specialist-1:Q4}{Implicit differentiation with inverse sine}{
+Differentiation gives $\arcsin y+y+x(1+1/\sqrt{1-y^2})y'=0$. At the point, $\arcsin y=\pi/3$ and $\sqrt{1-y^2}=1/2$. Therefore $\tfrac32 y'=-(\pi/3+\sqrt3/2)$, and $y'=(-2\pi-3\sqrt3)/9$.
+}
+
+\Worked{specialist-1:Q5}{Definite integral using trigonometric identities}{
+The numerator is $2\cos(2x)$ and the denominator is $\sin(2x)/2$. Thus the integral is $\int_{\pi/4}^{\pi/3}4\cot(2x)\,dx=[2\ln|\sin(2x)|]_{\pi/4}^{\pi/3}$. This is $2\ln(\sqrt3/2)-2\ln1=\ln(3/4)$.
+}
+
+\Worked{specialist-1:Q6}{Integrating a logarithm by parts}{
+For $x>0$, $\log_2 x=(\ln x)/\ln2$. Integration by parts with $u=\ln x$ and $dv=dx$ gives $\int\ln x\,dx=x\ln x-\int x(1/x)\,dx=x\ln x-x+C$. Hence an antiderivative is $(x\ln x-x)/\ln2$.
+}
+
+\Worked{specialist-1:Q8}{Velocity and a Cartesian trajectory}{
+\begin{enumerate}
+\item[(a)] $\mathbf v=(2\sec t\tan t,-3\sec^2 t)$. At $t=\pi/3$, this is $(4\sqrt3,-12)$ in metres per second if positions are measured in metres.
+\item[(b)] Since $x/2=\sec t$ and $y/(-3)=\tan t$, the path satisfies $x^2/4-y^2/9=1$. It is the part with $2\le x<2\sec(2\pi/5)$ and $y\le0$.
+\end{enumerate}
+}
+
+\Worked{specialist-1:Q9}{Line-plane intersection and angle}{
+\begin{enumerate}
+\item[(a)] Substituting $(2+t,-1+t,3+t)$ gives $6+5t=1$, so $t=-1$ and the point is $(1,-2,2)$.
+\item[(b)] Let $\mathbf d=(1,1,1)$ and $\mathbf n=(1,2,2)$. Then $\sin\theta=|\mathbf d\cdot\mathbf n|/(|\mathbf d|\,|\mathbf n|)=5/(3\sqrt3)$. Therefore $\cos(2\theta)=1-2\sin^2\theta=-23/27$.
+\end{enumerate}
+}
+
+\Worked{specialist-1:Q10}{Separable initial-value problem}{
+Since the solution starts in $-2<N<2$, separate to obtain $\tfrac14\ln((2+N)/(2-N))=t^2/2+C$. At $t=0$, the ratio is $3$, so $(2+N)/(2-N)=3e^{2t^2}$. Solving for $N$ gives $N=2(3e^{2t^2}-1)/(3e^{2t^2}+1)$. This expression stays in the interval used for the logarithm.
+}
+
+\Worked{specialist-1:Q11}{Normal linear combinations and vector angles}{
+\begin{enumerate}
+\item[(a)(i)] $S=X-Y+2$.
+\item[(a)(ii)] $E(S)=0-0+2=2$.
+\item[(a)(iii)] Independence gives $\operatorname{Var}(S)=1^2(1)+(-1)^2(1)=2$.
+\item[(b)] For nonzero vectors, $\theta<\pi/2$ iff $S>0$. Since $S\sim N(2,2)$, the probability is $\Pr(Z>-\sqrt2)=\Pr(Z<\sqrt2)$. Thus $k=\sqrt2$.
+\end{enumerate}
+}
+
+\Worked{specialist-2:A1}{Sufficient conditions for an inequality}{
+If $a<5$ and $b>-3$, then $-b<3$. Adding gives $a-b<8$. The other choices allow $a$ to be large or $b$ to be very negative without the needed bound. Choose \textbf{B}.
+}
+
+\Worked{specialist-2:A2}{Numerical volume of revolution}{
+The loop runs at left values $2$ and $2.5$. The heights are $f(2.5)-f(2)=2.25$ and $f(3)-f(2.5)=2.75$. The sum is $\pi(2.25^2\cdot2.25+2.75^2\cdot2.75)\approx101.12$, option \textbf{A}.
+}
+
+\Worked{specialist-2:A3}{Interpreting two function graphs}{
+The denominator vanishes at $0$ and $a$, and the numerator is nonzero at $0$. At $a$, a single numerator zero cancels only one order of the denominator's double zero, so a vertical asymptote remains. The quotient is positive on $(0,a)$ and negative on the two outer intervals. The quotient tends to zero far from the origin. Choose \textbf{C}.
+}
+
+\Worked{specialist-2:A4}{Asymptotes of a reciprocal cubic}{
+There is always the horizontal asymptote $y=0$. The derivative of the denominator is $3x(x-2)$, and its local maximum and minimum have values $c$ and $c-4$. For $c<0$ both are negative, and for $c>4$ both are positive. In either case there is one real zero and one vertical asymptote. At $c=0$ or $4$ there are two distinct roots, and between them there are three. Choose \textbf{D}.
+}
+
+\Worked{specialist-2:A5}{Roots of a complex polynomial}{
+The equation gives $z(z^5-a)=0$. If $a\ne0$, the five fifth roots of $a$ have equal modulus and consecutive arguments separated by $2\pi/5$, plus there is $z=0$. Diagram \textbf{A} includes the origin and an equally spaced pentagon. If $a=0$, only the origin remains, so that case cannot give any of the displayed six-point patterns.
+}
+
+\Worked{specialist-2:A6}{Complex conjugate relation}{
+$z+w$ is real, so its imaginary part vanishes and the individual imaginary parts sum to zero. Consequently $i(z+w)$ has real part zero. The real parts need not sum to zero: $z=1+i$ and $w=2-i$ give the required relation but sum to $3$. Choose \textbf{B}.
+}
+
+\Worked{specialist-2:A7}{Trigonometric substitution}{
+The bounds solve $\sec\theta=2/\sqrt3,\sqrt2$, so they are $\pi/6,\pi/4$. Also $dx=\sec\theta\tan\theta\,d\theta$. The factor $1/\sec\theta$ cancels and the two tangent factors give $\tan^2\theta=\sec^2\theta-1$. Choose \textbf{D}.
+}
+
+\Worked{specialist-2:A8}{Inflection points from a second derivative}{
+Away from $x=0$, the sign is controlled by $x^2-1$. It is positive for $|x|>1$ and negative for $0<|x|<1$. The sign changes at $-1$ and $1$, but not at $0$. Choose \textbf{A}.
+}
+
+\Worked{specialist-2:A9}{Two steps of Euler's method}{
+The first step gives $y_1=3+(a^2+9)=a^2+12$. The second gives $y_2=a^2+12+(a+1)^2+(a^2+12)^2$. At $a=2$ this is $16+9+256=281$, so choose \textbf{C}. The expression is strictly increasing for $a\ge0$.
+}
+
+\Worked{specialist-2:A10}{Differential equation for decay}{
+The derivative is $kA$ for a constant $k$. With $A>0$, decay requires $k<0$. The initial amount supplies initial data, while the derivative rule has no constant source term. Choose \textbf{D}.
+}
+
+\Worked{specialist-2:A11}{Distance from a velocity-time profile}{
+The constant-speed rectangle has area $2.5(6)=15$ m. The two triangles have total base $4$ s and common height $2.5$ m/s, giving $\tfrac12(4)(2.5)=5$ m. Total distance is $20$ m, option \textbf{C}.
+}
+
+\Worked{specialist-2:A12}{Particle motion from a position vector}{
+The velocity is $(2\sin^2t\cos t,-2\cos^2t\sin t)$. Its speed is $2|\sin t\cos t|\sqrt{\sin^2t+\cos^2t}$. Over $[0,\pi/2]$ this equals $2\sin t\cos t=\sin(2t)$. Choose \textbf{D}. The integral evaluates to $1$.
+}
+
+\Worked{specialist-2:A13}{Scalar resolute of a vector}{
+The scalar component is $\mathbf a\cdot(\mathbf b/|\mathbf b|)=|\mathbf a|\cos45^\circ=|\mathbf a|/\sqrt2$. Choose \textbf{A}.
+}
+
+\Worked{specialist-2:A14}{Three-dimensional projectile model}{
+The velocity is $(2,4+2t,2-10t)$. It lies parallel to the $xy$-plane when $2-10t=0$, hence $t=1/5$ seconds. The horizontal velocity is nonzero then. Choose \textbf{A}.
+}
+
+\Worked{specialist-2:A15}{Skew lines and counterexamples}{
+In option B the lines have constant $x=2$ and $x=1$, so they never meet. Their direction vectors $(0,2,1)$ and $(0,-1,2)$ are not scalar multiples. Hence the lines are skew and B is a counterexample. A and C use parallel directions. D has a shared point. Choose \textbf{B}.
+}
+
+\Worked{specialist-2:A16}{Cartesian form of a parametric curve}{
+The sum is $x+y=2e^t$ and the difference is $x-y=2e^{-t}$. Multiplying gives $x^2-y^2=4$. Since $x=e^t+e^{-t}\ge2$, the path is on the right branch. Choose \textbf{D}.
+}
+
+\Worked{specialist-2:A17}{Plane angle and its normal}{
+The acute angle between the normal lines is the angle between the planes, $30^\circ$. A normal to the $xy$-plane lies along the $z$-axis. Hence the normal line to $\Pi$ makes angle $30^\circ$ with the axis, option \textbf{C}.
+}
+
+\Worked{specialist-2:A18}{Distance between parallel planes}{
+The second plane becomes $2x-2y+z=-c/2$. The shared normal has length $3$. Distance $6$ gives $|6+c/2|/3=6$, so $6+c/2=\pm18$. The two values are $24$ and $-48$, differing by $72$. Choose \textbf{D}.
+}
+
+\Worked{specialist-2:A19}{Normal model for travel times}{
+For $D=T_1-T_2$, the mean is zero and variance is $5^2+5^2=50$. The probability is $\Pr(-10<D<10)=2\Phi(10/\sqrt{50})-1\approx0.8427$. Choose \textbf{C}.
+}
+
+\Worked{specialist-2:A20}{Confidence interval for a population mean}{
+The estimated standard error is $\sqrt{10/40}=0.5$. The approximate normal margin is $1.96(0.5)=0.98$, or very close to $1$ even with a $t$ critical value. The closest interval is $(m-1,m+1)$, option \textbf{B}.
+}
+
+\Worked{specialist-2:B1}{Rational graph, symmetry and volume}{
+\begin{enumerate}
+\item[(a)] Let $D=(x+1)^2+3$. Division gives $f(x)=-x+(8x+8)/D$.
+\item[(b)] The remainder term tends to zero, giving asymptote $y=-x$. There are no vertical asymptotes because $D>0$.
+\item[(c)(i)] $f''=16(x-2)(x+1)(x+4)/D^3$ changes sign at each of its real zeros. The inflection points are $(-4,2),(-1,1),(2,0)$.
+\item[(c)(ii)] $f'=-x(x+2)(x^2+2x+16)/D^2$ changes from negative to positive at $-2$ and positive to negative at $0$. Label the minimum $(-2,0)$ and maximum $(0,2)$, cross the axis at $(2,0)$ and approach the oblique asymptote at either end. The curve crosses that asymptote at $(-1,1)$.
+\item[(d)(i)] At input $-1+u$, the rule is $1-u+8u/(u^2+3)$. Replacing $u$ by $-u$ reverses both nonconstant terms, so the two values sum to $2$.
+\item[(d)(ii)] Pair the halves on either side of $-1$. The area is $\int_0^1[f(-1+u)+f(-1-u)]\,du=2$.
+\item[(e)(i)] The volume is $\pi\int_{-2}^0 [f(x)]^2\,dx$.
+\item[(e)(ii)] Evaluating gives approximately $9.53363$ cubic units.
+\end{enumerate}
+}
+
+\Worked{specialist-2:B2}{Lines and rays in the complex plane}{
+\begin{enumerate}
+\item[(a)] Squaring gives $(x-2)^2+y^2=(x-1)^2+(y+1)^2$. Cancelling leaves $x+y=1$.
+\item[(b)] With the origin as one focus, the normal to the bisector is $(a,b)$, so $a=b$. The bisector equation becomes $x+y=a$, giving $a=b=1$.
+\item[(c)] Draw $L$ through $(0,1),(1,0)$. Draw the ray of slope $1$ from an open point at $(-1,1)$, extending northeast through $(0,2)$.
+\item[(d)] $z_0=-1+i$ and $\theta=\pi/4$.
+\item[(e)] The slope from $(-1,1)$ to $(x,1-x)$ is $-x/(x+1)$ for $0<x<1$, so $-1/2<m<0$.
+\item[(f)] Squaring gives $y=(1-k)x+(k^2-2)/2$. For $k=0$ this line is parallel and distinct from the ray. Otherwise the intersection has $x=(k^2-6)/(2k)$. The requirement $x>-1$ is $(k^2+2k-6)/k>0$. Its zeros are $-1\pm\sqrt7$, giving $k\in(-1-\sqrt7,0)\cup(-1+\sqrt7,\infty)$.
+\end{enumerate}
+}
+
+\Worked{specialist-2:B3}{Motion in water, differential equations and direction field}{
+\begin{enumerate}
+\item[(a)] $5.6^2=2(9.8)h$, so $h=1.6$ m.
+\item[(b)(i)] The solution is $v=3.75+1.85e^{-1.2t}$. Setting $v=4$ gives $t=\ln(1.85/0.25)/1.2\approx1.7$ s.
+\item[(b)(ii)] The limit is $3.75$ m/s downward.
+\item[(c)(i)] The implicit derivative equation is $(y-xy')+2b(x+yy')=0$ after multiplication by $x^2+y^2$. Thus $y'=(2bx+y)/(x-2by)$. Taking $b=3/4$ recovers the given ratio, and matching the slopes at $x=0$, $y\ne0$ forces $-1/(2b)=-2/3$, giving that value uniquely.
+\item[(c)(ii)] $c=(3/4)\ln4$ at $(0,2)$.
+\item[(d)(i)] At $(-1,2.4)$ the slope is $1.8/(-9.2)$. Multiplying by $-2$ gives $\dot y\approx0.4$ m/s.
+\item[(d)(ii)] Speed is $\sqrt{(-2)^2+(3.6/9.2)^2+(-4)^2}\approx4.5$ m/s.
+\item[(d)(iii)] Start at $(0,2)$ and trace the field to the left and upwards through approximately $(-1,2.4)$. Continue round the upper-left arc, then descend to the first crossing of $y=1$. For drawing, the turning height occurs near $(-1.64,2.46)$ and the finish is approximately $(-4.88,1)$.
+\end{enumerate}
+}
+
+\Worked{specialist-2:B5}{Vector geometry in a rectangular prism}{
+\begin{enumerate}
+\item[(a)(i)] $\mathbf n=(1,4,-4)$ has zero dot product with each of $\overrightarrow{OE}=(4,0,1)$ and $\overrightarrow{OG}=(0,1,1)$, so it is normal.
+\item[(a)(ii)] The line is $\mathbf r=(0,0,1)+t(1,4,-4)$.
+\item[(a)(iii)] The plane is $x+4y-4z=0$. From the midpoint $(2,0,1)$, substitute $(2+t,4t,1-4t)$ to get $-2+33t=0$. The nearest point is $(68/33,8/33,25/33)$.
+\item[(a)(iv)] Substitution gives $1+4(1/2)-4m=0$, hence $m=3/4$.
+\item[(b)] The parameter direction $(1,0,c)$ lies in the plane, giving $1-4c=0$ and $c=1/4$.
+\item[(c)(i)] $\overrightarrow{OP}=\overrightarrow{OE}+\tfrac13(\overrightarrow{OG}-\overrightarrow{OE})=\tfrac23\overrightarrow{OE}+\tfrac13\overrightarrow{OG}$.
+\item[(c)(ii)] Equate coefficients to get $2\lambda/3=\mu$ and $\lambda/3=(1-\mu)/2$. Solving gives $\lambda=3/4,\mu=1/2$, so $\alpha=1/2$ and $\beta=1/4$.
+\end{enumerate}
+}
+
+\Worked{specialist-2:B6}{Sampling distributions and a one-tailed test}{
+\begin{enumerate}
+\item[(a)(i)] The sample mean has standard error $1.2/\sqrt{50}$. The threshold $4$ is about $1.768$ standard errors above $3.7$, so the upper-tail probability is $0.039$.
+\item[(a)(ii)] Multiplying the mean by $250$ gives expected bonus $\$925.00$ and standard deviation $250(1.2/\sqrt{50})=\$42.43$.
+\item[(b)(i)] Test $H_0:\mu=3.7$ against $H_1:\mu<3.7$. The observed $3.4$ gives $z=(3.4-3.7)/(1.2/\sqrt{50})\approx-1.768$, with lower-tail $p\approx0.03855$. At the $5\%$ level reject $H_0$. The sample provides evidence of a lower afternoon mean.
+\item[(b)(ii)] Shade the part of the curve centred at $3.5$ to the right of the rejection boundary for the null curve.
+\item[(b)(iii)] The boundary is $3.7-1.64485(1.2/\sqrt{50})\approx3.42086$. The nonrejection interval is approximately $[3.42,\infty)$, with endpoint inclusion immaterial to the probability.
+\item[(c)] For independent ratings with the stated composition, the mean is $[40(3.8)+60(3.5)]/100=3.62$ and variance is $[40(1.1^2)+60(1.5^2)]/100^2=0.01834$. The normal approximation gives $\Pr(Z>(3.7-3.62)/\sqrt{0.01834})\approx0.28$.
+\end{enumerate}
+}

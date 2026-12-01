@@ -6,10 +6,11 @@
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>Shortest routes and Hamiltonian cycles · 2026 Q17 · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
 <script src="../../../../../assets/site.js" defer></script>
 </head>
-<body class="">
+<body class="guide-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
@@ -26,36 +27,62 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">Q17</li></ol></nav>
 <header class="page-intro guide-intro">
 <p class="eyebrow">Exam 2 · Q17 · 3 marks</p>
-<h1>Shortest routes and Hamiltonian cycles</h1></header>
+<h1>Shortest routes and Hamiltonian cycles</h1>
+</header>
+<div class="guide-layout">
 <section class="guide-card guide-question" id="question"><h2>Question</h2>
-<div class="question-content"><p>After voting closes in a federal election, votes need to be collected
-from locations around Tasmania and transported to Hobart.</p>
-<p>On the graph below, the vertices represent locations and the numbers
-on the edges represent the distances, in kilometres, between
-locations.</p>
+<div class="question-content"><p>After voting closes in a federal election, votes need to be collected from locations around Tasmania and transported to Hobart.</p>
+<p>On the graph below, the vertices represent locations and the numbers on the edges represent the distances, in kilometres, between locations.</p>
 <p><img src="figures/q17-votes.png" alt="Weighted graph of eleven Tasmanian locations, including Hobart, Stanley and Ross. Edges are labelled with distances in kilometres." /></p>
 <ol>
-<li><p><strong>a.</strong> Determine the shortest distance, in
-kilometres, to travel from Hobart to Stanley. <strong>1
-mark</strong></p></li>
+<li><p><strong>a.</strong> Determine the shortest distance, in kilometres, to travel from Hobart to Stanley.  <strong>1 mark</strong></p></li>
 </ol>
-<p><strong>Use the following information to answer part b and part
-c.</strong></p>
-<p>A driver is sent from Hobart to collect all the votes from each
-location and then return to Hobart.</p>
+<p><strong>Use the following information to answer part b and part c.</strong></p>
+<p>A driver is sent from Hobart to collect all the votes from each location and then return to Hobart.</p>
 <ol>
-<li><p><strong>b.</strong> The driver will visit one location exactly
-twice and all other locations exactly once before returning to
-Hobart.</p>
-<p>Which location must the driver visit twice before returning to
-Hobart? <strong>1 mark</strong></p></li>
-<li><p><strong>c.</strong> Eight locations are not directly connected to
-Ross.</p>
-<p>Which one of these locations, if directly connected to Ross with a
-new edge, would <strong>not</strong> enable the driver to complete a
-Hamiltonian cycle? <strong>1 mark</strong></p></li>
+<li><p><strong>b.</strong> The driver will visit one location exactly twice and all other locations exactly once before returning to Hobart.</p>
+<p>Which location must the driver visit twice before returning to Hobart?  <strong>1 mark</strong></p></li>
+<li><p><strong>c.</strong> Eight locations are not directly connected to Ross.</p>
+<p>Which one of these locations, if directly connected to Ross with a new edge, would <strong>not</strong> enable the driver to complete a Hamiltonian cycle?  <strong>1 mark</strong></p></li>
 </ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=24" target="_blank" rel="noopener">Open the official question PDF (pp. 24–25)</a></p></section>
-<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+<fieldset><legend>Which node appears twice in the worked route before returning to Hobart?</legend><label class="choice"><input type="radio" name="checkpoint" value="0"><span>Launceston</span></label><label class="choice"><input type="radio" name="checkpoint" value="1"><span>Queenstown</span></label></fieldset><button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden><p>Use edge lengths for the shortest trip, then ignore the lengths when reasoning about which vertices a cycle must visit.</p></li><li hidden><p>Degree-two places force both incident edges in a Hamiltonian cycle. Start with Ross, Mount Field and Coles Bay.</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content"><ol class="part-steps">
+<li><p><strong>(a)</strong> The shortest route is Hobart–Ross–Launceston–Devonport–Stanley, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mo>+</mo><mn>81</mn><mo>+</mo><mn>103</mn><mo>+</mo><mn>124</mn><mo>=</mo><mn>428</mn></mrow><annotation encoding="application/x-tex">120+81+103+124=428</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">120</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">81</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">103</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">124</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">428</span></span></span></span> km. The northbound alternatives via Coles Bay or via Mount Field reach Stanley with larger totals.</p></li>
+<li><p><strong>(b)</strong> Launceston is visited twice. Ross forces the segment Hobart–Ross–Launceston, and Coles Bay and Bay of Fires force another Hobart–Coles Bay–Bay of Fires–Launceston segment. To include the western towns and return via Mount Field, the route can be Hobart to Mount Field, Queenstown, Cradle Mountain, Strahan, Stanley, Devonport, Launceston, Ross, Launceston again, Bay of Fires, Coles Bay and back to Hobart.</p></li>
+<li><p><strong>(c)</strong> A new edge from Ross to Queenstown cannot work. Mount Field and Coles Bay force Hobart’s two cycle edges, and Bay of Fires must meet Launceston. Ross would then need both Launceston and Queenstown. Together these edges close a cycle through Hobart, Mount Field, Queenstown, Ross, Launceston, Bay of Fires and Coles Bay, leaving other towns outside.</p></li>
+</ol></div></details>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2><details class="activity-panel" id="activity-details">
+<summary>Apply the method</summary>
+<div class="details-content"><p>What must a Hamiltonian cycle do when it includes a degree-two vertex?</p><form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend><label class="choice"><input type="radio" name="variation" value="0"><span>Use both incident edges</span></label><label class="choice"><input type="radio" name="variation" value="1"><span>Use just the shorter edge</span></label></fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form></div></details></section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
+</div></div></div><script type="application/json" id="guide-config">{"key": "subjects/general-mathematics/2026/exam-2/q17", "check": {"prompt": "Which node appears twice in the worked route before returning to Hobart?", "options": ["Launceston", "Queenstown"], "answer": 0, "success": "The route travels to Ross and then back to Launceston before taking the coastal section."}, "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What must a Hamiltonian cycle do when it includes a degree-two vertex?", "options": ["Use both incident edges", "Use just the shorter edge"], "answer": 0, "reason": "It must enter and leave exactly once, and these are the only edges available."}}</script></main>
 <footer class="site-foot">
   <div class="wrap footer-inner">
     <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>

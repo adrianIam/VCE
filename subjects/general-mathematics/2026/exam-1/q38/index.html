@@ -6,10 +6,11 @@
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>Hungarian algorithm and task assignment · 2026 Q38 · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
 <script src="../../../../../assets/site.js" defer></script>
 </head>
-<body class="">
+<body class="guide-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
@@ -26,16 +27,14 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 1</a></li><li aria-current="page">Q38</li></ol></nav>
 <header class="page-intro guide-intro">
 <p class="eyebrow">Exam 1 · Q38 · 1 mark</p>
-<h1>Hungarian algorithm and task assignment</h1></header>
+<h1>Hungarian algorithm and task assignment</h1>
+</header>
+<div class="guide-layout">
 <section class="guide-card guide-question" id="question"><h2>Question</h2>
-<div class="question-content"><p>The Hungarian algorithm is used to allocate four workers (Ron, Carey,
-Priya and Mai) to one of four tasks labelled task 1, task 2, task 3 and
-task 4.</p>
-<p>The bipartite graph below shows the possible allocations for the four
-workers after the Hungarian algorithm is completed.</p>
+<div class="question-content"><p>The Hungarian algorithm is used to allocate four workers (Ron, Carey, Priya and Mai) to one of four tasks labelled task 1, task 2, task 3 and task 4.</p>
+<p>The bipartite graph below shows the possible allocations for the four workers after the Hungarian algorithm is completed.</p>
 <p><img src="figures/q38-allocations.png" alt="Bipartite graph connecting Ron to tasks 1 and 2, Carey to tasks 1 and 3, Priya to tasks 1 and 4, and Mai to tasks 2 and 4." /></p>
-<p>Which one of the following tables could have been generated using the
-Hungarian algorithm?</p>
+<p>Which one of the following tables could have been generated using the Hungarian algorithm?</p>
 <ol>
 <li><p><strong>A.</strong></p>
 <div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
@@ -198,7 +197,40 @@ Hungarian algorithm?</p>
 </tbody>
 </table></div></li>
 </ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-1.pdf#page=22" target="_blank" rel="noopener">Open the official question PDF (p. 22)</a></p></section>
-<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+<fieldset><legend>What tasks can Carey take in the graph?</legend><label class="choice"><input type="radio" name="checkpoint" value="0"><span>1 and 3</span></label><label class="choice"><input type="radio" name="checkpoint" value="1"><span>2 and 4</span></label></fieldset><button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden><p>Translate each edge in the bipartite graph into a zero in the output table.</p></li><li hidden><p>Start with Ron, whose two edges are to tasks 1 and 2, then check the other rows.</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content"><p>Zeros must be in columns <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span></span></span></span> for Ron, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span></span></span></span> for Carey, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1,4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span> for Priya and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2,4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span> for Mai. Table <strong>D</strong> has exactly that pattern. One matching is Ron 1, Carey 3, Priya 4 and Mai 2.</p></div></details>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2><details class="activity-panel" id="activity-details">
+<summary>Apply the method</summary>
+<div class="details-content"><p>If Ron takes task 2, which task must Mai take?</p><form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend><label class="choice"><input type="radio" name="variation" value="0"><span>4</span></label><label class="choice"><input type="radio" name="variation" value="1"><span>1</span></label></fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form></div></details></section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
+</div></div></div><script type="application/json" id="guide-config">{"key": "subjects/general-mathematics/2026/exam-1/q38", "check": {"prompt": "What tasks can Carey take in the graph?", "options": ["1 and 3", "2 and 4"], "answer": 0, "success": "These two tasks have lines to Carey."}, "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If Ron takes task 2, which task must Mai take?", "options": ["4", "1"], "answer": 0, "reason": "Mai can take 2 or 4, and each task can be assigned only once."}}</script></main>
 <footer class="site-foot">
   <div class="wrap footer-inner">
     <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>

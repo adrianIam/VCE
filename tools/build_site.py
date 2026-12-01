@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from bank import ORIGIN, ROOT, read_papers, read_transcriptions, require, validate_editorial
 
 SITE = ROOT / "site"
+KATEX = ROOT / "node_modules" / "katex"
 GITHUB = "https://github.com/adrianIam/VCE"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REF = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
@@ -67,7 +68,13 @@ def latex_macros(path):
         yield match[1], args
 
 
-def markup(text, kind):
+def run_markup(command, text, source):
+    result = subprocess.run(command, input=text, encoding="utf-8", capture_output=True)
+    require(result.returncode == 0, f"{source}: {result.stderr.strip()}")
+    return result.stdout.strip()
+
+
+def markup(text, kind, source):
     if kind == "latex":
         # The PDF diagram has a live counterpart in the specialist study page.
         text = re.sub(r"\\begin\{center\}\s*\\setlength\{\\unitlength\}.*?"
@@ -75,10 +82,11 @@ def markup(text, kind):
         text = text.replace(r"\BankCheck", r"\par\textbf{Check.} ")
         # Preserve printed part labels, which the LaTeX enumerate uses as explicit labels.
         text = re.sub(r"\\item(?:\[([^]]+)\])", r"\\item \\textbf{\1} ", text)
-    result = subprocess.run(
-        ["pandoc", "--from", kind, "--to", "html5", "--mathml", "--fail-if-warnings"],
-        input=text, encoding="utf-8", stdout=subprocess.PIPE, check=True
-    ).stdout.strip()
+    reader = "latex+raw_tex" if kind == "latex" else kind
+    document = run_markup(["pandoc", "--from", reader, "--to", "json", "--fail-if-warnings"], text, source)
+    rendered = run_markup(["node", str(ROOT / "tools" / "render_math.mjs")], document, source)
+    result = run_markup(["pandoc", "--from", "json", "--to", "html5", "--wrap=none", "--fail-if-warnings"],
+                        rendered, source)
     if kind == "latex":
         result = re.sub(r'<ol(?: type="[^"]+")?>\s*(?=<li>\s*<p><strong>\()',
                         '<ol class="part-steps">\n', result)
@@ -88,7 +96,7 @@ def markup(text, kind):
 def question_html(transcription):
     # Pandoc drops optional labels on LaTeX \item, so render them in the item body.
     content = re.sub(r"\\item\[([^]]+)\]", r"\\item \\textbf{\1} ", transcription["content"])
-    rendered = markup(content, "latex")
+    rendered = markup(content, "latex", transcription["path"])
     for name, figure in transcription["figures"].items():
         expected = f'<img src="{name}" alt="image"'
         require(expected in rendered, f'{transcription["path"]}: unrendered figure {name}')
@@ -97,12 +105,6 @@ def question_html(transcription):
         r"<table\b[^>]*>.*?</table>",
         lambda table: '<div class="table-scroll" role="region" aria-label="Question table" tabindex="0">'
         + table[0] + "</div>",
-        rendered,
-        flags=re.DOTALL,
-    )
-    rendered = re.sub(
-        r'<math display="inline"[^>]*>.*?</math>',
-        r'<span class="inline-math">\g<0></span>',
         rendered,
         flags=re.DOTALL,
     )
@@ -176,11 +178,11 @@ def load_catalogue():
                     validate_guide(key, guide)
                     if "bank" in entry:
                         require(key in editorial, f"Missing LaTeX teaching text for {key}")
-                        hint = markup(editorial[key]["Hint"][0], "latex")
-                        worked = markup(editorial[key]["Worked"][1], "latex")
+                        hint = markup(editorial[key]["Hint"][0], "latex", f"{key} hint")
+                        worked = markup(editorial[key]["Worked"][1], "latex", f"{key} worked")
                     else:
-                        hint = markup(guide["hintMarkdown"], "markdown")
-                        worked = markup(guide["workedMarkdown"], "markdown")
+                        hint = markup(guide["hintMarkdown"], "markdown", f"{key} hint")
+                        worked = markup(guide["workedMarkdown"], "markdown", f"{key} worked")
                     require(hint and worked, f"Empty guide text for {key}")
                     question["guide"] = {**guide, "hint": hint, "worked": worked}
                 paper["questions"].append(question)
@@ -261,6 +263,8 @@ def shell(route, title, body, latest, page_class="", active="catalogue"):
     def nav(label, key, target):
         current = ' aria-current="page"' if active == key else ""
         return f'<a href="{link(route, target)}"{current}>{label}</a>'
+    math_css = (f'<link rel="stylesheet" href="{link(route, "assets")}katex/katex.min.css">\n'
+                if 'class="katex"' in body else "")
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -269,7 +273,7 @@ def shell(route, title, body, latest, page_class="", active="catalogue"):
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>{esc(title)} · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="{link(route, "assets")}vce-logo.svg">
-<link rel="stylesheet" href="{link(route, "assets")}site.css">
+{math_css}<link rel="stylesheet" href="{link(route, "assets")}site.css">
 <script src="{link(route, "assets")}site.js" defer></script>
 </head>
 <body class="{page_class}">
@@ -558,6 +562,7 @@ def question_page(paper, question, latest):
 
 def guide_page(paper, question, latest):
     guide = question["guide"]
+    focus = f'<p>{esc(guide["focus"])}</p>' if guide.get("focus") else ""
     route = question["route"]
     ref = question["ref"]
     check = guide["check"]
@@ -578,7 +583,7 @@ def guide_page(paper, question, latest):
 {crumbs(route, [*paper_crumbs(paper), (paper["label"], paper["route"]), (ref, None)])}
 <header class="page-intro guide-intro">
 <p class="eyebrow">{esc(paper["label"])} · {esc(ref)} · {wording(question["marks"], "mark")}</p>
-<h1>{esc(question["topic"])}</h1><p>{esc(guide["focus"])}</p>
+<h1>{esc(question["topic"])}</h1>{focus}
 </header>
 <div class="guide-layout">
 {question_card(paper, question)}
@@ -642,7 +647,7 @@ def sources_page(papers, indexes, latest):
     body = f'''<div class="wrap inner-page">
 {crumbs(route, [("Sources", None)])}
 <header class="page-intro"><h1>Sources and attribution</h1>
-<p>The Victorian Curriculum and Assessment Authority owns the original exam papers. The pilot guides provide independent hints, activities and worked solutions.</p></header>
+<p>The Victorian Curriculum and Assessment Authority owns the original exam papers. The study guides provide independent hints, activities and worked solutions.</p></header>
 {"".join(groups)}</div>'''
     return shell(route, "Sources and attribution", body, latest, active="sources")
 
@@ -654,10 +659,15 @@ def write_page(output, route, body):
 
 
 def build(output):
+    require(KATEX.is_dir(), "KaTeX is missing. Run npm ci before building the guide.")
     subjects, papers, indexes = load_catalogue()
     latest = max(indexes)
     output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SITE / "assets", output / "assets", dirs_exist_ok=True)
+    math_assets = output / "assets" / "katex"
+    shutil.copytree(KATEX / "dist" / "fonts", math_assets / "fonts", dirs_exist_ok=True)
+    shutil.copy2(KATEX / "dist" / "katex.min.css", math_assets)
+    shutil.copy2(KATEX / "LICENSE", math_assets)
     write_page(output, "", home(subjects, papers, latest))
     write_page(output, "how-to-study", study_page(latest))
     write_page(output, "sources", sources_page(papers, indexes, latest))

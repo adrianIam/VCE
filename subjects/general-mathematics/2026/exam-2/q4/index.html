@@ -6,10 +6,11 @@
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>Percentages in a two-way table · 2026 Q4 · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
 <script src="../../../../../assets/site.js" defer></script>
 </head>
-<body class="">
+<body class="guide-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
@@ -26,20 +27,17 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">Q4</li></ol></nav>
 <header class="page-intro guide-intro">
 <p class="eyebrow">Exam 2 · Q4 · 2 marks</p>
-<h1>Percentages in a two-way table</h1></header>
+<h1>Percentages in a two-way table</h1>
+</header>
+<div class="guide-layout">
 <section class="guide-card guide-question" id="question"><h2>Question</h2>
-<div class="question-content"><p>A survey of 280 participants was conducted. The participants reported
-their average length of sleep each night as <em>very long</em>,
-<em>long</em>, <em>normal</em>, <em>short</em> or <em>very short</em>.
-They also reported their <em>happiness level</em> as <em>high</em>,
-<em>medium</em> or <em>low</em>.</p>
+<div class="question-content"><p>A survey of 280 participants was conducted. The participants reported their average length of sleep each night as <em>very long</em>, <em>long</em>, <em>normal</em>, <em>short</em> or <em>very short</em>. They also reported their <em>happiness level</em> as <em>high</em>, <em>medium</em> or <em>low</em>.</p>
 <p>The results are shown in the table below.</p>
 <div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Length of sleep</strong></td>
-<td colspan="3" style="text-align: center;"><strong>Happiness
-level</strong></td>
+<td colspan="3" style="text-align: center;"><strong>Happiness level</strong></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -80,18 +78,49 @@ level</strong></td>
 </tbody>
 </table></div>
 <ol>
-<li><p><strong>a.</strong> Consider only the participants who reported a
-<em>short</em> length of sleep.</p>
-<p>Calculate the percentage of these participants who reported a
-<em>high happiness level</em>. <strong>1 mark</strong></p></li>
-<li><p><strong>b.</strong> The participants who reported a <em>very
-long</em> or <em>long</em> length of sleep are combined into one group
-called ‘above normal’.</p>
+<li><p><strong>a.</strong> Consider only the participants who reported a <em>short</em> length of sleep.</p>
+<p>Calculate the percentage of these participants who reported a <em>high happiness level</em>.  <strong>1 mark</strong></p></li>
+<li><p><strong>b.</strong> The participants who reported a <em>very long</em> or <em>long</em> length of sleep are combined into one group called ‘above normal’.</p>
 <p>Consider only the participants in this new group.</p>
-<p>Calculate the percentage of these participants who reported a <em>low
-happiness level</em>. <strong>1 mark</strong></p></li>
+<p>Calculate the percentage of these participants who reported a <em>low happiness level</em>.  <strong>1 mark</strong></p></li>
 </ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=7" target="_blank" rel="noopener">Open the official question PDF (p. 7)</a></p></section>
-<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+<fieldset><legend>What is the denominator for part (b)?</legend><label class="choice"><input type="radio" name="checkpoint" value="0"><span>280</span></label><label class="choice"><input type="radio" name="checkpoint" value="1"><span>80</span></label></fieldset><button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden><p>First decide which rows belong in each group.</p></li><li hidden><p>For the above-normal group, combine both the low counts and the row totals from the two selected rows.</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content"><ol class="part-steps">
+<li><p><strong>(a)</strong> In the short row the total is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>+</mo><mn>27</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">7+27+16=50</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">27</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">50</span></span></span></span>. Thus <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>50</mn><mo>=</mo><mn>14</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/50=14\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/50</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">14%</span></span></span></span> report high happiness.</p></li>
+<li><p><strong>(b)</strong> The above-normal group contains <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>17</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>6</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>17</mn><mo>+</mo><mn>23</mn><mo>+</mo><mn>10</mn><mo stretchy="false">)</mo><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">(17+7+6)+(17+23+10)=80</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">17</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">17</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">23</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">10</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">80</span></span></span></span> participants. There are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">6+10=16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span> reporting low happiness, giving <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi mathvariant="normal">/</mi><mn>80</mn><mo>=</mo><mn>20</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">16/80=20\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">16/80</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">20%</span></span></span></span>.</p></li>
+</ol></div></details>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2><details class="activity-panel" id="activity-details">
+<summary>Apply the method</summary>
+<div class="details-content"><p>Of the 30 very-short sleepers, 5 report high happiness. Which expression gives their within-group percentage?</p><form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend><label class="choice"><input type="radio" name="variation" value="0"><span>100 × 5 ÷ 30</span></label><label class="choice"><input type="radio" name="variation" value="1"><span>100 × 5 ÷ 280</span></label></fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form></div></details></section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
+</div></div></div><script type="application/json" id="guide-config">{"key": "subjects/general-mathematics/2026/exam-2/q4", "check": {"prompt": "What is the denominator for part (b)?", "options": ["280", "80"], "answer": 1, "success": "The very-long and long rows have 30 and 50 participants respectively."}, "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Of the 30 very-short sleepers, 5 report high happiness. Which expression gives their within-group percentage?", "options": ["100 × 5 ÷ 30", "100 × 5 ÷ 280"], "answer": 0, "reason": "The numerator and the denominator both come from the very-short row."}}</script></main>
 <footer class="site-foot">
   <div class="wrap footer-inner">
     <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>

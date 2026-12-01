@@ -6,10 +6,11 @@
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>Imputing values in a time series · 2026 Q7 · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
 <script src="../../../../../assets/site.js" defer></script>
 </head>
-<body class="">
+<body class="guide-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
@@ -26,18 +27,17 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">Q7</li></ol></nav>
 <header class="page-intro guide-intro">
 <p class="eyebrow">Exam 2 · Q7 · 2 marks</p>
-<h1>Imputing values in a time series</h1></header>
+<h1>Imputing values in a time series</h1>
+</header>
+<div class="guide-layout">
 <section class="guide-card guide-question" id="question"><h2>Question</h2>
-<div class="question-content"><p>The <em>happiness index</em> for a particular country is recorded
-each month for one year, as shown in the table below.</p>
-<p>The <em>happiness index</em> values for September and October have
-not been provided.</p>
+<div class="question-content"><p>The <em>happiness index</em> for a particular country is recorded each month for one year, as shown in the table below.</p>
+<p>The <em>happiness index</em> values for September and October have not been provided.</p>
 <div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Month</strong></td>
-<td style="text-align: right;"><strong><em>Happiness
-index</em></strong></td>
+<td style="text-align: right;"><strong><em>Happiness index</em></strong></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">January</td>
@@ -90,14 +90,44 @@ index</em></strong></td>
 </tbody>
 </table></div>
 <p>The total of the 10 values given in the table is 58.14</p>
-<p>Based on this one year of data, seasonal indices for each month are
-calculated.</p>
-<p>The total of the 11 seasonal indices for the <em>happiness index</em>
-relating to all months in the year except December is 10.813</p>
+<p>Based on this one year of data, seasonal indices for each month are calculated.</p>
+<p>The total of the 11 seasonal indices for the <em>happiness index</em> relating to all months in the year except December is 10.813</p>
 <p>The seasonal index for September is 0.961</p>
-<p>Calculate the three-mean smoothed value of the <em>happiness
-index</em> for September. Round your answer to two decimal places.</p></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=12" target="_blank" rel="noopener">Open the official question PDF (p. 12)</a></p></section>
-<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<p>Calculate the three-mean smoothed value of the <em>happiness index</em> for September. Round your answer to two decimal places.</p></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=12" target="_blank" rel="noopener">Open the official question PDF (p. 12)</a></p></section>
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+<fieldset><legend>Which months enter the centred calculation?</legend><label class="choice"><input type="radio" name="checkpoint" value="0"><span>August, September and October</span></label><label class="choice"><input type="radio" name="checkpoint" value="1"><span>September, October and November</span></label></fieldset><button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden><p>Use the total of the twelve seasonal indices to recover the December index.</p></li><li hidden><p>December&#x27;s score divided by its index gives the annual mean. Use that mean to recover the missing total.</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content"><p>December’s index is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>10.813</mn><mo>=</mo><mn>1.187</mn></mrow><annotation encoding="application/x-tex">12-10.813=1.187</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10.813</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.187</span></span></span></span>, so the mean is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.91</mn><mi mathvariant="normal">/</mi><mn>1.187</mn><mo>≈</mo><mn>5.8214</mn></mrow><annotation encoding="application/x-tex">6.91/1.187\approx5.8214</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6.91/1.187</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5.8214</span></span></span></span>. The combined September and October score is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo stretchy="false">(</mo><mn>6.91</mn><mi mathvariant="normal">/</mi><mn>1.187</mn><mo stretchy="false">)</mo><mo>−</mo><mn>58.14</mn><mo>≈</mo><mn>11.7168</mn></mrow><annotation encoding="application/x-tex">12(6.91/1.187)-58.14\approx11.7168</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12</span><span class="mopen">(</span><span class="mord">6.91/1.187</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">58.14</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">11.7168</span></span></span></span>. The September score separately is about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.961</mn><mo stretchy="false">(</mo><mn>5.8214</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5.5944</mn></mrow><annotation encoding="application/x-tex">0.961(5.8214)=5.5944</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.961</span><span class="mopen">(</span><span class="mord">5.8214</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5.5944</span></span></span></span>. In the three-month window centred on September, include August as well, so the smoothed value is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5.04</mn><mo>+</mo><mn>11.7168</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>≈</mo><mn>5.59</mn></mrow><annotation encoding="application/x-tex">(5.04+11.7168)/3\approx5.59</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">5.04</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">11.7168</span><span class="mclose">)</span><span class="mord">/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5.59</span></span></span></span>.</p></div></details>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2><details class="activity-panel" id="activity-details">
+<summary>Apply the method</summary>
+<div class="details-content"><p>If the December index were 1, what would the December score equal?</p><form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend><label class="choice"><input type="radio" name="variation" value="0"><span>The sum of the annual scores</span></label><label class="choice"><input type="radio" name="variation" value="1"><span>The annual mean</span></label></fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form></div></details></section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
+</div></div></div><script type="application/json" id="guide-config">{"key": "subjects/general-mathematics/2026/exam-2/q7", "check": {"prompt": "Which months enter the centred calculation?", "options": ["August, September and October", "September, October and November"], "answer": 0, "success": "September is the middle month of the three consecutive observations."}, "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the December index were 1, what would the December score equal?", "options": ["The sum of the annual scores", "The annual mean"], "answer": 1, "reason": "The index is the score divided by the annual mean."}}</script></main>
 <footer class="site-foot">
   <div class="wrap footer-inner">
     <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
