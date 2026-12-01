@@ -47,7 +47,7 @@ rebuilds the site and compares it with the published files.
 The 2026 pilot covers seven papers and includes 161 interactive guides. Practice
 mode starts with hints and worked solutions closed. Drafts, checkpoint entries
 and practice status stay in the current browser. Question pages and guides use the
-same editable LaTeX as the PDF bank. Pandoc reads the source and KaTeX typesets
+editable LaTeX from the question bank. Pandoc reads the source and KaTeX typesets
 its equations at build time, following the
 [IOAA guide pipeline](https://github.com/adrianIam/IOAA/blob/main/scripts/generate-official-previews.mjs).
 The pinned KaTeX package supplies local fonts and CSS, and each equation includes
@@ -76,40 +76,21 @@ and marking schemes have placeholders.
   `workedMarkdown` in their JSON.
   Add HTTPS URLs in `officialAnswer` and `markingScheme` as these become available.
 - Add reviewed question LaTeX and figure records under
-  [transcriptions/](transcriptions/). The PDF bank and site use the same files.
+  [transcriptions/](transcriptions/). The website uses these files directly.
 - Guide URLs include subject, year, paper and question. Use a new archive file
   when adding an exam year so those URLs and saved practice remain stable.
 
-## Build and read
+## Maintain the LaTeX question bank
 
-Run these commands from the repository root. Index builds require Python 3.10+
-and a standard pdfLaTeX distribution with the packages listed in
-[tex/layout.tex](tex/layout.tex). Source checks and the local full build also
-require Poppler's `pdftotext`.
+Keep the bank organised by subject and paper. Routine updates maintain the
+editable LaTeX and rebuild the website. Generate a PDF only when explicitly
+requested. Official VCAA PDFs remain the reference for checking transcriptions.
 
-```sh
-python3 tools/bank.py build
-python3 tools/bank.py build --with-transcriptions
-python3 tools/bank.py build --subject methods --with-official-pages
-```
-
-PDFs go in `build/`. Choose `general`, `methods`, `specialist`, or `foundation`
-to build one subject. The default, `all`, builds a combined index. The page
-number for each question links to the official paper. A dagger marks a shared
-stimulus that begins on an earlier page. Follow **Hint** and **Work** separately
-to practise before seeing a solution.
-
-The transcribed edition links each transcribed question reference to its
-typeset statement. See the [transcription format and source receipts](transcriptions/)
-to add a paper or correct an existing statement.
-
-The full build fetches and verifies the pinned Victorian Government PDFs and
-appends the original question pages locally. Index links then jump to the
-embedded pages. Original wording, equations, choices, diagrams and tables come
-directly from the source pages. The LaTeX edits the catalogue and the original
-guide content. The government papers retain their original layout as PDF pages.
-For a build using copies you already have, pass `--from-directory /path/to/papers`
-with the canonical filenames listed in [data/papers.json](data/papers.json).
+Use the [transcription format and source receipts](transcriptions/) when adding
+a paper or correcting a statement. From the repository root, run
+`python3 tools/bank.py verify --with-transcriptions` to check the transcription
+records and pinned exam papers. Source verification uses Python and Poppler's
+`pdftotext`.
 
 ## Add a guide or official source
 
@@ -120,11 +101,7 @@ example `methods-2:B1` and `general-1:Q2`. Use the same key for a `\Hint` and
 placeholders in each subject's `official.tex`.
 
 Edit the per-paper TSV to change catalogue entries, then run
-`python3 tools/bank.py generate` to refresh the LaTeX tables. Each index can
-also compile directly with pdfLaTeX, for example
-`pdflatex methods/bank.tex` from the repository root. Run
-`python3 tools/bank.py verify` to compare question headings, sections,
-marks and starting pages against all pinned PDFs.
+`python3 tools/bank.py generate` to refresh the LaTeX tables.
 
 ## Source notes
 

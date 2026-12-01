@@ -30,11 +30,11 @@ figure, choice, table or shared stimulus. Record the official PDF's
 List figure records under the relevant question's `figures` key. The [first
 paper's manifest](methods-1/manifest.json) demonstrates the format.
 
-Build and check the reviewed statements from the repository root.
+Check the reviewed LaTeX and build the website from the repository root.
+Generate a PDF only when explicitly requested.
 
 ```sh
 python3 tools/bank.py verify --with-transcriptions
-python3 tools/bank.py build --with-transcriptions
 python3 tools/build_site.py
 ```
 
