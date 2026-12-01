@@ -2,10 +2,10 @@
 
 A pilot transcribing all 161 numbered questions in the seven 2026 VCE mathematics
 papers. Each entry keeps the original paper, section, question number, marks,
-part labels and PDF pages. The 12 pilot guides offer independent hints and worked
-solutions across all seven papers. Question wording and mathematical notation
-follow the pinned public VCAA editions. See the source notes below for two
-figures omitted from the official Foundation paper.
+part labels and PDF pages. Each of the 161 questions has an independent study
+guide with hints, a checkpoint, a worked solution and a related practice item.
+Question wording and mathematical notation follow the pinned public VCAA editions.
+See the source notes below for two figures omitted from the official Foundation paper.
 
 | Subject | LaTeX entry point | Papers | Indexed | Transcribed | Marks |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -44,9 +44,9 @@ Commit the updated guide files with their sources. The pull request check
 rebuilds the site and compares it with the published files.
 [Live guide](https://adrianiam.github.io/VCE/)
 
-The pilot covers seven papers and includes 12 interactive guides. Practice mode
-starts with hints and worked solutions closed. Drafts, checkpoint entries and
-practice status stay in the current browser. Question pages and guides use the
+The 2026 pilot covers seven papers and includes 161 interactive guides. Practice
+mode starts with hints and worked solutions closed. Drafts, checkpoint entries
+and practice status stay in the current browser. Question pages and guides use the
 same editable LaTeX as the PDF bank. Pandoc reads the source and KaTeX typesets
 its equations at build time, following the
 [IOAA guide pipeline](https://github.com/adrianIam/IOAA/blob/main/scripts/generate-official-previews.mjs).
@@ -70,9 +70,10 @@ and marking schemes have placeholders.
   `date`, `minutes` and `equipment` are optional.
 - Add a [site/guides/](site/guides/) JSON file keyed by year. Keys are
   `bank-id:ref` for LaTeX-bank papers, or `subject-id/paper-id:ref` for other
-  subjects. Each guide contains a focus, a follow-up hint, a checkpoint and an
-  activity. The maths pilot loads its first hint and solution from the existing
-  LaTeX. Other guides can use `hintMarkdown` and `workedMarkdown` in their JSON.
+  subjects. Each guide contains a follow-up hint, a checkpoint and an
+  activity. The opening focus line is optional. The maths pilot loads its first
+  hint and solution from LaTeX. Other guides can use `hintMarkdown` and
+  `workedMarkdown` in their JSON.
   Add HTTPS URLs in `officialAnswer` and `markingScheme` as these become available.
 - Add reviewed question LaTeX and figure records under
   [transcriptions/](transcriptions/). The PDF bank and site use the same files.

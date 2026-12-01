@@ -6,10 +6,11 @@
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>Conditional probability without replacement · 2026 A15 · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
 <script src="../../../../../assets/site.js" defer></script>
 </head>
-<body class="">
+<body class="guide-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
@@ -26,7 +27,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">Mathematical Methods</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">A15</li></ol></nav>
 <header class="page-intro guide-intro">
 <p class="eyebrow">Exam 2 · A15 · 1 mark</p>
-<h1>Conditional probability without replacement</h1></header>
+<h1>Conditional probability without replacement</h1>
+</header>
+<div class="guide-layout">
 <section class="guide-card guide-question" id="question"><h2>Question</h2>
 <div class="question-content"><p>Consider a bag containing four blue balls, four red balls, four green balls and four yellow balls.</p>
 <p>Three balls were randomly selected from the bag without replacement.</p>
@@ -37,7 +40,40 @@
 <li><p><strong>C.</strong> 0.471</p></li>
 <li><p><strong>D.</strong> 0.509</p></li>
 </ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-Math-Methods-2.pdf#page=11" target="_blank" rel="noopener">Open the official question PDF (p. 11)</a></p></section>
-<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+<fieldset><legend>How many balls are in the conditional pool?</legend><label class="choice"><input type="radio" name="checkpoint" value="0"><span>12</span></label><label class="choice"><input type="radio" name="checkpoint" value="1"><span>16</span></label></fieldset><button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden><p>Condition first by removing yellow balls from the pool of admissible selections.</p></li><li hidden><p>Count one blue choice and two other admissible choices, then divide by the number of three-ball subsets of the reduced pool.</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content"><p>Conditioned on no yellow, all size-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> subsets of the remaining <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn></mrow><annotation encoding="application/x-tex">12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span> balls are equally likely. The favourable count is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>4</mn><mn>1</mn></mfrac><mo fence="true">)</mo></mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>8</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>112</mn></mrow><annotation encoding="application/x-tex">\binom41\binom82=112</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2451em;vertical-align:-0.35em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8951em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8951em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">112</span></span></span></span>, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>112</mn><mi mathvariant="normal">/</mi><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>12</mn><mn>3</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>112</mn><mi mathvariant="normal">/</mi><mn>220</mn><mo>≈</mo><mn>0.509</mn></mrow><annotation encoding="application/x-tex">112/\binom{12}3=112/220\approx0.509</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2451em;vertical-align:-0.35em;"></span><span class="mord">112/</span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8951em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">112/220</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.509</span></span></span></span>. Choose <strong>D</strong>.</p></div></details>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2><details class="activity-panel" id="activity-details">
+<summary>Apply the method</summary>
+<div class="details-content"><p>With the same condition, how many three-ball subsets contain no blue?</p><form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend><label class="choice"><input type="radio" name="variation" value="0"><span>112</span></label><label class="choice"><input type="radio" name="variation" value="1"><span>56</span></label></fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form></div></details></section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
+</div></div></div><script type="application/json" id="guide-config">{"key": "subjects/mathematical-methods/2026/exam-2/a15", "check": {"prompt": "How many balls are in the conditional pool?", "options": ["12", "16"], "answer": 0, "success": "Only blue, red and green balls remain eligible."}, "activity": {"kind": "choice", "title": "Apply the method", "prompt": "With the same condition, how many three-ball subsets contain no blue?", "options": ["112", "56"], "answer": 1, "reason": "Choose all three from the eight red and green balls."}}</script></main>
 <footer class="site-foot">
   <div class="wrap footer-inner">
     <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
