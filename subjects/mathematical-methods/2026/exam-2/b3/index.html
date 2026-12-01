@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
+<title>Logarithmic graph and Newton iteration · 2026 B3 · VCE Exam Guides</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script src="../../../../../assets/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../../../"><img class="brand-mark" src="../../../../../assets/vce-logo.svg" width="40" height="40" alt=""><span>VCE Exam Guides</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../../../../" aria-current="page">Catalogue</a>
+      <a href="../../../../../how-to-study/">How to study</a>
+      <a href="../../../../../sources/">Sources</a>
+    </nav>
+    <span class="archive-year">2026 archive</span>
+  </div>
+</header>
+<main id="main"><div class="wrap inner-page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">Mathematical Methods</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">B3</li></ol></nav>
+<header class="page-intro guide-intro">
+<p class="eyebrow">Exam 2 · B3 · 10 marks</p>
+<h1>Logarithmic graph and Newton iteration</h1></header>
+<section class="guide-card guide-question" id="question"><h2>Question</h2>
+<div class="question-content"><p>Let
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">f:(0,\infty)\to R</annotation></semantics></math></span>,
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="true"><mn>1</mn><mn>2</mn></mfrac><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)=x\log_{10}\left(\dfrac12x\right)</annotation></semantics></math></span>.</p>
+<ol>
+<li><p><strong>a.</strong> Sketch the graph of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math></span>
+on the axes below for
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">x\in(0,4]</annotation></semantics></math></span>.</p>
+<p>Label the endpoints and the turning point with their coordinates.
+<strong>3 marks</strong></p>
+<p><img src="figures/logarithm-grid.png" alt="Blank coordinate grid. The x-axis is marked at 1, 2, 3 and 4, and the y-axis at minus 1, 1 and 2." /></p></li>
+<li><p><strong>b.</strong> State the largest interval of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span>
+over which the function
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></span>
+is strictly decreasing. <strong>1 mark</strong></p></li>
+<li><p><strong>c.</strong> Newton’s method is applied to find the
+approximate solution to
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac displaystyle="true"><mn>1</mn><mn>5</mn></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x)-\dfrac15=0</annotation></semantics></math></span>,
+with an integer value for
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span>.</p>
+<p>If, correct to three decimal places,
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>2.634</mn></mrow><annotation encoding="application/x-tex">x_1=2.634</annotation></semantics></math></span>,
+find the value of the integer
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span>.
+<strong>2 marks</strong></p></li>
+<li><p><strong>d.</strong> Let
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">g:(0,\infty)\to R</annotation></semantics></math></span>,
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mi>x</mi><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="true"><mi>n</mi><mn>2</mn></mfrac><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)=nx\log_{10}\left(\dfrac n2x\right)</annotation></semantics></math></span>,
+where
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span>
+is a positive real number.</p>
+<ol>
+<li><p><strong>i.</strong> If
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne1</annotation></semantics></math></span>,
+there is a unique point of intersection between the graphs of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math></span>
+and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=g(x)</annotation></semantics></math></span>.</p>
+<p>Show that this point of intersection occurs at
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><msup><mi>n</mi><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow></mfrac></msup></mrow><annotation encoding="application/x-tex">x=2n^{\frac{n}{1-n}}</annotation></semantics></math></span>.
+<strong>2 marks</strong></p></li>
+<li><p><strong>ii.</strong> Consider the function
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac displaystyle="true"><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">h(x)=f(x)-\dfrac{g(x)}{n}</annotation></semantics></math></span>.</p>
+<p>Show that
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span>
+is a linear function and state its gradient in terms of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span>.
+<strong>2 marks</strong></p></li>
+</ol></li>
+</ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-Math-Methods-2.pdf#page=22" target="_blank" rel="noopener">Open the official question PDF (pp. 22–23)</a></p></section>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<footer class="site-foot">
+  <div class="wrap footer-inner">
+    <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
+    <a href="../../../../../sources/">Sources and attribution</a>
+    <a href="https://github.com/adrianIam/VCE">Project repository</a>
+  </div>
+</footer>
+</body>
+</html>

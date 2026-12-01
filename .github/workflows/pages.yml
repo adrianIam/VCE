@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -31,23 +27,11 @@ jobs:
           sudo dpkg --install pandoc.deb
       - name: Build guide
         run: python3 tools/build_site.py
-      - name: Upload guide
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    steps:
-      - name: Publish guide
-        id: pages
-        uses: actions/deploy-pages@v5
+      - name: Check the files published by GitHub Pages
+        run: |
+          test -f .nojekyll
+          diff -u dist/index.html index.html
+          diff -u dist/sources/index.html sources/index.html
+          diff -qr dist/assets assets
+          diff -qr dist/how-to-study how-to-study
+          diff -qr dist/subjects subjects

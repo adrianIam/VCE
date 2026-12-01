@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
+<title>Regression, residuals and linearisation · 2026 Q5 · VCE Exam Guides</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script src="../../../../../assets/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../../../"><img class="brand-mark" src="../../../../../assets/vce-logo.svg" width="40" height="40" alt=""><span>VCE Exam Guides</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../../../../" aria-current="page">Catalogue</a>
+      <a href="../../../../../how-to-study/">How to study</a>
+      <a href="../../../../../sources/">Sources</a>
+    </nav>
+    <span class="archive-year">2026 archive</span>
+  </div>
+</header>
+<main id="main"><div class="wrap inner-page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">Q5</li></ol></nav>
+<header class="page-intro guide-intro">
+<p class="eyebrow">Exam 2 · Q5 · 8 marks</p>
+<h1>Regression, residuals and linearisation</h1></header>
+<section class="guide-card guide-question" id="question"><h2>Question</h2>
+<div class="question-content"><p>The <em>happiness index</em>, a score from 0 to 10, and the average
+annual <em>income</em>, in dollars per person, were collected for 40
+different countries. The data is shown in the scatterplot below.</p>
+<p><img src="figures/q5-income.png" alt="Scatterplot of happiness index against income in dollars, for 40 countries. Income ranges from 0 to 250 000 on the axis, and happiness index from 0.00 to 9.00." /></p>
+<p>Data: Adapted from Kaggle &lt;<a
+href="https://kaggle.com/datasets/levyedgar44/income-and-happiness-correction/data"><code>kaggle.com/datasets/levyedgar44/income-and-happiness-correction/data</code></a>&gt;</p>
+<ol>
+<li><p><strong>a.</strong> A least squares line with <em>happiness
+index</em> as the response variable is fitted to this data set.</p>
+<p>The equation of the least squares line is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="italic">h</mi><mi>𝑎</mi><mi>𝑝</mi><mi>𝑝</mi><mi>𝑖</mi><mi>𝑛</mi><mi>𝑒</mi><mi>𝑠</mi><mi>𝑠</mi><mspace width="0.222em"></mspace><mi>𝑖</mi><mi>𝑛</mi><mi>𝑑</mi><mi>𝑒</mi><mi>𝑥</mi></mrow><mo>=</mo><mn>4.36</mn><mo>+</mo><mn>0.0000154</mn><mo>×</mo><mrow><mi>𝑖</mi><mi>𝑛</mi><mi>𝑐</mi><mi>𝑜</mi><mi>𝑚</mi><mi>𝑒</mi></mrow></mrow><annotation encoding="application/x-tex">\mathit{happiness\ index}=4.36+0.0000154\times\mathit{income}</annotation></semantics></math>
+Draw this least squares line on the scatterplot above. <strong>1
+mark</strong></p>
+<p><em>(Answer on the scatterplot above.)</em></p></li>
+<li><p><strong>b.</strong> If the average annual <em>income</em> per
+person in a particular country is $85 000, use the equation of the least
+squares line from <strong>part a</strong> to predict the value of the
+<em>happiness index</em> for this country. <strong>1
+mark</strong></p></li>
+<li><p><strong>c.</strong> Complete the following sentence by inserting
+an appropriate number in the box provided. <strong>1 mark</strong></p>
+<p>The equation of the least squares line predicts that, on average,
+each $10 000 increase in average annual <em>income</em> per person in a
+country is associated with an increase in the <em>happiness index</em>
+of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mphantom><mn>00000</mn></mphantom></menclose><annotation encoding="application/x-tex">\boxed{\phantom{00000}}</annotation></semantics></math></span>.</p></li>
+<li><p><strong>d.</strong> For this data set, it is known that 65.69% of
+the variation in the <em>happiness index</em> can be explained by the
+variation in average annual <em>income</em>, in dollars, per person in
+that country.</p>
+<p>The standard deviation of the <em>income</em> data for the 40
+countries is $70 707.65</p>
+<p>Calculate the standard deviation of the <em>happiness index</em> data
+for the 40 countries. Round your answer to two decimal places. <strong>1
+mark</strong></p></li>
+<li><p><strong>e.</strong> Using the equation of the least squares line
+from <strong>part a</strong>, calculate the residual associated with the
+country with a <em>happiness index</em> of 7.23 and an average annual
+<em>income</em> per person of $69 015. Round your answer to two decimal
+places. <strong>1 mark</strong></p></li>
+<li><p><strong>f.</strong> A country with an average annual
+<em>income</em> of $50 000 per person has the value of its average
+annual <em>income</em> doubled.</p>
+<p>Using the equation of the least squares line from <strong>part
+a</strong>, find the predicted increase in the <em>happiness index</em>
+for this country. <strong>1 mark</strong></p></li>
+<li><p><strong>g.</strong> In order to linearise the data relating
+<em>happiness index</em> and average annual <em>income</em> per person
+in a country, a logarithmic (base 10) transformation is applied to the
+<em>income</em> data.</p>
+<p>A new data set with values of the <em>happiness index</em> and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi>𝑖</mi><mi>𝑛</mi><mi>𝑐</mi><mi>𝑜</mi><mi>𝑚</mi><mi>𝑒</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(\mathit{income})</annotation></semantics></math></span>,
+per person, for 10 countries is given in the table below.</p>
+<div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><strong><em>Happiness
+index</em></strong></td>
+<td
+style="text-align: right;"><span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi>𝑖</mi><mi>𝑛</mi><mi>𝑐</mi><mi>𝑜</mi><mi>𝑚</mi><mi>𝑒</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(\mathit{income})</annotation></semantics></math></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">3.16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7.1</td>
+<td style="text-align: right;">3.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">3.32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">4.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7.2</td>
+<td style="text-align: right;">4.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">3.53</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">3.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">3.74</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7.2</td>
+<td style="text-align: right;">4.24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">3.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>A least squares line with <em>happiness index</em> as the response
+variable and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi>𝑖</mi><mi>𝑛</mi><mi>𝑐</mi><mi>𝑜</mi><mi>𝑚</mi><mi>𝑒</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(\mathit{income})</annotation></semantics></math></span>
+as the explanatory variable is fitted to this new data set.</p>
+<p>Use the data in the table above to find the equation of this least
+squares line in terms of the variables <em>happiness index</em> and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi>𝑖</mi><mi>𝑛</mi><mi>𝑐</mi><mi>𝑜</mi><mi>𝑚</mi><mi>𝑒</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(\mathit{income})</annotation></semantics></math></span>.</p>
+<p>Write your answers in the appropriate boxes provided below. Round the
+numbers representing the intercept and the slope to four significant
+figures. <strong>2 marks</strong>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="italic">h</mi><mi>𝑎</mi><mi>𝑝</mi><mi>𝑝</mi><mi>𝑖</mi><mi>𝑛</mi><mi>𝑒</mi><mi>𝑠</mi><mi>𝑠</mi><mspace width="0.222em"></mspace><mi>𝑖</mi><mi>𝑛</mi><mi>𝑑</mi><mi>𝑒</mi><mi>𝑥</mi></mrow><mo>=</mo><menclose notation="box"><mphantom><mn>00000</mn></mphantom></menclose><mo>+</mo><menclose notation="box"><mphantom><mn>00000</mn></mphantom></menclose><mo>×</mo><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi>𝑖</mi><mi>𝑛</mi><mi>𝑐</mi><mi>𝑜</mi><mi>𝑚</mi><mi>𝑒</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathit{happiness\ index}=\boxed{\phantom{00000}}+\boxed{\phantom{00000}}\times\log_{10}(\mathit{income})</annotation></semantics></math></p></li>
+</ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=8" target="_blank" rel="noopener">Open the official question PDF (pp. 8–10)</a></p></section>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<footer class="site-foot">
+  <div class="wrap footer-inner">
+    <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
+    <a href="../../../../../sources/">Sources and attribution</a>
+    <a href="https://github.com/adrianIam/VCE">Project repository</a>
+  </div>
+</footer>
+</body>
+</html>

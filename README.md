@@ -24,8 +24,23 @@ python3 tools/build_site.py
 python3 -m http.server 8000 --directory dist
 ```
 
-GitHub Actions builds the guide on pull requests and publishes `dist/` to
-[GitHub Pages](https://adrianiam.github.io/VCE/) when `main` changes.
+GitHub Pages publishes the generated guide from the root of `main`. Use Pandoc
+3.1.11.1 to refresh the published files after editing the guide sources. Build
+into a clean output directory and copy that output to the publishing paths.
+
+```sh
+output=$(mktemp -d)
+python3 tools/build_site.py --output "$output"
+for directory in assets how-to-study subjects; do
+  rsync -a --delete "$output/$directory/" "$directory/"
+done
+cp "$output/index.html" index.html
+cp "$output/sources/index.html" sources/index.html
+```
+
+Commit the updated guide files with their sources. The pull request check
+rebuilds the site and compares it with the published files.
+[Live guide](https://adrianiam.github.io/VCE/)
 
 The pilot covers seven papers and includes 12 interactive guides. Practice mode
 starts with hints and worked solutions closed. Drafts, checkpoint entries and

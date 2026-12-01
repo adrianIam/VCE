@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
+<title>Representing electoral boundaries as a graph · 2026 Q16 · VCE Exam Guides</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script src="../../../../../assets/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../../../"><img class="brand-mark" src="../../../../../assets/vce-logo.svg" width="40" height="40" alt=""><span>VCE Exam Guides</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../../../../" aria-current="page">Catalogue</a>
+      <a href="../../../../../how-to-study/">How to study</a>
+      <a href="../../../../../sources/">Sources</a>
+    </nav>
+    <span class="archive-year">2026 archive</span>
+  </div>
+</header>
+<main id="main"><div class="wrap inner-page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">Q16</li></ol></nav>
+<header class="page-intro guide-intro">
+<p class="eyebrow">Exam 2 · Q16 · 3 marks</p>
+<h1>Representing electoral boundaries as a graph</h1></header>
+<section class="guide-card guide-question" id="question"><h2>Question</h2>
+<div class="question-content"><p>The state of Tasmania is split into five federal electorates.</p>
+<p>These electorates, labelled
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></span>
+to
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math></span>,
+are shown on the map below.</p>
+<p><img src="figures/q16-electorates.png" alt="Tasmania map partitioned into electorates A through E. The number of shared land borders for each pair is given in the matrix below." /></p>
+<p>Source: Adapted from C Briggs, ‘Electorates A-Z’, ABC News, ABC
+&lt;<a
+href="https://abc.net.au/news/elections/tas/2025/guide/electorates"><code>abc.net.au/news/elections/tas/2025/guide/electorates</code></a>&gt;</p>
+<p>The adjacency matrix shown below represents the number of land
+borders between the federal electorates.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"></mtd><mtd columnalign="center" style="text-align: center"><mi>A</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>C</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>D</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>E</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>A</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>C</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>D</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>E</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{array}{c|ccccc}
+&amp;A&amp;B&amp;C&amp;D&amp;E\\\hline
+A&amp;0&amp;1&amp;1&amp;1&amp;0\\
+B&amp;1&amp;0&amp;1&amp;0&amp;0\\
+C&amp;1&amp;1&amp;0&amp;2&amp;1\\
+D&amp;1&amp;0&amp;2&amp;0&amp;1\\
+E&amp;0&amp;0&amp;1&amp;1&amp;0
+\end{array}</annotation></semantics></math></p>
+<ol>
+<li><p><strong>a.</strong> Explain why the leading diagonal elements of
+the adjacency matrix above are all zero. <strong>1
+mark</strong></p></li>
+<li><p><strong>b.</strong> The names of the five federal electorates in
+Tasmania are Bass, Braddon, Clark, Franklin and Lyons. The following is
+known:</p>
+<ul>
+<li><p>Bass has two land borders with other electorates, one of which is
+with Braddon.</p></li>
+<li><p>Braddon has three land borders with other electorates.</p></li>
+<li><p>Clark has two land borders with other electorates.</p></li>
+<li><p>Franklin has four land borders with other electorates.</p></li>
+<li><p>Lyons has five land borders with other electorates.</p></li>
+</ul>
+<p>Complete the table below by recording the corresponding letter used
+to identify each electorate in the map on page 22. <strong>1
+mark</strong></p>
+<div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Electorate</strong></td>
+<td style="text-align: left;"><strong>Letter on map</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bass</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Braddon</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Clark</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Franklin</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lyons</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p><strong>c.</strong> The map on page 22 can be represented by a
+graph.</p>
+<p>The vertices represent electorates and the edges represent land
+borders.</p>
+<p>The graph, shown below, is missing information.</p>
+<p><img src="figures/q16-graph.png" alt="Incomplete electorate graph with vertices D, A, E and C. D is connected to A and E, C is connected to A and E, and D and C have two edges between them." /></p>
+<p>Draw the missing vertex and the required edge(s) on the graph above
+so that it represents the electorates and land borders for the state of
+Tasmania. <strong>1 mark</strong></p>
+<p><em>(Answer on the graph above.)</em></p></li>
+</ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=22" target="_blank" rel="noopener">Open the official question PDF (pp. 22–23)</a></p></section>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<footer class="site-foot">
+  <div class="wrap footer-inner">
+    <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
+    <a href="../../../../../sources/">Sources and attribution</a>
+    <a href="https://github.com/adrianIam/VCE">Project repository</a>
+  </div>
+</footer>
+</body>
+</html>

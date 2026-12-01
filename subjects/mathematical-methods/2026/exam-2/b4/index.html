@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
+<title>Continuous distributions and a confidence interval · 2026 B4 · VCE Exam Guides</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script src="../../../../../assets/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../../../"><img class="brand-mark" src="../../../../../assets/vce-logo.svg" width="40" height="40" alt=""><span>VCE Exam Guides</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../../../../" aria-current="page">Catalogue</a>
+      <a href="../../../../../how-to-study/">How to study</a>
+      <a href="../../../../../sources/">Sources</a>
+    </nav>
+    <span class="archive-year">2026 archive</span>
+  </div>
+</header>
+<main id="main"><div class="wrap inner-page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">Mathematical Methods</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">B4</li></ol></nav>
+<header class="page-intro guide-intro">
+<p class="eyebrow">Exam 2 · B4 · 15 marks</p>
+<h1>Continuous distributions and a confidence interval</h1></header>
+<section class="guide-card guide-question" id="question"><h2>Question</h2>
+<div class="question-content"><p>A company manufactures cylindrical cans. The dimensions of the cans
+vary randomly.</p>
+<ol>
+<li><p><strong>a.</strong> The height of the cans, in centimetres, is
+modelled by a continuous random variable,
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></span>,
+with probability density function
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mfrac displaystyle="true"><mn>3</mn><mn>4</mn></mfrac><mo>−</mo><mfrac displaystyle="true"><mn>3</mn><mn>4</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mtd><mtd columnalign="left" style="text-align: left"><mn>9</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>11</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">h(x)=\begin{cases}
+\dfrac34-\dfrac34(10-x)^2 &amp; 9\le x\le11\\
+0 &amp; \text{otherwise}
+\end{cases}</annotation></semantics></math></p>
+<ol>
+<li><p><strong>i.</strong> Write a definite integral to show that
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>&lt;</mo><mn>9.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="true"><mn>5</mn><mn>32</mn></mfrac></mrow><annotation encoding="application/x-tex">\Pr(H&lt;9.5)=\dfrac5{32}</annotation></semantics></math></span>.
+<strong>1 mark</strong></p></li>
+<li><p><strong>ii.</strong> Find
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm E(H^2)</annotation></semantics></math></span>,
+the expected value of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>H</mi><mn>2</mn></msup><annotation encoding="application/x-tex">H^2</annotation></semantics></math></span>.
+<strong>2 marks</strong></p></li>
+<li><p><strong>iii.</strong> Find the probability that the height of a
+randomly selected can is greater than 9.25 cm, given that the height of
+the can is less than 9.5 cm. <strong>2 marks</strong></p></li>
+<li><p><strong>iv.</strong> The company stores a large number of cans at
+its factory.</p>
+<p>Let
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>P</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat P</annotation></semantics></math></span>
+be the proportion of cans with a height of at least 9.5 cm in a random
+sample of 10 cans.</p>
+<p>Given that
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>P</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.1394</mn></mrow><annotation encoding="application/x-tex">\Pr(\hat P=k)=0.1394</annotation></semantics></math></span>,
+correct to four decimal places, find
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></span>.
+<strong>2 marks</strong></p></li>
+</ol></li>
+</ol>
+<p><strong>Use the following information to answer part b and part
+c.</strong></p>
+<p>The radius of a can, in centimetres, is modelled by a normal random
+variable,
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></span>,
+with mean
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span>
+and standard deviation
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span>.</p>
+<ol>
+<li><p><strong>b.</strong> Let
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=4</annotation></semantics></math></span>.</p>
+<ol>
+<li><p><strong>i.</strong> If
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">s=0.5</annotation></semantics></math></span>,
+find
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>&gt;</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Pr(R&gt;3)</annotation></semantics></math></span>.</p>
+<p>Give your answer correct to three decimal places. <strong>1
+mark</strong></p></li>
+<li><p><strong>ii.</strong> If
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>&gt;</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\Pr(R&gt;3)=0.9</annotation></semantics></math></span>,
+find
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span>.</p>
+<p>Give your answer in centimetres, correct to three decimal places.
+<strong>1 mark</strong></p></li>
+</ol></li>
+<li><p><strong>c.</strong> The company invests in new machinery, which
+ensures that the height of all cans is fixed at exactly 10 cm. The
+radius continues to be modelled by a normal random variable,
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>,</mo><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R\sim N(m,s^2)</annotation></semantics></math></span>.</p>
+<ol>
+<li><p><strong>i.</strong> Find
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm E(R^2)</annotation></semantics></math></span>,
+in terms of
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></span>
+and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></span>.
+<strong>1 mark</strong></p></li>
+<li><p><strong>ii.</strong> If
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">m=4.5</annotation></semantics></math></span>
+and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">s=0.25</annotation></semantics></math></span>,
+find the probability that the volume of a can is between
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>600</mn><mspace width="0.222em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">600\ \mathrm{cm}^3</annotation></semantics></math></span>
+and
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>700</mn><mspace width="0.222em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">700\ \mathrm{cm}^3</annotation></semantics></math></span>.</p>
+<p>Give your answer correct to three decimal places. <strong>2
+marks</strong></p></li>
+</ol></li>
+<li><p><strong>d.</strong> The company will be fined if a certain
+proportion of its cans contains less than the volume stated on the
+can.</p>
+<ol>
+<li><p><strong>i.</strong> A random sample of 2000 cans is taken and 150
+of the cans in the sample contain less than the volume stated on the
+can.</p>
+<p>Find the approximate 90% confidence interval for the proportion of
+cans that contain less than the volume stated on the can.</p>
+<p>Give your answer correct to three decimal places. <strong>1
+mark</strong></p></li>
+<li><p><strong>ii.</strong> Find the maximum number of cans in a random
+sample of 2000 that could be found to contain less than the volume
+stated on the can, such that the upper limit of the approximate 90%
+confidence interval is less than 0.1 <strong>2 marks</strong></p></li>
+</ol></li>
+</ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-Math-Methods-2.pdf#page=24" target="_blank" rel="noopener">Open the official question PDF (pp. 24–27)</a></p></section>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<footer class="site-foot">
+  <div class="wrap footer-inner">
+    <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
+    <a href="../../../../../sources/">Sources and attribution</a>
+    <a href="https://github.com/adrianIam/VCE">Project repository</a>
+  </div>
+</footer>
+</body>
+</html>
