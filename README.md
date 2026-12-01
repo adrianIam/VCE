@@ -24,6 +24,9 @@ python3 tools/build_site.py
 python3 -m http.server 8000 --directory dist
 ```
 
+GitHub Actions builds the guide on pull requests and publishes `dist/` to
+[GitHub Pages](https://adrianiam.github.io/VCE/) when `main` changes.
+
 The pilot covers seven papers and includes 12 interactive guides. Practice mode
 starts with hints and worked solutions closed. Drafts, checkpoint entries and
 practice status stay in the current browser. Question pages and guides use the
