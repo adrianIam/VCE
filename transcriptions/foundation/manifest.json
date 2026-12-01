@@ -1,0 +1,385 @@
+{
+  "source_sha256": "67aea06aa4350c687bf30f8cc6c6bb1f875eb21ee2a8735789e8904efc0cc60e",
+  "questions": {
+    "A1": {
+      "sha256": "b2d82cc473be03423cdb6575257575f2252ca995601fa15ca5939a43b7d9eef2"
+    },
+    "A2": {
+      "sha256": "9d3a55c1a8c7392e566db164ec0f784605f14e39c5506423a0bb077c32af2e89",
+      "figures": {
+        "bicycle-cogs.png": {
+          "sha256": "295524f776869f472c41795d4228aa325d2199058ad2f02bed76dbc3ef8b8136",
+          "page": 3,
+          "clip": [
+            72.0,
+            439.0,
+            546.0,
+            617.0
+          ],
+          "alt": "A chain links a larger cog on the left and a smaller cog on the right. Arrows indicate the teeth of each cog."
+        }
+      }
+    },
+    "A3": {
+      "sha256": "eb8b76406089765adde10ff1fc0717cf1ef5a9206e757a24bac12190044348f8",
+      "stimulus": "metro-tunnel"
+    },
+    "A4": {
+      "sha256": "6595ce27482d31ccb94b7fe3e9ee5e763af025a9d9dc4e1b5ac32d32a18d8539",
+      "stimulus": "metro-tunnel"
+    },
+    "A5": {
+      "sha256": "5693c79a68b74f247466ba2fa71c3118083c1c5329ab898293f0bca3bf142649",
+      "stimulus": "beach-activities"
+    },
+    "A6": {
+      "sha256": "de7f802ea0d96f5f7d546b515da8c79b002d37f6f722ae7b2236564fb0cfebd7",
+      "stimulus": "beach-activities",
+      "figures": {
+        "beach-pies.png": {
+          "sha256": "63666b67420b40ebc78902b26c5da0df52110d6945883668baa8b3a404f330c9",
+          "page": 5,
+          "clip": [
+            34.0,
+            512.0,
+            562.0,
+            814.0
+          ],
+          "alt": "Options A to D are four pie charts for cricket, frisbee, volleyball, yoga and bocce. Cricket occupies about half in options A and B, less than half in C, and over half in D."
+        }
+      }
+    },
+    "A7": {
+      "sha256": "9cd59af4aa2eee75be5d2dd25e0ee79f4898e793ea1b05fedb6a7c6add0674d5"
+    },
+    "A8": {
+      "sha256": "8435ac14b9d24a36af48cc0fc13a8beec40786bcd5a4570ba1b121f4c4291d60",
+      "figures": {
+        "employment.png": {
+          "sha256": "2e19210a540e0d4e1ef64084b40871d3c7f8ab5d401d33f26dd0f0a2a69b33bb",
+          "page": 6,
+          "clip": [
+            43.0,
+            312.0,
+            539.0,
+            529.0
+          ],
+          "alt": "Stacked percentage bars for full-time, part-time and casual employees, each split into women, men and non-binary employees."
+        }
+      }
+    },
+    "A9": {
+      "sha256": "aa92ce33ed0c69221da34e2d7debd9b175a83c08abe06e705daa15d5f57caee8"
+    },
+    "A10": {
+      "sha256": "3dbd227ab6528ab9a303d71e6a269548911fce46852d3b1b7d5bd767bc20c959",
+      "figures": {
+        "hot-days.png": {
+          "sha256": "66e0e3618c54e6f615d251afd23863104d82c228057564f2b60da2a6e84da279",
+          "page": 7,
+          "clip": [
+            35.0,
+            321.0,
+            566.0,
+            586.0
+          ],
+          "alt": "Column graph of hot days for each year from 2001 to 2025. The frequency scale runs from 0 to 25."
+        }
+      }
+    },
+    "A11": {
+      "sha256": "284048d46da6ae70203405f05bc535b8b5e6d87c00237c0065c2197ca60f9407"
+    },
+    "A12": {
+      "sha256": "d725f6e7001d847d6af03c947b06fe398af85a8714298b56d5743b234f56e7ea"
+    },
+    "A13": {
+      "sha256": "1de1a61764e2390dc5b5a343bbd7fffa1be8c37bb575d8865ae1f4ca682a7152",
+      "stimulus": "cpi"
+    },
+    "A14": {
+      "sha256": "53390bea1c392afeba9566e7432855291a8f24b92f4cef043174652443786214",
+      "stimulus": "cpi"
+    },
+    "A15": {
+      "sha256": "967a73fed65774a6aa108babf66c82eab81087270844324f5195fca422e0f04b",
+      "stimulus": "tank"
+    },
+    "A16": {
+      "sha256": "bdd34467f4556dc366db03cf8470d6a8e95aa86932df9b7506fa83e683d603c5",
+      "stimulus": "tank",
+      "figures": {
+        "tank-fill.png": {
+          "sha256": "3cce902dab52967377a2a4944744b0a94c59a77f735488358d5facd325ba83f5",
+          "page": 11,
+          "clip": [
+            84.0,
+            108.0,
+            528.0,
+            368.0
+          ],
+          "alt": "Graph of litres against minutes. The line starts at zero and passes through about 90 litres at 5 minutes, with a dashed continuation to 120 litres."
+        }
+      }
+    },
+    "A17": {
+      "sha256": "02fa6487a3727659eb999c2c0ac8d62ff359b9d90246336cd43aa8f84ab461e3"
+    },
+    "A18": {
+      "sha256": "6e1e1680468b3889ab11a291e3258ec50b83dc9d0fcc27eb7d94199617282c2a",
+      "figures": {
+        "mirrored-clock.png": {
+          "sha256": "8f9a7bfc838152ec29c2fa5e9a19cb104b5a99ef1c407710a275e70782ed755c",
+          "page": 12,
+          "clip": [
+            201.0,
+            101.0,
+            370.0,
+            270.0
+          ],
+          "alt": "Mirror image of an analogue clock, with a long hand horizontal to the right and a short hand pointing up and to the left. The numerals are reversed."
+        }
+      }
+    },
+    "A19": {
+      "sha256": "1393273bfa8d21d73c9b3fe83a1b78d0c5931f1090789e224604ace6debc0628"
+    },
+    "A20": {
+      "sha256": "e1cd068c2db9a13b652828ac6b054f2352c41eb563d982245df03ff2ba36c60b"
+    },
+    "B1": {
+      "sha256": "4a9f7350a43866b078da196b1e0a1d15ed4dc28ffcbdea53a737833085605d66"
+    },
+    "B2": {
+      "sha256": "dafc2eaa1bcd2624a3b0b0f3eef80db45c535dd30d42e34e3f9d51da73d45c15"
+    },
+    "B3": {
+      "sha256": "41f9800901cd25310e26032ae49c709956be94160dfba78346af45347629a4e9",
+      "figures": {
+        "power-usage.png": {
+          "sha256": "01773ab0ef34825da474ad11ef0c553b6a543b3e157fd24d9c1b2d5c6fd06f9c",
+          "page": 18,
+          "clip": [
+            34.0,
+            149.0,
+            542.0,
+            362.0
+          ],
+          "alt": "Sydney and Melbourne operational power in MW, respectively: 2022, 667 and 190; 2023, 729 and 222; 2024, 733 and 290; 2025, 733 and 326. Projected power: 2027, 614 and 460; 2028, 756 and 550; 2029, 810 and 733."
+        }
+      }
+    },
+    "B4": {
+      "sha256": "8ce4b2b14477a8c678da7d3b18292bf1f75f3722562b83816013f8048e607e72",
+      "figures": {
+        "miniature-train.png": {
+          "sha256": "53e81deab001c9843e48c69e1e6b07ad1f46d89bf1d6d3c2e25bde0172da9f74",
+          "page": 21,
+          "clip": [
+            79.0,
+            84.0,
+            449.0,
+            327.0
+          ],
+          "alt": "Tunnel cross-section showing the lining and the tunnel opening, which is 2.8 metres wide. The vertical walls are 1.4 metres high and the semicircle rises another 1.4 metres."
+        }
+      }
+    },
+    "B5": {
+      "sha256": "cbe5d985ae5e8458f07e945741254359f936a47d88cccd9bd252eb7e913a5f01"
+    },
+    "B6": {
+      "sha256": "c3ea91859a03d89ea0cbbe447c70cf6978a803e3d1571e84f7ce21ab18d5ed09"
+    },
+    "B7": {
+      "sha256": "1118dfbc7784381e2ea790d02b5a4e42f54afdb074b37dbe198892c621880b54",
+      "figures": {
+        "basketball-area.png": {
+          "sha256": "118af346fbb3de6a40b0a9870994a836db6b52d95424618bfe1012af77f0a0aa",
+          "page": 26,
+          "clip": [
+            100.0,
+            191.0,
+            409.0,
+            443.0
+          ],
+          "alt": "Plan of a 6 m by 9 m rectangular basketball goal area, with a basketball pole beyond one short edge."
+        },
+        "basketball-tiles.png": {
+          "sha256": "c8017c392a251c8b4d14507fb3a5cfb36eb762248a0c8eade0476f7f90162fe3",
+          "page": 27,
+          "clip": [
+            76.0,
+            145.0,
+            354.0,
+            391.0
+          ],
+          "alt": "Plan of a 6 m by 9 m rectangle. The shaded one-tile border is labelled edge, and the unshaded interior is labelled middle.",
+          "exclude": [
+            [
+              301.0,
+              146.0,
+              354.0,
+              238.0
+            ]
+          ]
+        },
+        "basketball-fence.png": {
+          "sha256": "49416196102794af86828fa92dee2d2aa181b69f0e6447ceb4d491cc52621890",
+          "page": 28,
+          "clip": [
+            90.0,
+            113.0,
+            428.0,
+            354.0
+          ],
+          "alt": "A wire netting fence behind the basketball pole is 9 m wide and 3 m high, with four vertical supports."
+        }
+      }
+    },
+    "B8": {
+      "sha256": "5c77a0ea6fc91d43f2fe20cad509b9cc2d2e353bd1918f47636b7aee0f4b9678",
+      "figures": {
+        "agriculture-emissions.png": {
+          "sha256": "4cb2af061680fc6f1656f307d6ee0900d2611c402f74d7f1cf732cddc1907a90",
+          "page": 30,
+          "clip": [
+            103.0,
+            129.0,
+            405.0,
+            468.0
+          ],
+          "alt": "Sunburst chart showing dairy cattle 47% (methane 38%, nitrous oxide 9%), sheep 26% (methane 21%, nitrous oxide 5%), beef cattle 17% (methane 14% and a blank section), and other 10% (methane 5%, nitrous oxide 5%)."
+        }
+      }
+    },
+    "B9": {
+      "sha256": "8c68fd7997af67565097310795cc7597a9c18f5a30677064cca0f50aaa68abfa"
+    },
+    "B10": {
+      "sha256": "bf128af48c0617f0d6e580333ccba0729c85338aeb82986848a180020ffde40f",
+      "figures": {
+        "water-usage.png": {
+          "sha256": "edef55b9d237dfea6b828fc68fc213069c72ff58159501c013f40c5fb47e80d6",
+          "page": 35,
+          "clip": [
+            120.0,
+            265.0,
+            457.0,
+            571.0
+          ],
+          "alt": "Column chart of average daily usage in litres. November 2025 and July 2026 are 225 litres, April 2026 is 175 litres, and October 2026 is 160 litres."
+        }
+      }
+    },
+    "B11": {
+      "sha256": "df483658d3d448ebc4eb9e1bded6e5fe474e46813934ddf575c48204d119de4d",
+      "figures": {
+        "roof-truss.png": {
+          "sha256": "07e188c2f6450ad16c4bea745eb57be37f19b97423e1b091289a9b3b9c9ef14d",
+          "page": 36,
+          "clip": [
+            105.0,
+            136.0,
+            439.0,
+            296.0
+          ],
+          "alt": "Symmetrical triangular roof truss. The two base angles are 30 degrees. The horizontal base is 4800 mm, divided into two halves of 2400 mm. The diagram labels the height, left rafter and angle a at the peak."
+        },
+        "right-triangle.png": {
+          "sha256": "267788e880399dd5b457cf91f5f39a48ae40dabb2303b90f4e54ba735d377e9e",
+          "page": 36,
+          "clip": [
+            263.0,
+            356.0,
+            433.0,
+            506.0
+          ],
+          "alt": "Right triangle labelling the hypotenuse, opposite and adjacent sides relative to the angle theta."
+        }
+      }
+    },
+    "B12": {
+      "sha256": "9824d60516756009f22ef5846bd41ad885ffeef3dc7218e4616c3a5a50869005",
+      "figures": {
+        "electricity-fuel-mix.png": {
+          "sha256": "3c6ee02d6a6999a64efb91b50a0ec906c03b6967da993fa0b9f0c7dd4d6d9745",
+          "page": 40,
+          "clip": [
+            51.0,
+            110.0,
+            498.0,
+            431.0
+          ],
+          "alt": "Stacked percentages for renewables, gas or oil, and coal for NSW/ACT, Victoria, Queensland, Western Australia, South Australia, Tasmania and the Northern Territory."
+        }
+      }
+    }
+  },
+  "stimuli": {
+    "metro-tunnel": {
+      "sha256": "37949c20feea456290dbfb70729e6f6efc2ed3557f9c71ed87fa29e077fc08cd",
+      "figures": {
+        "metro-tunnel.png": {
+          "sha256": "c5f5d7c65e61c0f9ee460c98f025d6092be0f621302e22dfd5edf58704a8fea6",
+          "page": 4,
+          "clip": [
+            92.0,
+            117.0,
+            477.0,
+            342.0
+          ],
+          "alt": "Metro Tunnel cross-section. Depths from street to platform are Arden 14 m, Parkville 25 m, State Library 36 m, Town Hall 27 m and Anzac 37 m."
+        }
+      }
+    },
+    "beach-activities": {
+      "sha256": "7d149b01893b980cd90ead6a3a9c9c0fe0abfa83d2db509daea36fa84efac688",
+      "figures": {
+        "beach-bars.png": {
+          "sha256": "a1aa7c85613b89b36a2d36aa8ebead7966fc3bb2f60db1e1ef9c58e7e620a699",
+          "page": 5,
+          "clip": [
+            160.0,
+            115.0,
+            450.0,
+            281.0
+          ],
+          "alt": "Horizontal bars labelled cricket 50%, frisbee 20%, volleyball 16%, yoga 9%, and bocce 4%."
+        }
+      }
+    },
+    "cpi": {
+      "sha256": "c03852ed5623428bc5713e9ec0d6295266e3b7db5c769bdabad676cc64028b10",
+      "figures": {
+        "cpi.png": {
+          "sha256": "df446692cda5a2478a1f9125c08237c80ba863b3edde7dcd97431545a34f3103",
+          "page": 9,
+          "clip": [
+            35.0,
+            112.0,
+            561.0,
+            350.0
+          ],
+          "alt": "CPI percentage increases in September from 2020 to 2025, respectively 0.7, 3.0, 7.3, 5.4, 2.8 and 3.6."
+        }
+      }
+    },
+    "tank": {
+      "sha256": "e0bb7801cff8d977873866335aff5f18c18f9cc8720e3aa37f971023fb1c5630",
+      "figures": {
+        "tank.png": {
+          "sha256": "1896ce015528c9636ecc9b5d6f70f62cd2d96e0f626e8cbfe85bcbea5179b600",
+          "page": 10,
+          "clip": [
+            172.0,
+            162.0,
+            398.0,
+            391.0
+          ],
+          "alt": "Cylinder labelled 1200 mm across the circular top and 2000 mm along the side."
+        }
+      }
+    }
+  }
+}

@@ -2,10 +2,10 @@
   "source_sha256": "b142f415ed437f88ec7c945e14653b9268965d7430ce139e70ae0dec795e8275",
   "questions": {
     "Q1": {
-      "sha256": "e11c5ebb12a9e61151707e70b3ac9c26b7da7aaabb4d5049ca724abf007a9a22"
+      "sha256": "9e1758b420a39fbe8b558fd48a30b01a4255654f2d1713699b804d90433edd76"
     },
     "Q2": {
-      "sha256": "522cd7942c3eabbb8cfefab1bdf71c3484a6b390849028de3fa7dc6ae9397711",
+      "sha256": "ab7dc4adc1fef4fccb8c004a839124efc54eef934d6be31f40ef3c223f66929f",
       "figures": {
         "q2-histogram.png": {
           "sha256": "95eeff611805e44505e39e3f327469c62010217264faa06af25c87939bdc869d",
@@ -27,7 +27,7 @@
       "sha256": "3a7a4c4d7e0f1ad9cb60b276cd5d0a214105d99769ef88e911e80b442b52a606"
     },
     "Q5": {
-      "sha256": "d6b08d7dfb675a4c5f3ea04340afbfa859dbafdc5b960c059ed4e65324b609f9",
+      "sha256": "c2e70aaea270b957bb48a443dfe1fae1ac155abbf5b1f11388df9b33d8f7920a",
       "figures": {
         "q5-income.png": {
           "sha256": "418ced66cbf7948df70a516033dc4b4ff25b3eaa58cbb306d035ea10d6e0671a",
@@ -99,7 +99,7 @@
       "sha256": "b1c822b8e8bc4f350ee7335ed7509bce8092c206e6f5b2effdc8d91ac1cd2f7b"
     },
     "Q16": {
-      "sha256": "1606ea8c20c5d5fe203a69a7099cf9183efb1af24e7d0e99e659d60d567453dd",
+      "sha256": "42ea4c3e4969a7d799dd9c1629bacb80eba5370bbaf71ea0cfddb131a200d07c",
       "figures": {
         "q16-electorates.png": {
           "sha256": "c747df5e06af9df94a615401765d12ba7e2e3f84fd7a5bb5b5a29594cb775a0c",

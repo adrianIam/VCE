@@ -43,7 +43,7 @@
       "stimulus": "doctors"
     },
     "Q9": {
-      "sha256": "5babd8c184cf074faed980363ccdbd116011cc6379173e979a79daa6040a20aa"
+      "sha256": "4473b5faee954d0639875a452d943810f963c50b51e764d216aadc481476fca6"
     },
     "Q10": {
       "sha256": "70a87f77866cf6c2f09d3cfda03b2aeff00a70895c4e848ab4263b5f5d60a302",
@@ -54,7 +54,7 @@
       "stimulus": "likes"
     },
     "Q12": {
-      "sha256": "8f312e055ba195988ec3ca688e3d0782bbc37352cb0c5965b130987425418711",
+      "sha256": "f2089169ff8d6063cb1ac9ac7579c9ce8bbf9d90a706e207ae2a29f0218720fd",
       "figures": {
         "q12-options.png": {
           "sha256": "3e1dd71d165d8bdbaafe569a80435357b76facd23230dbaf786b1466c2834549",
@@ -260,10 +260,10 @@
   },
   "stimuli": {
     "rugby-scores": {
-      "sha256": "d1b5128e0bb83b5c8d43b8e244d76f30491046540a293bdd3683360702b1d1bf"
+      "sha256": "3393f95552975f5caa98108c09480328e0baf92029fb02359adfc521ac4748d9"
     },
     "doctors": {
-      "sha256": "0b0a13e23b47a2898e647e9b95a71388c19ec7bf96d93882b666fc9c6650cb62",
+      "sha256": "e2ca376ae55cf5f6a47c015083d9d000d1aa72b28b5e8f041215f0611dca09e2",
       "figures": {
         "doctors.png": {
           "sha256": "c3a0f2872f7747f19c9dcc23d8e221636b885cb306e3cf24c05f4a4f6cff1792",

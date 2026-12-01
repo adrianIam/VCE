@@ -1,0 +1,231 @@
+{
+  "source_sha256": "404268c4600d9b5e8a57bdac24f744759f5c89f7672edd0774a3a99bb79babec",
+  "questions": {
+    "A1": {
+      "sha256": "ddd522b69cf8fd873ae0030e7c3229719c1c575cc45a07fe8c2a309d69f6f29b"
+    },
+    "A2": {
+      "sha256": "0fce900466f492d092cd6ade53045d38ca8ef5ce6f9fa674e4e687d2453dab8c"
+    },
+    "A3": {
+      "sha256": "f7fa6141690fe178662784fcade1bd0e64a63ca3ce68338e34003bbcb89fe745",
+      "figures": {
+        "quotient-functions.png": {
+          "sha256": "ceaa483f45f54c6d332feec98ec320d1a63f89e5bac20dff0ace01ba5cee13a9",
+          "page": 3,
+          "clip": [
+            134.0,
+            101.0,
+            480.0,
+            250.0
+          ],
+          "alt": "A decreasing line y = f(x) crosses at (a, 0). A cubic-looking curve y = g(x) crosses at the origin and touches at (a, 0)."
+        },
+        "quotient-options.png": {
+          "sha256": "7de13125e374e147318ccd90060e3cf52bfc6b055ff8f88c2d519fa8ae761f52",
+          "page": 3,
+          "clip": [
+            52.0,
+            310.0,
+            536.0,
+            628.0
+          ],
+          "alt": "Four candidate graphs. A and B are upward and downward parabolas with holes at (a, 0) and filled origins. C and D each have vertical asymptotes at zero and a, with opposite signs on the branches."
+        }
+      }
+    },
+    "A4": {
+      "sha256": "af05bdd0651ee3e605598cd999213decec7fe75349b3cc6ee1a27a55489fdb27"
+    },
+    "A5": {
+      "sha256": "6e5e191f24665b5c1d50f3bc357939b8dfeaadb5ae74b2eb35738ce37de14ec4",
+      "figures": {
+        "complex-roots.png": {
+          "sha256": "fb28d93b9abebabc0e70328ab245c577b2c7d88fffe7c1fc3df2faedf0b94ae0",
+          "page": 4,
+          "clip": [
+            32.0,
+            114.0,
+            513.0,
+            445.0
+          ],
+          "alt": "Four Argand diagrams A to D show different arrangements of candidate roots. A and B include the origin. C shows six equally spaced points around a circle, and D shows five points without the origin."
+        }
+      }
+    },
+    "A6": {
+      "sha256": "507c6e3eca976c570b107956e49ab4c9b589334df1aaf47daa60f8ae74b70eba"
+    },
+    "A7": {
+      "sha256": "341d539f800e0ba119aa4d6c3b5ada168f7ba16af8b0f1e7e1223cc3f298f624"
+    },
+    "A8": {
+      "sha256": "51c55ebaf159d67f128c15e11d3bfb76b0fa9e051ed7557e6f62bb3c3d5126f2"
+    },
+    "A9": {
+      "sha256": "89aa8465b5d4a1bcc671b04dda8f6b96f10864839d7e024c93df449d348e98d2"
+    },
+    "A10": {
+      "sha256": "9542c32027019d9f3cade081d265d1347ab69c1b2883a5901430828671bcb993"
+    },
+    "A11": {
+      "sha256": "835a374e1c147f3e15bea13c9a7e7fc84bbf7b281c2def2f5bffd95fc2ee1df4"
+    },
+    "A12": {
+      "sha256": "0d782a1719a2cd5e2e76205ca64b96e0a1a5b0d8e4cc72d1546fc394a7660253"
+    },
+    "A13": {
+      "sha256": "9ca2b29395518f6a26abf7885591842ff81f6787fe7eaa03a7b766ffde953f0f"
+    },
+    "A14": {
+      "sha256": "6beed51693751a9825a7df35cfd4d68a44e6b214494a878f7c89afcb07fbc1c3"
+    },
+    "A15": {
+      "sha256": "4df762d20a4fcedace018385ed17ec0ec3a9f7479273bd0d86a714511f36cdb2"
+    },
+    "A16": {
+      "sha256": "01ef41ea24968576ef46afd76ab580cd87813f42372bc466ddd977d4eb8dd990"
+    },
+    "A17": {
+      "sha256": "82e408e5606a83989b111e624d2e60ea40e4b1b04a73aff7eee9fe4451d9379e"
+    },
+    "A18": {
+      "sha256": "74b8991513ed305250fea09633c5f1d9dbb60a8a6c64d15fe4192598b75d3e7b"
+    },
+    "A19": {
+      "sha256": "6f7058641eacbb4dd0fe88800ea442409f2aa67e3a6a61176b4bde82dfad5e91"
+    },
+    "A20": {
+      "sha256": "dc92bf9f6c0c52f8f7823c031220ba483d43d1e71e5f44e39b6027145282cd42"
+    },
+    "B1": {
+      "sha256": "e8e4452c22acfba9dccf55a6b54b8d223197a25fc715cb0a0b039502c4348e8c",
+      "figures": {
+        "rational-axes.png": {
+          "sha256": "41220a3919d853d52969f4c7b73d44e5fe6252c52e4deb13dc7a7e78c53a738b",
+          "page": 12,
+          "clip": [
+            106.0,
+            216.0,
+            412.0,
+            467.0
+          ],
+          "alt": "Blank coordinate grid with both axes marked in units from minus 5 to 5."
+        }
+      }
+    },
+    "B2": {
+      "sha256": "6319b92f1ab6fe1c60d3fe2371b6f3d0e8be2338855f115e75ef916e08c90617",
+      "figures": {
+        "complex-plane.png": {
+          "sha256": "a671d32e449fe85a08f6c12b5ca6ae2dac7bdebb4e9e7fdd691a0b93346958b7",
+          "page": 14,
+          "clip": [
+            124.0,
+            441.0,
+            398.0,
+            673.0
+          ],
+          "alt": "Blank complex plane grid, with real axis marked from minus 2 to 2 and imaginary axis from minus 1 to 3."
+        }
+      }
+    },
+    "B3": {
+      "sha256": "895271fb586f331ced18dbcb14cd5ec030305f62d648d15313fba9e734af6ab9",
+      "figures": {
+        "direction-field.png": {
+          "sha256": "26f462431d0c088915853dfcc072d3558cf96abfccb991764ce6049974bd356d",
+          "page": 18,
+          "clip": [
+            100.0,
+            230.0,
+            417.0,
+            478.0
+          ],
+          "alt": "Direction field for the given differential equation on axes from minus 5 to 5 in both directions."
+        },
+        "partial-direction-field.png": {
+          "sha256": "8eff3a6821bc8eedfbea7c28b5593a486a5fa39a7ff16c3920851fabba3060b3",
+          "page": 20,
+          "clip": [
+            96.0,
+            108.0,
+            423.0,
+            353.0
+          ],
+          "alt": "Part of the direction field, with P marked at (0, 2) and Q near (−1, 2.4)."
+        }
+      }
+    },
+    "B4": {
+      "sha256": "a4c8ee961a0e05bcd8ff95019747e9512d0f0ce6b0ad70f53ac5c6500d9a1615",
+      "figures": {
+        "moving-light-axes.png": {
+          "sha256": "cd83210539cd2664934b5bac9a6267559338f0ad810b5aaec96292831e12bdaf",
+          "page": 22,
+          "clip": [
+            130.0,
+            275.0,
+            391.0,
+            500.0
+          ],
+          "alt": "Three-dimensional x, y and z axes marked at 50 and 100 on their positive directions."
+        }
+      }
+    },
+    "B5": {
+      "sha256": "8cda56203644ca75b32a96c5539ceb22a3888c5a26b3ebf45c1c53df7202ec0b",
+      "figures": {
+        "rectangular-prism.png": {
+          "sha256": "ef2f92c9eaaed7d693cc3b5b1b4b638e263ebb043681ff4f080d22505544408c",
+          "page": 24,
+          "clip": [
+            124.0,
+            150.0,
+            392.0,
+            350.0
+          ],
+          "alt": "Rectangular prism on x, y and z axes, with vertices O through G and the triangular plane section OEG shaded."
+        },
+        "prism-intersection.png": {
+          "sha256": "5f3d18ddc20453488800d4442ab8a9d684704d7a0b560562d4c759bdc4c1d7af",
+          "page": 26,
+          "clip": [
+            129.0,
+            131.0,
+            385.0,
+            332.0
+          ],
+          "alt": "The rectangular prism with the plane OEG shaded. M lies on OG, P lies on EG, and X is marked where OP intersects EM."
+        }
+      }
+    },
+    "B6": {
+      "sha256": "48ab510b149c867f359b1d4f44d8c8bbd3a2ec609d5dc5e941a85d63e9b91c9d",
+      "figures": {
+        "customer-ratings.png": {
+          "sha256": "0a36394bb69f15cc286b2fc9e1dce77d229ef7e8f2433b01d3949d33793da90e",
+          "page": 28,
+          "clip": [
+            144.0,
+            159.0,
+            407.0,
+            221.0
+          ],
+          "alt": "Five faces numbered 1 through 5, from a frown at 1 through a neutral face at 3 to a wide smile at 5."
+        },
+        "test-distributions.png": {
+          "sha256": "9f521a6e7e03182baa06f5885ce1fe2c040dbe7865c753f9b5e5c44c8ae9e780",
+          "page": 29,
+          "clip": [
+            120.0,
+            486.0,
+            444.0,
+            650.0
+          ],
+          "alt": "Two overlapping bell curves on the sample-mean axis. The left curve is centred at 3.5. The left tail of the right curve is shaded to a cutoff just left of 3.5 and marked 5%."
+        }
+      }
+    }
+  }
+}

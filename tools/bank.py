@@ -349,6 +349,11 @@ def main():
         transcriptions = read_transcriptions(active)
         require(bool(transcriptions), "No reviewed transcriptions for the selected subject")
     if args.action == "verify":
+        if args.with_transcriptions:
+            expected = {f"{paper['id']}:{row['ref']}"
+                        for paper in active for row in paper["questions"]}
+            missing = sorted(expected - transcriptions.keys())
+            require(not missing, "Missing question transcriptions: " + ", ".join(missing))
         obtain(active, args.from_directory)
         verify_sources(active)
         if args.with_transcriptions:

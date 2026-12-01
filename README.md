@@ -1,19 +1,19 @@
 # 2026 VCE Mathematics Question Bank
 
-A pilot indexing all 161 numbered questions in the seven 2026 VCE mathematics
+A pilot transcribing all 161 numbered questions in the seven 2026 VCE mathematics
 papers. Each entry keeps the original paper, section, question number, marks,
 part labels and PDF pages. The 12 pilot guides offer independent hints and worked
-solutions across all seven papers. The editable LaTeX bank currently covers all
-questions in both General Mathematics papers, Mathematical Methods Examination 1,
-and Specialist Mathematics Examination 1.
+solutions across all seven papers. Question wording and mathematical notation
+follow the pinned public VCAA editions. See the source notes below for two
+figures omitted from the official Foundation paper.
 
 | Subject | LaTeX entry point | Papers | Indexed | Transcribed | Marks |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | General Mathematics | [general/bank.tex](general/bank.tex) | 2 | 58 | 58 | 100 |
-| Mathematical Methods | [methods/bank.tex](methods/bank.tex) | 2 | 34 | 9 | 120 |
-| Specialist Mathematics | [specialist/bank.tex](specialist/bank.tex) | 2 | 37 | 11 | 120 |
-| Foundation Mathematics | [foundation/bank.tex](foundation/bank.tex) | 1 | 32 | 0 | 80 |
-| All subjects | [bank.tex](bank.tex) | 7 | 161 | 78 | 420 |
+| Mathematical Methods | [methods/bank.tex](methods/bank.tex) | 2 | 34 | 34 | 120 |
+| Specialist Mathematics | [specialist/bank.tex](specialist/bank.tex) | 2 | 37 | 37 | 120 |
+| Foundation Mathematics | [foundation/bank.tex](foundation/bank.tex) | 1 | 32 | 32 | 80 |
+| All subjects | [bank.tex](bank.tex) | 7 | 161 | 161 | 420 |
 
 ## Interactive guide website
 
@@ -63,7 +63,7 @@ require Poppler's `pdftotext`.
 
 ```sh
 python3 tools/bank.py build
-python3 tools/bank.py build --subject methods --with-transcriptions
+python3 tools/bank.py build --with-transcriptions
 python3 tools/bank.py build --subject methods --with-official-pages
 ```
 

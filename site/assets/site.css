@@ -202,15 +202,17 @@ table { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .guide-card { margin-bottom: 15px; padding: clamp(16px, 3vw, 28px); background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .guide-card > h2, .card-heading { margin-bottom: .6rem; }
 .guide-card > p:not(.official-status) { margin-bottom: .72rem; }
+.question-content { overflow-wrap: anywhere; }
 .question-content > * + * { margin-top: .75rem; }
 .question-content ol { list-style: none; padding-left: 1.5rem; }
 .question-content li + li { margin-top: .45rem; }
 .question-content li > ol, .question-content li > p + p { margin-top: .4rem; }
 .question-content img { display: block; height: auto; margin-block: .65rem; }
 .question-content figure figcaption { margin-top: .35rem; color: var(--muted); font-size: .88rem; }
-.question-content table { width: min(100%, 23rem); }
+.question-content .table-scroll { width: fit-content; max-width: 100%; }
 .question-content :is(th, td) { padding: .26rem .6rem; border-bottom: 1px solid var(--line); text-align: left; }
 .question-content math[display="block"] { display: block; max-width: 100%; overflow: auto; margin-block: .55rem; }
+.question-content .inline-math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .question-credit { margin-top: .9rem; font-size: .88rem; }
 .guide-card textarea { resize: vertical; display: block; }
 .draft-status { font-size: .87rem; margin: .36rem 0; }

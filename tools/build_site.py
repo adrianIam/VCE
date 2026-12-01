@@ -94,6 +94,19 @@ def question_html(transcription):
         expected = f'<img src="{name}" alt="image"'
         require(expected in rendered, f'{transcription["path"]}: unrendered figure {name}')
         rendered = rendered.replace(expected, f'<img src="figures/{name}" alt="{esc(figure["alt"])}"')
+    rendered = re.sub(
+        r"<table\b[^>]*>.*?</table>",
+        lambda table: '<div class="table-scroll" role="region" aria-label="Question table" tabindex="0">'
+        + table[0] + "</div>",
+        rendered,
+        flags=re.DOTALL,
+    )
+    rendered = re.sub(
+        r'<math display="inline"[^>]*>.*?</math>',
+        r'<span class="inline-math">\g<0></span>',
+        rendered,
+        flags=re.DOTALL,
+    )
     return rendered
 
 

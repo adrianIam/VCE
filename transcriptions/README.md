@@ -17,7 +17,9 @@ For a source diagram or graph, crop only the figure and include it with
 `\includegraphics[width=...]{name.png}`. Put the image in the paper's `figures/`
 directory. Name it with lowercase letters, digits and hyphens. The manifest
 records the figure's checksum, source PDF page, crop coordinates in PDF points
-from the top left, and alternative text for the website.
+from the top left, and alternative text for the website. Where an adjacent
+table or text was transcribed separately, an `exclude` rectangle records the
+area omitted from the figure crop.
 
 Compare each transcription with the official paper before recording it in
 `manifest.json`. Check the wording, notation, part labels, marks and any

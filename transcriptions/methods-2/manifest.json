@@ -1,0 +1,232 @@
+{
+  "source_sha256": "85b80d63a0e9e85b153bccbab8ff9b959009a612797dfaa1bb6220974710a60e",
+  "questions": {
+    "A1": {
+      "sha256": "8d873f7b1ba1b1746a6fdf1df217fbe7de388074c932a52637a340277a9c0d76"
+    },
+    "A2": {
+      "sha256": "abba7e409359a0ca325884f945036ace4435c6803f3703541b9bf072b616daf6"
+    },
+    "A3": {
+      "sha256": "bb2410b8afdb970c936dbeb6675b30a54b8c9823936115a81772c2b1409af887"
+    },
+    "A4": {
+      "sha256": "1d1567c99a80c805251fe2ac5e69e1a89a3b7beada97808cdb32b411224c6a8b"
+    },
+    "A5": {
+      "sha256": "4b9a07d487ee8731ed14caa94e17f82dc62dd555af2d163cf703225f9ffdad07",
+      "figures": {
+        "derivative-graph.png": {
+          "sha256": "765d08d3e9a49c41d813bf52b0fdd07d2af6b4140c267269f0a0b3fbae6aada8",
+          "page": 5,
+          "clip": [
+            181.0,
+            137.0,
+            495.0,
+            410.0
+          ],
+          "alt": "Graph of the derivative. It touches the x-axis at zero, has a local peak at (2, 3), and crosses the x-axis at x = 5."
+        }
+      }
+    },
+    "A6": {
+      "sha256": "4797cd5f884f980efa40b3dc16150d518fdc0d1083e92d3b33f685cae2892acf"
+    },
+    "A7": {
+      "sha256": "507ec5f6d4145df45fcc306dd4292bf26ac314397983ef64eab06945f836512f",
+      "figures": {
+        "area-shading.png": {
+          "sha256": "648d66e284016fb2b93a06591e912ca00958774bbc34d45687b2f8855d34fffd",
+          "page": 6,
+          "clip": [
+            77.0,
+            156.0,
+            501.0,
+            383.0
+          ],
+          "alt": "Graphs of f and g as described. Shading is between the curves from x = 1 to x = 5, then between g and the x-axis from x = 5 to x = 6."
+        }
+      }
+    },
+    "A8": {
+      "sha256": "ff191808065459a8100723a532a7f6b2ee7a63d303aca079150b3e2d55282159"
+    },
+    "A9": {
+      "sha256": "7f55386024e1005488a47cc5e966c8fb238be0b0b466e4b2ef15cc55a068046e"
+    },
+    "A10": {
+      "sha256": "385e694ea53b8e01b25adddc96c85b8fe0a67fac51dcfeb1ced15c5bcd97cc03"
+    },
+    "A11": {
+      "sha256": "18dc02323dcaf7a9c11e15541847b62a480141f9a111be9e36ba62547c334629"
+    },
+    "A12": {
+      "sha256": "e318d980194f28c896012d6d971bebc6a9f37bcfede00a6ba90153b84caed810",
+      "figures": {
+        "dartboard.png": {
+          "sha256": "b097164c52a056ef6faeb526cecba3249a844293f80f35c12875976b712205a1",
+          "page": 9,
+          "clip": [
+            136.0,
+            171.0,
+            263.0,
+            296.0
+          ],
+          "alt": "A circular dartboard with an inscribed equilateral triangle divided into three isosceles triangles. The isosceles region on the right is labelled T. The shading covers T and the circular segment to its right."
+        }
+      }
+    },
+    "A13": {
+      "sha256": "849c7667e1dc288ae70482141f23853a805a07da6a3068e49da3c86017475d3f",
+      "figures": {
+        "continuous-curve.png": {
+          "sha256": "26febae387e07261f3946a2700312c7fe09be7336554b2865231dc373d89a049",
+          "page": 10,
+          "clip": [
+            118.0,
+            102.0,
+            455.0,
+            312.0
+          ],
+          "alt": "The graph of y = f(x) starts at (a, 0), stays above the x-axis on the interval, and ends at (b, 0)."
+        }
+      }
+    },
+    "A14": {
+      "sha256": "e46b5d71945048aa915ad7b2957de61313dadfec5ee9cbce8ee887582ee4ce40",
+      "figures": {
+        "composition-curve.png": {
+          "sha256": "acba6526d896ded070c5937bfa749a7dd40747360f3ddf3db19f65b3a74c417a",
+          "page": 11,
+          "clip": [
+            168.0,
+            119.0,
+            506.0,
+            284.0
+          ],
+          "alt": "W-shaped curve with two troughs below the x-axis. It crosses the axis at a negative and at a positive x-value, and touches the axis at the origin."
+        }
+      }
+    },
+    "A15": {
+      "sha256": "9ccb023e2bc25ca4cfd52872ea2bf0411e9b99425e5a7563a2458512dd18860d"
+    },
+    "A16": {
+      "sha256": "eab3820ab7527b54c744edf596d436816e86991fd5d83245e4ac7e21d54c6f67",
+      "figures": {
+        "trapezium-area.png": {
+          "sha256": "19bb356cfe0f03553e584cf48415b2a2d0b1f463dee1686af3400bbc09b4cb8f",
+          "page": 12,
+          "clip": [
+            81.0,
+            123.0,
+            496.0,
+            360.0
+          ],
+          "alt": "Increasing exponential curve through the origin. The area below it from x = 0 to x = log base 3 of 8 is shaded."
+        }
+      }
+    },
+    "A17": {
+      "sha256": "500e55ef50cfbd4fedb1571a54455a94d0185e5b42d330c5307d005134f0b958"
+    },
+    "A18": {
+      "sha256": "7efcd2e6fb78ec5a04b67955fb952725e53feaf7c1d731950fa4295177540822"
+    },
+    "A19": {
+      "sha256": "e5ab30d09d9a7ed2165b0a5374f2c0860ecca55358bc11c95cbff5851c3ad8a0"
+    },
+    "A20": {
+      "sha256": "32f6652c8c71eab522e856be800cfd1b932feafa0fc8939573a5f73b271d0145",
+      "figures": {
+        "line-and-parabola.png": {
+          "sha256": "20fa1329b641011c50603d356bf393362847a9385fd34b92539eeb4ac00bfa4e",
+          "page": 15,
+          "clip": [
+            83.0,
+            113.0,
+            583.0,
+            566.0
+          ],
+          "alt": "Four options combine an upward parabola and a line. In A they cross twice and the line has positive slope; in B the line has positive slope and is tangent; in C the line has negative slope; in D the line has positive slope and passes through the parabola's y-intercept."
+        }
+      }
+    },
+    "B1": {
+      "sha256": "7835eb8af3c1fa04a3d286834a60ca9e01569112dd8c66872ba09a4e3a1e7f93"
+    },
+    "B2": {
+      "sha256": "7dad5ca9ac576b4a5cdf8b2d9dc60afcd53cbeb02f268ed5b7b8ba660f203aef",
+      "figures": {
+        "pendulum.png": {
+          "sha256": "907d52f54257e780fd827c0568cc5b22fa89c6832a1b76dcf61907de14cc0cb4",
+          "page": 18,
+          "clip": [
+            112.0,
+            121.0,
+            409.0,
+            244.0
+          ],
+          "alt": "A mass suspended from a string, above a dotted circular arc. The diagram marks the lowest point as the equilibrium position and the horizontal distance from that point to the mass as the horizontal displacement."
+        },
+        "pendulum-regions.png": {
+          "sha256": "61d12991ded9ed9c8420ba49354a7052257f9da7af6f953fa2b131b9a2abbd3d",
+          "page": 21,
+          "clip": [
+            162.0,
+            125.0,
+            510.0,
+            307.0
+          ],
+          "alt": "Two oscillating curves reflected in the horizontal t-axis. The regions between successive crossings are shaded and labelled A, B, C and D."
+        }
+      }
+    },
+    "B3": {
+      "sha256": "6ba8227af6212cb389b68dbb18f30e7a94f015abc56695293832924723fe704e",
+      "figures": {
+        "logarithm-grid.png": {
+          "sha256": "1c16f729a4b44a35db2f46c9abaad7d32a577f12e9ab754ff4dd7595396980ca",
+          "page": 22,
+          "clip": [
+            75.0,
+            160.0,
+            446.0,
+            377.0
+          ],
+          "alt": "Blank coordinate grid. The x-axis is marked at 1, 2, 3 and 4, and the y-axis at minus 1, 1 and 2."
+        }
+      }
+    },
+    "B4": {
+      "sha256": "8d9f31f0fc518519e512d8f00b01c56dfc8e8695245ce27c394c93a6423cbaf2"
+    },
+    "B5": {
+      "sha256": "d86430a4948b82d4f1eb7f47ef459a4b3e59feaa50f5bbeb7c07876df8d92661",
+      "figures": {
+        "inverses-axes.png": {
+          "sha256": "065f5320f1b269c26e7828df6ae8518bd59d1bbc02ecbbcaa02274b11beac188",
+          "page": 28,
+          "clip": [
+            44.0,
+            244.0,
+            472.0,
+            465.0
+          ],
+          "alt": "Two curves on the same axes. The curve y = g(x) lies above the x-axis and rises steeply as x approaches 1 from below. The curve y = f(x) crosses the axis at x = 1 and then rises gently. The vertical line at x = 1 is dashed."
+        },
+        "inverse-area.png": {
+          "sha256": "00d7ba3f8b93044f35fa9288b746c950f247bb86b6fe1bb18d66313c65c1b6eb",
+          "page": 30,
+          "clip": [
+            44.0,
+            89.0,
+            470.0,
+            352.0
+          ],
+          "alt": "Graphs of y = f(x) and y = g(x) crossing at the origin and again to its right. The region between these crossings is shaded, with f above g there."
+        }
+      }
+    }
+  }
+}
