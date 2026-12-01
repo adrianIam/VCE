@@ -102,10 +102,10 @@ marks and starting pages against all pinned PDFs.
 
 ## Source notes
 
-- Foundation Mathematics B6 has a supplementary attendance series, credited
-  to Life Saving Victoria. The [series data](foundation/supplements/b6-beach-attendance.json)
-  were estimated from the supplied chart. The LaTeX bank includes the table,
-  and the interactive guide includes a redrawn graph.
+- The public Foundation Mathematics PDF omits the B6 attendance graph. The
+  transcribed question uses the [separately supplied graph](transcriptions/foundation/figures/b6-beach-visitors.png),
+  which credits Life Saving Victoria. The [supplementary table](foundation/supplements/b6-beach-attendance.json)
+  gives estimates measured from the bar heights.
 - The official Foundation Mathematics PDF omits the cappuccino price
   material for B9(b).
 - Specialist Mathematics Examination 2, Section B, Question 4(c)(i) uses the

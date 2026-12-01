@@ -189,7 +189,26 @@
       "sha256": "cbe5d985ae5e8458f07e945741254359f936a47d88cccd9bd252eb7e913a5f01"
     },
     "B6": {
-      "sha256": "c3ea91859a03d89ea0cbbe447c70cf6978a803e3d1571e84f7ce21ab18d5ed09"
+      "sha256": "d92c94f90c35ee6a11dd12ef4bdb73d7a376c9571cb9d4e2781aa498ac4f7cc1",
+      "figures": {
+        "b6-beach-visitors.png": {
+          "sha256": "99545230558eed5ae4bd81cc4870dc02c0ec83beda52a1969317f6b268249804",
+          "page": 1,
+          "clip": [
+            14,
+            38,
+            532,
+            403
+          ],
+          "alt": "Number of visitors to Victorian beaches each year. The 15 bars represent estimated attendance at beaches patrolled by lifesavers, by financial year from 2011 to 2025. The scale is in millions and the last bar is labelled 5.4 million. Source: Life Saving Victoria.",
+          "source": {
+            "title": "Number of visitors to Victorian beaches each year",
+            "kind": "separately supplied PDF",
+            "sha256": "05691ee5c1a5485c861b26e69e23d13b57fd58d906e714468b641390494b5582",
+            "data_credit": "Life Saving Victoria"
+          }
+        }
+      }
     },
     "B7": {
       "sha256": "1118dfbc7784381e2ea790d02b5a4e42f54afdb074b37dbe198892c621880b54",

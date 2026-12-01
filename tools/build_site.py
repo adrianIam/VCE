@@ -4,7 +4,6 @@
 import argparse
 import html
 import json
-import math
 from pathlib import Path
 import posixpath
 import re
@@ -519,34 +518,16 @@ def activity_markup(activity):
 <div class="details-content"><p>{esc(activity["prompt"])}</p>{controls}</div></details>'''
 
 
-def series_markup(series):
-    observations = series["observations"]
-    largest = max(value for _, value in observations)
-    step = max(1, math.ceil(largest / 6))
-    ceiling = max(1, math.ceil(largest / step)) * step
-    ticks = "".join(f"<span>{tick}</span>" for tick in range(ceiling, -1, -step))
-    bars = "".join(
-        f'<li><div class="series-track"><span style="height:{100 * value / ceiling:.3f}%"></span>'
-        f'</div><span>{year}</span></li>'
-        for year, value in observations
-    )
+def series_table(series):
     rows = "".join(f'<tr><th scope="row">{year}</th><td>{value:.2f}</td></tr>'
-                   for year, value in observations)
+                   for year, value in series["observations"])
     title = esc(series["title"])
     unit = esc(series["unit"])
-    return f'''<figure class="series-figure">
-<figcaption><h3>{title}</h3><p>{unit.capitalize()}</p></figcaption>
-<div class="series-scroll" tabindex="0" role="region" aria-label="Attendance graph. The values are listed in the table below.">
-<div class="series-chart" aria-hidden="true" style="--series-step:{100 * step / ceiling:.4f}%">
-<div class="series-ticks">{ticks}</div>
-<ol class="series-bars">{bars}</ol>
-</div></div>
+    return f'''<details class="series-data"><summary>Show estimated attendance values</summary>
 <p class="muted series-source">{esc(series["sourceNote"])} {esc(series["methodNote"])}</p>
-<details><summary>Show attendance values</summary>
 <div class="table-scroll"><table><caption class="sr-only">{title}</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">{unit.capitalize()}</th></tr></thead>
-<tbody>{rows}</tbody></table></div></details>
-</figure>'''
+<tbody>{rows}</tbody></table></div></details>'''
 
 
 def question_card(paper, question):
@@ -558,7 +539,7 @@ def question_card(paper, question):
         text = f'<p>{official}</p>'
         credit = "The LaTeX transcription for this question is pending."
     note = f'<p class="muted source-note">{esc(question["note"])}</p>' if question.get("note") else ""
-    supplement = series_markup(question["supplement"]) if "supplement" in question else ""
+    supplement = series_table(question["supplement"]) if "supplement" in question else ""
     return f'''<section class="guide-card guide-question" id="question"><h2>Question</h2>
 {text}{note}{supplement}<p class="muted question-credit">{credit}</p></section>'''
 

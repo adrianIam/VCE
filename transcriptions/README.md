@@ -19,7 +19,9 @@ directory. Name it with lowercase letters, digits and hyphens. The manifest
 records the figure's checksum, source PDF page, crop coordinates in PDF points
 from the top left, and alternative text for the website. Where an adjacent
 table or text was transcribed separately, an `exclude` rectangle records the
-area omitted from the figure crop.
+area omitted from the figure crop. For a separately supplied PDF, the figure's
+`source` record identifies the file and its checksum, and `page` and `clip` refer
+to that file.
 
 Compare each transcription with the official paper before recording it in
 `manifest.json`. Check the wording, notation, part labels, marks and any
