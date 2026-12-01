@@ -7,6 +7,12 @@ total marks and official page link. Keep the wording, maths, options and tables
 editable, with `\item[a.]` or `\item[i.]` for printed part labels and marks beside
 the relevant parts. Preserve original references to other questions and pages.
 
+When several questions use the same stimulus, save its wording in a single
+lowercase `<name>.tex` file alongside them. Give that file a checksum and any
+figure records under `stimuli` in the manifest. Set each affected question's
+`stimulus` to that name. Both builds include the shared material with each
+question that needs it.
+
 For a source diagram or graph, crop only the figure and include it with
 `\includegraphics[width=...]{name.png}`. Put the image in the paper's `figures/`
 directory. Name it with lowercase letters, digits and hyphens. The manifest

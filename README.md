@@ -4,16 +4,16 @@ A pilot indexing all 161 numbered questions in the seven 2026 VCE mathematics
 papers. Each entry keeps the original paper, section, question number, marks,
 part labels and PDF pages. The 12 pilot guides offer independent hints and worked
 solutions across all seven papers. The editable LaTeX bank currently covers all
-questions in Mathematical Methods Examination 1 and Specialist Mathematics
-Examination 1.
+questions in both General Mathematics papers, Mathematical Methods Examination 1,
+and Specialist Mathematics Examination 1.
 
 | Subject | LaTeX entry point | Papers | Indexed | Transcribed | Marks |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| General Mathematics | [general/bank.tex](general/bank.tex) | 2 | 58 | 0 | 100 |
+| General Mathematics | [general/bank.tex](general/bank.tex) | 2 | 58 | 58 | 100 |
 | Mathematical Methods | [methods/bank.tex](methods/bank.tex) | 2 | 34 | 9 | 120 |
 | Specialist Mathematics | [specialist/bank.tex](specialist/bank.tex) | 2 | 37 | 11 | 120 |
 | Foundation Mathematics | [foundation/bank.tex](foundation/bank.tex) | 1 | 32 | 0 | 80 |
-| All subjects | [bank.tex](bank.tex) | 7 | 161 | 20 | 420 |
+| All subjects | [bank.tex](bank.tex) | 7 | 161 | 78 | 420 |
 
 ## Interactive guide website
 

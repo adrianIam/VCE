@@ -9,6 +9,7 @@
 \usepackage{pdfpages}
 \usepackage{fancyhdr}
 \usepackage{graphicx}
+\usepackage{xurl}
 \usepackage{hyperref}
 
 \definecolor{ink}{HTML}{13233B}
@@ -153,16 +154,17 @@
 
 \newcommand{\HintEntries}{}
 \newcommand{\TranscriptionEntries}{}
-\newcommand{\DeclareTranscription}[7]{%
+\newcommand{\DeclareTranscription}[8]{%
   \csgdef{transcribed@#1}{1}%
-  \gappto\TranscriptionEntries{\PrintTranscription{#1}{#2}{#3}{#4}{#5}{#6}{#7}}%
+  \gappto\TranscriptionEntries{\PrintTranscription{#1}{#2}{#3}{#4}{#5}{#6}{#7}{#8}}%
 }
-\newcommand{\PrintTranscription}[7]{%
+\newcommand{\PrintTranscription}[8]{%
   \Needspace{8\baselineskip}%
   \subsection*{\hypertarget{transcription.#1}{\csuse{label@#1}}}%
   \textbf{#2~\ifnum#2=1 mark\else marks\fi}\par
   \begingroup
   \graphicspath{{#4/figures/}}%
+  \ifstrempty{#8}{}{\input{#8}\par}%
   \input{#3}%
   \endgroup
   \par{\small

@@ -1,0 +1,317 @@
+{
+  "source_sha256": "ba2e72c62e4d61e9ce0aebc029da4399d8285b3c6ecf905c8d489ba388b0b33d",
+  "questions": {
+    "Q1": {
+      "sha256": "fe65d9a649a52d60e5034f62ba6ef601573c03ebd1792085e861dccde0e18a38",
+      "stimulus": "rugby-scores"
+    },
+    "Q2": {
+      "sha256": "c5f4ac3056d342dbd100b9a985d9a297aa4771dd2fc87c7f627a4c3a736a4d8e",
+      "stimulus": "rugby-scores"
+    },
+    "Q3": {
+      "sha256": "17d4fee8952b5dc14054ee2150fbfbe3c81b8d078d8c2029051f63598003252d",
+      "figures": {
+        "boxplot.png": {
+          "sha256": "db47ed53797a208fcfd9247b3f6ef637326820e112ddbcc07ec4f16c0e21a618",
+          "page": 3,
+          "clip": [
+            159.0,
+            284.0,
+            460.0,
+            468.0
+          ],
+          "alt": "Boxplot of die results, with a scale from 0 to 7. Whiskers are at 1 and 6, the box runs from 3 to 5.5 and the median is at 4."
+        }
+      }
+    },
+    "Q4": {
+      "sha256": "9deeacc3abffd487cb126fad123247231b428ff93da017a1a9bbbe9c4c2f9b0e"
+    },
+    "Q5": {
+      "sha256": "1b0512edc7e72dc7882d06004832aebe446b7a20eefadd4a4dc9507bad4dc1c0"
+    },
+    "Q6": {
+      "sha256": "989a1cb101cbc174fc1794583b2e1d3525db8c828102e78bdbb97a3f391f8f09"
+    },
+    "Q7": {
+      "sha256": "4c240dd88d0d02c108c6aec9c0b5f4ac45d5353a731f91e140788cab1752a7b0",
+      "stimulus": "doctors"
+    },
+    "Q8": {
+      "sha256": "cc00d778446d27eec40985ebe41508198571d4ee8f096969a3d3833c38459a9b",
+      "stimulus": "doctors"
+    },
+    "Q9": {
+      "sha256": "5babd8c184cf074faed980363ccdbd116011cc6379173e979a79daa6040a20aa"
+    },
+    "Q10": {
+      "sha256": "70a87f77866cf6c2f09d3cfda03b2aeff00a70895c4e848ab4263b5f5d60a302",
+      "stimulus": "likes"
+    },
+    "Q11": {
+      "sha256": "710fa8323321a9ecae3ace328b3755fb88e2714ff521867733d54dbbd583b8b0",
+      "stimulus": "likes"
+    },
+    "Q12": {
+      "sha256": "8f312e055ba195988ec3ca688e3d0782bbc37352cb0c5965b130987425418711",
+      "figures": {
+        "q12-options.png": {
+          "sha256": "3e1dd71d165d8bdbaafe569a80435357b76facd23230dbaf786b1466c2834549",
+          "page": 8,
+          "clip": [
+            32.0,
+            343.0,
+            540.0,
+            713.0
+          ],
+          "alt": "Options A, B, C and D show the same happiness index scatterplot against life expectancy, each with a different rising fitted line."
+        }
+      }
+    },
+    "Q13": {
+      "sha256": "2d4dd5c9c6d2724e65dcf8300e4084c0a49208cfea9bd7dcf2d0d6a88b8bc2c4",
+      "figures": {
+        "q13-series.png": {
+          "sha256": "bfe9e8c0760fb62130356ec4dcfe3eadc03d0e10ae61512121ad548e7f764ff5",
+          "page": 9,
+          "clip": [
+            145.0,
+            113.0,
+            474.0,
+            345.0
+          ],
+          "alt": "Time series of points scored in games 1 to 11, with data points 50, 44, 34, 40, 33, 42, 45, 40, 43, 34 and 37."
+        },
+        "q13-options.png": {
+          "sha256": "7975ff5edfcf824c2c68241064f83c605d0bf987024c694de541727f39152109",
+          "page": 9,
+          "clip": [
+            56.0,
+            382.0,
+            563.0,
+            733.0
+          ],
+          "alt": "Options A, B, C and D show four different attempts to smooth the time series."
+        }
+      }
+    },
+    "Q14": {
+      "sha256": "a31f4884de01088fb022a300c6451e88755579472d60b90ec515a4a7e5048121"
+    },
+    "Q15": {
+      "sha256": "04a4f2e1d45357f25f86438993a8f4d61e2dfa7e3c8cf674715e87f68ead6339"
+    },
+    "Q16": {
+      "sha256": "e972ef56da9a9b13e0f260491a62957c88016018b787af94fbc10025229b8d7f"
+    },
+    "Q17": {
+      "sha256": "f8205b8382edb60a94e5bffd9f33d8222df3f56eb78b384d86e7374fa9314d3b"
+    },
+    "Q18": {
+      "sha256": "572fe53013b8bb058b8683ddbb0d7b73cccdd9a6b7af817a9b13fc5a59957194"
+    },
+    "Q19": {
+      "sha256": "2d1a544a58a43494bb404fbe4ee40107d685af59a45df10055b4a5b2939897ca"
+    },
+    "Q20": {
+      "sha256": "96f0e9fe240082579add006f85c26a4fe8ae656b61a3d17001c1e63014b6697f"
+    },
+    "Q21": {
+      "sha256": "d697c14fe0e7d64340146da0fcca543691b306c34f9e1943c1d7d016604edee5"
+    },
+    "Q22": {
+      "sha256": "60c93725d3dfdcd91ded6800e4f1f9b0380ea28e46ccc738e7c816ff0ed48894"
+    },
+    "Q23": {
+      "sha256": "5a1ffc8d7b6d0d00b424016549a8f989a0dd31fca1f329c55b380ed66e71fd57"
+    },
+    "Q24": {
+      "sha256": "b442d45e08ac18b36dac2d84e8d59621deb79b58e1acb780e9235e0928696f79"
+    },
+    "Q25": {
+      "sha256": "3a24478ac711a7f99c85b19191d6987ebe1bc9b1716e68d1b0b7bf4a37d024eb"
+    },
+    "Q26": {
+      "sha256": "f5f75e2487b60f85de9e7739a40b900e47e72afe409bd9a30511e8a4e1a6d180"
+    },
+    "Q27": {
+      "sha256": "0b0044f7bad6169f9ab8cd0e71f3512719c7770688729932619895471d1f791e"
+    },
+    "Q28": {
+      "sha256": "cbeb1ffa7e4138301ac22bb6933f2e9d3878561ca1526d98d1ca458bb6f59694"
+    },
+    "Q29": {
+      "sha256": "51a995c9eb2e095d756aa15dede2cb153630ab551be5b951baaae108cd8077fb"
+    },
+    "Q30": {
+      "sha256": "3bfa4c9bb9755108932af93c5a543864b9931b18bd6e7b36c9c751c0660f12c1"
+    },
+    "Q31": {
+      "sha256": "582c75ae1c84c66deaeb166e5fdd90720348b3d7a27e45a76f8d4a29d445a132",
+      "stimulus": "leslie"
+    },
+    "Q32": {
+      "sha256": "0fcd3d8096d9eb33e41ae104a39b2c1a02baa9071ab5fea62a0efb76a971b599",
+      "stimulus": "leslie"
+    },
+    "Q33": {
+      "sha256": "a8b8ea4c01330970ddeb67b1ed15ee77a636f53094893b41de05e7536806624a"
+    },
+    "Q34": {
+      "sha256": "8d55345b6521f2343dff48002c6597c23233a78c616e790147815f7fa766c202",
+      "figures": {
+        "q34-network.png": {
+          "sha256": "a7d1e5c98c94ee0c81363128c99a35b93279a723fcc489f37ee0efde934ec651",
+          "page": 18,
+          "clip": [
+            162.0,
+            270.0,
+            409.0,
+            446.0
+          ],
+          "alt": "Graph with vertices F, G, H, I and isolated J. The edges are F–G, F–H, F–I, G–H and H–I, and there is a loop at G."
+        }
+      }
+    },
+    "Q35": {
+      "sha256": "7da0289c5d0121c000c5937b33e12c01fa95d1acf880fa211cc1ffb7ce5f085a",
+      "figures": {
+        "q35-network.png": {
+          "sha256": "fd167e9dcc8ce11f03b98351f1c04e5ca25bee27e803f171ed94f262035980d2",
+          "page": 19,
+          "clip": [
+            202.0,
+            91.0,
+            414.0,
+            188.0
+          ],
+          "alt": "Seven-vertex graph arranged as a left-pointing triangle, followed by two adjacent squares with ascending diagonals."
+        }
+      }
+    },
+    "Q36": {
+      "sha256": "2cadec514937451b0b608e529aa2d47fe046e34171fd091dfeac506d2d8827a4",
+      "figures": {
+        "q36-network.png": {
+          "sha256": "94c4fed471cd5b78795861b4ce62f6b11858212e683d8943d586d77bb9b80327",
+          "page": 20,
+          "clip": [
+            101.0,
+            93.0,
+            467.0,
+            280.0
+          ],
+          "alt": "Weighted graph of seven vertices with one loop. The edge weights range from 3 to 12."
+        },
+        "q36-options.png": {
+          "sha256": "04a6eb3a5a6fce394f2d07094051c6b333d676ccb3cda9e2015ae5392a672d5c",
+          "page": 20,
+          "clip": [
+            32.0,
+            327.0,
+            540.0,
+            574.0
+          ],
+          "alt": "Options A, B, C and D show the same weighted graph. Each option highlights a different set of edges in thick lines."
+        }
+      }
+    },
+    "Q37": {
+      "sha256": "a81e6cc44c8c879054f02159f590cbe857467a895e8b56165460d8f6c7822bcf",
+      "figures": {
+        "q37-flow.png": {
+          "sha256": "c1c912382e860a94592d34b93cc082640410287fef5bed2510353efa5b96e473",
+          "page": 21,
+          "clip": [
+            119.0,
+            139.0,
+            501.0,
+            471.0
+          ],
+          "alt": "Directed flow network with sources A and B, one sink, edge capacities, and two dotted cuts labelled cut 1 and cut 2."
+        }
+      }
+    },
+    "Q38": {
+      "sha256": "036e6e77b72fb0e076efc688172758c55bf702fdc71f72923d692da0d098a715",
+      "figures": {
+        "q38-allocations.png": {
+          "sha256": "a7071ab392186f78fbb00059ebf2e8d1d5ecb009680f22513cba73bbeb49e85f",
+          "page": 22,
+          "clip": [
+            154.0,
+            155.0,
+            423.0,
+            322.0
+          ],
+          "alt": "Bipartite graph connecting Ron to tasks 1 and 2, Carey to tasks 1 and 3, Priya to tasks 1 and 4, and Mai to tasks 2 and 4."
+        }
+      }
+    },
+    "Q39": {
+      "sha256": "4e7703c63fc7e7b79f6d2f5993173c609dcb5d83eb21f775f619165fe34d103d",
+      "stimulus": "project"
+    },
+    "Q40": {
+      "sha256": "797fa960b9b772e1f6cbf8271bdc63c8e87a69af7c77a1749abc09f2937b9951",
+      "stimulus": "project"
+    }
+  },
+  "stimuli": {
+    "rugby-scores": {
+      "sha256": "d1b5128e0bb83b5c8d43b8e244d76f30491046540a293bdd3683360702b1d1bf"
+    },
+    "doctors": {
+      "sha256": "0b0a13e23b47a2898e647e9b95a71388c19ec7bf96d93882b666fc9c6650cb62",
+      "figures": {
+        "doctors.png": {
+          "sha256": "c3a0f2872f7747f19c9dcc23d8e221636b885cb306e3cf24c05f4a4f6cff1792",
+          "page": 5,
+          "clip": [
+            55.0,
+            137.0,
+            536.0,
+            393.0
+          ],
+          "alt": "Scatterplot of TV sets per 1000 people against doctors per 10 000 people for 20 countries, with a fitted line rising from about 110 to about 350 TV sets over 0 to 50 doctors."
+        }
+      }
+    },
+    "likes": {
+      "sha256": "b5d9632576109264bc14696b405e2a7c4f6a466e1051f13e929102f1bacf8c2f",
+      "figures": {
+        "likes.png": {
+          "sha256": "c0cd2fbdf2b1eb7a99bf3b19c2562c4b38549fd4f2a73f62ccf042a9cb4e00f6",
+          "page": 7,
+          "clip": [
+            56.0,
+            147.0,
+            413.0,
+            403.0
+          ],
+          "alt": "Scatterplot showing likes against day. The plotted values are also listed in the adjacent data table."
+        }
+      }
+    },
+    "leslie": {
+      "sha256": "a2e36265b04326c58dc13120173375313f55bd6cb3f1fd70bd0ce7134d19147c"
+    },
+    "project": {
+      "sha256": "88729ba6306f8d8515723cb4ccdd2fe1d6ffc18438660fc2a91aa966a85d93a4",
+      "figures": {
+        "project.png": {
+          "sha256": "465731f968a062cdca17a28b2099c57a16a77a49c0586357f909de78e0741e01",
+          "page": 23,
+          "clip": [
+            116.0,
+            110.0,
+            505.0,
+            261.0
+          ],
+          "alt": "Activity network from start to finish with directed edges A through L labelled with their completion times in minutes."
+        }
+      }
+    }
+  }
+}

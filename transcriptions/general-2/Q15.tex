@@ -1,0 +1,52 @@
+Players at the Dragons basketball club can play either in the local competition (\(L\)) or in the regional competition (\(R\)). Players can play in only one competition type each season.
+
+The following transition matrix, \(T\), gives the expected proportion of players who will either change competitions from one season to the next, or stay in the same competition in consecutive seasons.
+\[
+\begin{array}{ccl}
+&\mathit{this\ season}&\\
+&L\qquad R&\\
+T=&\begin{bmatrix}0.8&0.4\\0.2&0.6\end{bmatrix}&
+\begin{matrix}L\\R\end{matrix}\quad\mathit{next\ season}
+\end{array}
+\]
+
+\begin{enumerate}
+\item[a.] Use the information in matrix \(T\) above to construct the equivalent transition diagram.
+\hfill\textbf{1 mark}
+\[
+L\,\bullet\qquad\qquad\bullet\,R
+\]
+
+\item[b.] The number of Dragons players in each competition in the summer season of 2025 is given by the initial state matrix \(S_0\) below.
+\[
+S_0=\begin{bmatrix}1000\\200\end{bmatrix}\begin{matrix}L\\R\end{matrix}
+\]
+\(S_n\) is the state matrix that shows the number of Dragons players in each competition \(n\) seasons after the summer season of 2025.
+
+\begin{enumerate}
+\item[i.] How many players from the summer season of 2025 are expected to change competition type the following season?
+\hfill\textbf{1 mark}
+\item[ii.] In the long term, how many players who played in the summer season of 2025 are expected to play in the regional competition?
+\hfill\textbf{1 mark}
+\end{enumerate}
+
+\item[c.] Each season, players leave the club and new players join. Once a player has left the club, they do not return.
+
+At the start of the summer season of 2025, the Dragons had 1200 current players (\(C\)) and no players had left the club (\(E\)). This is shown in matrix \(V_0\) below.
+\[
+V_0=\begin{bmatrix}1200\\0\end{bmatrix}\begin{matrix}C\\E\end{matrix}
+\]
+
+The number of current players must remain at 1200 each season. In order for this to occur, 180 new players need to join the club at the start of each season.
+
+In the season following the summer season of 2025, the number of current players and the number of players who have left the club can be calculated as follows.
+\[
+\begin{bmatrix}a&0\\b&1\end{bmatrix}\times V_0+\begin{bmatrix}180\\0\end{bmatrix}
+\]
+
+Determine the values of \(a\) and \(b\). Write your answers in the boxes provided below.
+\hfill\textbf{1 mark}
+\[
+a=\boxed{\phantom{00000}}\qquad b=\boxed{\phantom{00000}}
+\]
+\end{enumerate}

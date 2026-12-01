@@ -1,0 +1,32 @@
+At each basketball game, there are four different groups: players (\(P\)), coaches (\(C\)), referees (\(R\)) and supervisors (\(S\)).
+
+Matrix \(J\) below shows the communication links between the groups. The matrix is incomplete.
+\[
+J=\mathit{sender}\quad
+\begin{array}{c|cccc}
+& & & \mathit{receiver} & \\
+ &P&C&R&S\\\hline
+P&0&1&0&0\\
+C&\underline{\phantom{00}}&0&\underline{\phantom{00}}&\underline{\phantom{00}}\\
+R&\underline{\phantom{00}}&\underline{\phantom{00}}&0&\underline{\phantom{00}}\\
+S&\underline{\phantom{00}}&\underline{\phantom{00}}&\underline{\phantom{00}}&0
+\end{array}
+\]
+
+In this matrix:
+\begin{itemize}
+\item the \textquoteleft{}1\textquoteright{} in row \(P\), column \(C\) indicates that the players can directly talk to the coaches
+\item the \textquoteleft{}0\textquoteright{} in row \(P\), column \(R\) indicates that the players cannot directly talk to the referees.
+\end{itemize}
+
+The players can directly talk to only the coaches. Coaches, referees and supervisors can directly talk to every other group.
+
+\begin{enumerate}
+\item[a.] Complete matrix \(J\) above.
+\hfill\textbf{1 mark}
+
+\emph{(Answer in the matrix above.)}
+
+\item[b.] With which group do players \textbf{not} have a two-step communication link?
+\hfill\textbf{1 mark}
+\end{enumerate}

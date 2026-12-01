@@ -190,6 +190,21 @@ def matches_hash(path, expected):
     return hashlib.sha256(path.read_bytes()).hexdigest() == expected
 
 
+def read_transcription_file(path, record, key):
+    require(matches_hash(path, record["sha256"]), f"{key}: transcription checksum differs")
+    content = path.read_text(encoding="utf-8").strip()
+    require(bool(content), f"{key}: empty transcription")
+    figures = record.get("figures", {})
+    used = set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", content))
+    require(used == figures.keys(), f"{key}: figure references differ from the manifest")
+    for name, figure in figures.items():
+        require(re.fullmatch(r"[a-z0-9-]+\.png", name) and figure["alt"].strip(),
+                f"{key}: invalid figure name or missing alternative text")
+        image = path.parent / "figures" / name
+        require(matches_hash(image, figure["sha256"]), f"{key}: figure checksum differs: {name}")
+    return content, figures
+
+
 def read_transcriptions(papers):
     """Load reviewed question files tied to a specific official PDF edition."""
     transcriptions = {}
@@ -203,6 +218,15 @@ def read_transcriptions(papers):
         questions = manifest["questions"]
         require(questions.keys() <= {row["ref"] for row in paper["questions"]},
                 f"{paper['id']}: unknown question in transcription manifest")
+        stimuli = manifest.get("stimuli", {})
+        used_stimuli = {item["stimulus"] for item in questions.values() if "stimulus" in item}
+        require(used_stimuli == stimuli.keys(), f"{paper['id']}: stimulus references differ from the manifest")
+        shared = {}
+        for name, record in stimuli.items():
+            require(re.fullmatch(r"[a-z0-9-]+", name), f"{paper['id']}: invalid stimulus name {name}")
+            path = directory / f"{name}.tex"
+            content, figures = read_transcription_file(path, record, f"{paper['id']}:{name}")
+            shared[name] = (path, content, figures)
         for row in paper["questions"]:
             ref = row["ref"]
             if ref not in questions:
@@ -210,18 +234,14 @@ def read_transcriptions(papers):
             key = f"{paper['id']}:{ref}"
             record = questions[ref]
             path = directory / f"{ref}.tex"
-            require(matches_hash(path, record["sha256"]), f"{key}: transcription checksum differs")
-            content = path.read_text(encoding="utf-8").strip()
-            require(bool(content), f"{key}: empty transcription")
-            figures = record.get("figures", {})
-            used = set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", content))
-            require(used == figures.keys(), f"{key}: figure references differ from the manifest")
-            for name, figure in figures.items():
-                require(re.fullmatch(r"[a-z0-9-]+\.png", name) and figure["alt"].strip(),
-                        f"{key}: invalid figure name or missing alternative text")
-                image = directory / "figures" / name
-                require(matches_hash(image, figure["sha256"]), f"{key}: figure checksum differs: {name}")
-            transcriptions[key] = {"path": path, "content": content, "figures": figures,
+            content, figures = read_transcription_file(path, record, key)
+            stimulus_path = None
+            if "stimulus" in record:
+                stimulus_path, intro, intro_figures = shared[record["stimulus"]]
+                content = f"{intro}\n\n{content}"
+                figures = intro_figures | figures
+            transcriptions[key] = {"path": path, "stimulus_path": stimulus_path,
+                                   "content": content, "figures": figures,
                                    "marks": row["marks"], "source": ORIGIN + paper["file"],
                                    "open": row["open"], "last": row["last"]}
     return transcriptions
@@ -290,7 +310,8 @@ def build(subject, local, engine, transcriptions=None):
             macro("DeclareTranscription", key, item["marks"],
                   item["path"].relative_to(ROOT).as_posix(),
                   item["path"].parent.relative_to(ROOT).as_posix(),
-                  item["source"], item["open"], item["last"])
+                  item["source"], item["open"], item["last"],
+                  item["stimulus_path"].relative_to(ROOT).as_posix() if item["stimulus_path"] else "")
             for key, item in transcriptions.items()
         ))
         body += r"\def\BankTranscriptions{" + entries.relative_to(ROOT).as_posix() + "}\n"
