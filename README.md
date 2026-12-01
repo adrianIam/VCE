@@ -17,9 +17,11 @@ figures omitted from the official Foundation paper.
 
 ## Interactive guide website
 
-Build the static site with Python 3.10+ and Pandoc 3.x, then serve `dist/`.
+Build the static site with Python 3.10+, Node.js 24 and Pandoc 3.1.11.1, then
+serve `dist/`.
 
 ```sh
+npm ci
 python3 tools/build_site.py
 python3 -m http.server 8000 --directory dist
 ```
@@ -45,8 +47,13 @@ rebuilds the site and compares it with the published files.
 The pilot covers seven papers and includes 12 interactive guides. Practice mode
 starts with hints and worked solutions closed. Drafts, checkpoint entries and
 practice status stay in the current browser. Question pages and guides use the
-same editable LaTeX as the PDF bank, with maths rendered as MathML. Where
-transcription is pending, the guide links to the official question. Each pilot
+same editable LaTeX as the PDF bank. Pandoc reads the source and KaTeX typesets
+its equations at build time, following the
+[IOAA guide pipeline](https://github.com/adrianIam/IOAA/blob/main/scripts/generate-official-previews.mjs).
+The pinned KaTeX package supplies local fonts and CSS, and each equation includes
+MathML for accessibility. Unsupported LaTeX stops the build with the question
+or guide that needs review. Where transcription is pending, the guide links to
+the official question. Each pilot
 guide has an independent checkpoint and a related activity. Official answers
 and marking schemes have placeholders.
 

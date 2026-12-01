@@ -211,8 +211,10 @@ table { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .question-content figure figcaption { margin-top: .35rem; color: var(--muted); font-size: .88rem; }
 .question-content .table-scroll { width: fit-content; max-width: 100%; }
 .question-content :is(th, td) { padding: .26rem .6rem; border-bottom: 1px solid var(--line); text-align: left; }
-.question-content math[display="block"] { display: block; max-width: 100%; overflow: auto; margin-block: .55rem; }
-.question-content .inline-math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.katex { font-size: 1.08em; }
+.katex-html { overflow-wrap: normal; }
+.math-display { display: block; max-width: 100%; overflow-x: auto; margin-block: .55rem; padding-block: .2em; }
+.math-display .katex-display { min-width: max-content; margin: 0; }
 .question-credit { margin-top: .9rem; font-size: .88rem; }
 .guide-card textarea { resize: vertical; display: block; }
 .draft-status { font-size: .87rem; margin: .36rem 0; }
@@ -241,7 +243,6 @@ summary:hover { background: #eff5ff; border-radius: 7px; }
 .worked-content :is(ol, ul) { padding-left: 1.3rem; }
 .worked-content .part-steps { padding-left: 0; list-style: none; }
 .worked-content li + li { margin-top: .62rem; }
-.worked-content math[display="block"] { display: block; margin-block: .45rem; overflow: auto; max-width: 100%; }
 .slider-label { display: flex; justify-content: space-between; gap: .7rem; font-weight: 720; }
 .slider-label output { color: var(--blue-dark); font-variant-numeric: tabular-nums; }
 input[type="range"] { width: 100%; margin-inline: 0; }
