@@ -85,5 +85,750 @@
       "answer": 2,
       "reason": "The added value is between the existing minimum and maximum, so neither endpoint changes."
     }
+  },
+  "general-1:Q3": {
+    "nextHint": "The vertical line inside the box is the median. The left and right ends of the box are 3 and 5.5.",
+    "check": {"prompt": "What is the IQR?", "options": ["2.5", "1"], "answer": 0, "success": "Subtract the lower quartile from the upper quartile."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If both quartiles increase by 2, what happens to the lower fence?", "options": ["It increases by 2", "It stays unchanged"], "answer": 0, "reason": "The IQR is unchanged, so the fence moves with the lower quartile."}
+  },
+  "general-1:Q4": {
+    "nextHint": "Multiply the difference in means by the number of entries before you correct the mistyped value.",
+    "check": {"prompt": "By how much is Jasmine's sum too low?", "options": ["5", "0.05"], "answer": 0, "success": "The mean is 0.05 too low across 100 entries."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If one entry in a 50-value list is 10 too large, how does the mean change?", "options": ["It rises by 10", "It rises by 0.2"], "answer": 1, "reason": "The sum rises by 10 and the divisor is 50."}
+  },
+  "general-1:Q5": {
+    "nextHint": "Add 1 to A's z-score with its sign intact, then solve for the positive standard deviation.",
+    "check": {"prompt": "Is Jared's z-score for test B positive or negative?", "options": ["Positive", "Negative"], "answer": 1, "success": "His 55 is below B's mean of 64."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a score is 12 below its mean and the z-score is −2, what is the standard deviation?", "options": ["6", "24"], "answer": 0, "reason": "A distance of 12 is two standard deviations."}
+  },
+  "general-1:Q6": {
+    "nextHint": "Use 100 out of 4000 to identify the upper-tail proportion and its number of standard deviations.",
+    "check": {"prompt": "What proportion of the sample is 100 people?", "options": ["2.5%", "0.15%"], "answer": 0, "success": "Divide 100 by 4000 and express it as a percentage."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Under the same rule, what proportion is more than one standard deviation above the mean?", "options": ["32%", "16%"], "answer": 1, "reason": "Half of the 32% outside the central band is in the upper tail."}
+  },
+  "general-1:Q7": {
+    "nextHint": "A fitted line in observational data describes association. Check which choices make a causal claim.",
+    "check": {"prompt": "What is the direction of association?", "options": ["Positive", "Negative"], "answer": 0, "success": "The fitted line rises from left to right."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Could a country's income influence both variables in this example?", "options": ["No", "Yes"], "answer": 1, "reason": "A third variable can help explain why two observed rates vary together."}
+  },
+  "general-1:Q8": {
+    "nextHint": "Compare the rise over about 50 horizontal units. Use the axis values, even though their grid spacings differ.",
+    "check": {"prompt": "Should you use the fitted line or the nearest two data dots?", "options": ["Two data dots", "The fitted line"], "answer": 1, "success": "Its slope belongs to the model even when individual data points sit away from it."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the line rose by 150 over a run of 30, what would the slope be?", "options": ["5", "0.2"], "answer": 0, "reason": "Divide the vertical change by the horizontal change."}
+  },
+  "general-1:Q9": {
+    "nextHint": "A predicted value below the actual value means a positive residual when you subtract predicted from actual.",
+    "check": {"prompt": "Which residual sign are you counting?", "options": ["Negative", "Positive"], "answer": 1, "success": "The observed value exceeds the fitted value."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "A team concedes 198 points and the model predicts 210. What is the residual?", "options": ["12", "−12"], "answer": 1, "reason": "Subtract the prediction from the observation."}
+  },
+  "general-1:Q10": {
+    "nextHint": "Use day as x and the base-10 logarithm of the total likes as y. Keep extra decimal places until comparing choices.",
+    "check": {"prompt": "Which variable is logged?", "options": ["Day", "Likes"], "answer": 1, "success": "The problem specifies a transformation of the response."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the fitted log of likes is exactly 2, what does the model predict for likes?", "options": ["100", "20"], "answer": 0, "reason": "The inverse of a base-10 logarithm is raising 10 to that power."}
+  },
+  "general-1:Q11": {
+    "nextHint": "The fitted result is a reciprocal. Invert it once to return to likes.",
+    "check": {"prompt": "What is the model's output before taking the reciprocal?", "options": ["92.59", "0.0108"], "answer": 1, "success": "This is the prediction for the reciprocal of likes."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "A reciprocal model predicts 0.02. What is the predicted original value?", "options": ["50", "0.02"], "answer": 0, "reason": "Take 1 divided by 0.02."}
+  },
+  "general-1:Q12": {
+    "nextHint": "The slope is r times the response standard deviation divided by the explanatory standard deviation.",
+    "check": {"prompt": "Which point must the fitted line pass through?", "options": ["The pair of minima", "The pair of means"], "answer": 1, "success": "Least squares with an intercept passes through the centre of the data."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If both standard deviations are equal, how does the slope compare with r?", "options": ["It equals r", "It equals 1 regardless of r"], "answer": 0, "reason": "The standard-deviation ratio is then 1."}
+  },
+  "general-1:Q13": {
+    "nextHint": "Compute the first two windows to distinguish between the choices. The graph starts at game 2 after smoothing.",
+    "check": {"prompt": "What is the smoothed value at game 3?", "options": ["34", "40"], "answer": 1, "success": "The three scores are 44, 34 and 40, and 40 is the middle value."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a triple is 12, 100 and 15, what is its median-smoothed value?", "options": ["42.33", "15"], "answer": 1, "reason": "Sort the values and take the middle."}
+  },
+  "general-1:Q14": {
+    "nextHint": "The actual sales are divided by the index to get adjusted sales.",
+    "check": {"prompt": "What factor acts on the unadjusted sales?", "options": ["1.5625", "0.5625"], "answer": 0, "success": "The adjusted amount is 156.25% of the original."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the index is 1.25 and sales are 250, what are the adjusted sales?", "options": ["312.5", "200"], "answer": 1, "reason": "Divide 250 by 1.25."}
+  },
+  "general-1:Q15": {
+    "nextHint": "Four indices with average 1 add to 4.",
+    "check": {"prompt": "What is the autumn index?", "options": ["0.4", "0.8"], "answer": 1, "success": "Take two-thirds of 1.2."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If each of three known seasonal indices is 0.9, what is the fourth?", "options": ["1.3", "0.9"], "answer": 0, "reason": "Subtract 2.7 from 4."}
+  },
+  "general-1:Q16": {
+    "nextHint": "The windows are May through October and June through November. October appears in both.",
+    "check": {"prompt": "How many times does the unknown October value enter the combined sum?", "options": ["Once", "Twice"], "answer": 1, "success": "It belongs to both six-month windows."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If only the first month in the combined window rises by 12, how much does the centred mean increase?", "options": ["1", "2"], "answer": 0, "reason": "That month enters the combined numerator once and the denominator is 12."}
+  },
+  "general-1:Q17": {
+    "nextHint": "Any compounding period shorter than one year can introduce interest on interest within that year.",
+    "check": {"prompt": "How many times is interest compounded per year here?", "options": ["Once", "Twelve times"], "answer": 0, "success": "Only annual compounding gives the stated equality at the positive rate."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At the same positive nominal rate, how does monthly compounding affect the effective rate?", "options": ["It decreases it", "It increases it"], "answer": 1, "reason": "Some earlier interest earns interest before year-end."}
+  },
+  "general-1:Q18": {
+    "nextHint": "The principal remains invested after each payment, so treat the scholarship as interest only.",
+    "check": {"prompt": "What is the annual rate as a decimal?", "options": ["0.44", "0.044"], "answer": 1, "success": "Divide the percentage by 100."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At 5% per year, how much principal funds a $1000 annual scholarship?", "options": ["$50,000", "$20,000"], "answer": 1, "reason": "Divide the annual payment by 0.05."}
+  },
+  "general-1:Q19": {
+    "nextHint": "Divide total depreciation by the depreciation per page, with both rates in dollars.",
+    "check": {"prompt": "Which number is the annual depreciation?", "options": ["$19,000", "$2700"], "answer": 1, "success": "This much is subtracted at each year step."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the same annual depreciation were charged at 10 cents per page, how many pages would it represent?", "options": ["27,000", "108,000"], "answer": 0, "reason": "Double the dollars per page means half as many pages for the same depreciation."}
+  },
+  "general-1:Q20": {
+    "nextHint": "Use the negative sign on the previous term every time the recurrence is applied.",
+    "check": {"prompt": "What is the first new term T₁?", "options": ["−15", "−5"], "answer": 1, "success": "Calculate −10 + 5."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What type of sequence is 10, −10, 10, −10, …?", "options": ["Geometric", "Arithmetic"], "answer": 0, "reason": "The ratio is always −1."}
+  },
+  "general-1:Q21": {
+    "nextHint": "The interest amounts also grow by the monthly factor because they are the same fraction of the growing balance.",
+    "check": {"prompt": "What monthly percentage is credited?", "options": ["4%", "0.4%"], "answer": 1, "success": "The decimal rate is 0.004."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the second interest amount were $50 and the rate 1% monthly, what would the third amount be?", "options": ["$50.50", "$51.00"], "answer": 0, "reason": "The interest itself grows by a factor of 1.01."}
+  },
+  "general-1:Q22": {
+    "nextHint": "Set the present value of the payments equal to the starting balance, with payments at the end of each month.",
+    "check": {"prompt": "What is the monthly interest rate?", "options": ["3.5%", "0.35%"], "answer": 1, "success": "Divide the first interest charge by the balance on which it was calculated."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At the same monthly rate and starting balance, what happens if the monthly withdrawal is smaller and still exceeds interest?", "options": ["The annuity ends sooner", "The annuity lasts longer"], "answer": 1, "reason": "Each payment reduces the principal by less."}
+  },
+  "general-1:Q23": {
+    "nextHint": "The interest-only year leaves the balance at $40,000. Use 60 months for the original schedule and 48 for the revised amortisation.",
+    "check": {"prompt": "What balance remains when amortisation starts after year 1?", "options": ["$40,000", "$38,080"], "answer": 0, "success": "Interest-only payments cover the interest as it accrues."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "In the interest-only year, what is the monthly payment?", "options": ["$1920", "$160"], "answer": 1, "reason": "Multiply the opening balance by the monthly rate 0.004."}
+  },
+  "general-1:Q24": {
+    "nextHint": "Apply the weekly rate to the balance immediately before that week's interest accrues.",
+    "check": {"prompt": "How much interest accrues in that week, to cents?", "options": ["$850.00", "$299.37"], "answer": 1, "success": "Multiply the balance by 0.001."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At a balance of $200,000 and weekly interest of 0.1%, how much of an $850 payment reduces principal?", "options": ["$650", "$200"], "answer": 0, "reason": "The weekly interest is $200."}
+  },
+  "general-1:Q25": {
+    "nextHint": "The inner dimensions must agree so there is one factor from each matrix in every paired product.",
+    "check": {"prompt": "Which dimensions determine the product's order?", "options": ["m and t", "p and s"], "answer": 0, "success": "The outer dimensions give the row and column counts."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the order of a 3 × 2 matrix times a 2 × 4 matrix?", "options": ["3 × 4", "2 × 2"], "answer": 0, "reason": "The equal inner dimensions contract and the outer ones remain."}
+  },
+  "general-1:Q26": {
+    "nextHint": "A row times a column gives a one-entry result. Use the transpose to make attendance a column.",
+    "check": {"prompt": "What is the order of Qᵀ?", "options": ["1 × 5", "5 × 1"], "answer": 1, "success": "Transposing turns the attendance row into a column."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What result does a row of ones give when multiplied by a column of five daily values divided by 5?", "options": ["Their mean", "Their maximum"], "answer": 0, "reason": "The dot product sums the five scaled values."}
+  },
+  "general-1:Q27": {
+    "nextHint": "Compute the determinant using the signs shown, then swap the diagonal entries and negate the off-diagonal ones.",
+    "check": {"prompt": "What is det E?", "options": ["−6", "2"], "answer": 1, "success": "Subtract the off-diagonal product −4 from the diagonal product −2."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Can a matrix with determinant 0 have an inverse?", "options": ["Yes", "No"], "answer": 1, "reason": "The inverse formula needs a nonzero determinant, and a singular matrix cannot multiply to the identity."}
+  },
+  "general-1:Q28": {
+    "nextHint": "One multiplication cycles the columns. Apply the same cycle a second time.",
+    "check": {"prompt": "Which original column becomes the first column after two steps?", "options": ["Column 2", "Column 3"], "answer": 0, "success": "The column cycle is applied twice."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is P³ for this same permutation?", "options": ["The identity matrix", "P²"], "answer": 0, "reason": "Three applications restore the original column order."}
+  },
+  "general-1:Q29": {
+    "nextHint": "There are three transitions between term 1 and term 4. Returning to football after leaving does not satisfy the condition.",
+    "check": {"prompt": "How many football-to-football factors are needed?", "options": ["3", "4"], "answer": 0, "success": "Term 1 is the starting term, so there are three later transitions."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the condition were just football in term 4 regardless of terms 2 and 3, which expression applies?", "options": ["The football-to-football entry of T³", "0.4³ only"], "answer": 0, "reason": "Matrix powers include all possible intervening sports."}
+  },
+  "general-1:Q30": {
+    "nextHint": "If P beats U and V and U beats V, any two-step path from P must first use U or V.",
+    "check": {"prompt": "How many two-step paths start at one player?", "options": ["4", "2"], "answer": 0, "success": "There are two choices for each of the two wins in the path."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If six people play the same no-draw format, can each win the same number of games?", "options": ["No", "Yes"], "answer": 0, "reason": "There are 15 wins, which cannot be divided equally into integer counts for six players."}
+  },
+  "general-1:Q31": {
+    "nextHint": "There are two three-month transitions from January to July. Use the survival rates down the matrix for this group.",
+    "check": {"prompt": "How many of the original cohort survive the two transitions?", "options": ["480", "144"], "answer": 1, "success": "Apply 0.4 and then 0.3 to the same cohort."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What fraction of the original cohort survives both steps?", "options": ["0.12", "0.7"], "answer": 0, "reason": "Multiply the successive survival fractions."}
+  },
+  "general-1:Q32": {
+    "nextHint": "October is three steps from January. Include births in the top row on each update.",
+    "check": {"prompt": "How many 3-month updates are needed?", "options": ["4", "3"], "answer": 1, "success": "January to October spans nine months."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "How many newborns would 100 females in group C alone produce in one update?", "options": ["400", "30"], "answer": 0, "reason": "The first row has a coefficient of 4 for group C."}
+  },
+  "general-1:Q33": {
+    "nextHint": "A loop is still an edge, and this one-vertex graph is connected.",
+    "check": {"prompt": "How many edges are present?", "options": ["5", "10"], "answer": 0, "success": "Count each of the five loops as one edge."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If one more noncrossing loop is drawn at the same vertex, what happens to the face count?", "options": ["It stays unchanged", "It increases by 1"], "answer": 1, "reason": "There is one new edge and no new vertex."}
+  },
+  "general-1:Q34": {
+    "nextHint": "The loop at G contributes two to the G-to-G entry under the undirected adjacency convention used here.",
+    "check": {"prompt": "What is the entire row for J?", "options": ["All zeros", "One at J and zeros elsewhere"], "answer": 0, "success": "J is an isolated vertex with no loop."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the degree of G if its loop and two edges to other vertices are counted?", "options": ["4", "3"], "answer": 0, "reason": "A loop has two ends at the same vertex, and each of the other edges contributes one."}
+  },
+  "general-1:Q35": {
+    "nextHint": "Look for odd degrees, then see whether any edge can be removed without disconnecting its endpoints.",
+    "check": {"prompt": "How many vertices have odd degree?", "options": ["0", "2"], "answer": 1, "success": "The top-left and top-right vertices of the three columns have degree 3."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "In a connected graph with four odd vertices, can one trail use every edge exactly once?", "options": ["Yes", "No"], "answer": 1, "reason": "An Eulerian trail can have only zero or two odd vertices."}
+  },
+  "general-1:Q36": {
+    "nextHint": "The four weight-4 edges form a chain. Find the cheapest edges that connect the two vertices still outside it.",
+    "check": {"prompt": "How many edges must the tree have?", "options": ["6", "7"], "answer": 0, "success": "A spanning tree on seven vertices has seven minus one edges."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Could reducing the weight of the loop produce a cheaper spanning tree?", "options": ["Yes", "No"], "answer": 1, "reason": "A loop is a cycle and cannot belong to a tree."}
+  },
+  "general-1:Q37": {
+    "nextHint": "Follow the dotted lines across the graph and determine the direction of each crossed edge.",
+    "check": {"prompt": "Should a backwards arrow count in the cut capacity?", "options": ["No", "Yes"], "answer": 0, "success": "Only edges from the source side to the sink side contribute."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the 8-capacity forward edge on cut 1 rises to 10, how does cut 1 change?", "options": ["It stays unchanged", "It increases by 2"], "answer": 1, "reason": "This edge contributes directly to cut 1."}
+  },
+  "general-1:Q38": {
+    "nextHint": "Start with Ron, whose two edges are to tasks 1 and 2, then check the other rows.",
+    "check": {"prompt": "What tasks can Carey take in the graph?", "options": ["1 and 3", "2 and 4"], "answer": 0, "success": "These two tasks have lines to Carey."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If Ron takes task 2, which task must Mai take?", "options": ["4", "1"], "answer": 0, "reason": "Mai can take 2 or 4, and each task can be assigned only once."}
+  },
+  "general-1:Q39": {
+    "nextHint": "Float for an activity is the latest time at its end minus earliest time at its start minus its duration.",
+    "check": {"prompt": "What is the project duration?", "options": ["18 minutes", "16 minutes"], "answer": 0, "success": "The path B–E–F–L takes 5 + 7 + 2 + 4 minutes."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If activity G lengthens from 3 to 4 minutes with everything else fixed, what is the project duration?", "options": ["19 minutes", "18 minutes"], "answer": 1, "reason": "The extra minute fits inside G's two minutes of float."}
+  },
+  "general-1:Q40": {
+    "nextHint": "The path B–E–G–K is two minutes shorter than B–E–F–L before any change.",
+    "check": {"prompt": "How long is B–E–G–K before the change?", "options": ["16 minutes", "18 minutes"], "answer": 0, "success": "Add 5, 7, 3 and 1."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If K increases by three minutes, what is the new duration?", "options": ["18 minutes", "19 minutes"], "answer": 1, "reason": "The path using B, E, G and K then exceeds the old critical path."}
+  },
+  "general-2:Q1": {
+    "nextHint": "Use all 12 countries as the denominator for the percentage.",
+    "check": {"prompt": "How many scores exceed 7.55?", "options": ["3", "4"], "answer": 0, "success": "The qualifying scores are 7.82, 7.64 and 7.56."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If 7.55 were added to the data, would the number strictly above 7.55 increase?", "options": ["Yes", "No"], "answer": 1, "reason": "Equality is excluded by the word greater."}
+  },
+  "general-2:Q2": {
+    "nextHint": "The cumulative frequency below 6.00 is 84. Locate the 71st score using the cumulative totals.",
+    "check": {"prompt": "Which class contains the 71st score?", "options": ["6.00 to 6.99", "5.00 to 5.99"], "answer": 1, "success": "The cumulative count first crosses 71 in that class."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a minimum possible mean, what value should represent every score in the 5.00 to 5.99 class?", "options": ["5.50", "5.00"], "answer": 1, "reason": "The lower endpoint is the minimum allowed value in the class."}
+  },
+  "general-2:Q4": {
+    "nextHint": "For the above-normal group, combine both the low counts and the row totals from the two selected rows.",
+    "check": {"prompt": "What is the denominator for part (b)?", "options": ["280", "80"], "answer": 1, "success": "The very-long and long rows have 30 and 50 participants respectively."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Of the 30 very-short sleepers, 5 report high happiness. Which expression gives their within-group percentage?", "options": ["100 × 5 ÷ 30", "100 × 5 ÷ 280"], "answer": 0, "reason": "The numerator and the denominator both come from the very-short row."}
+  },
+  "general-2:Q5": {
+    "nextHint": "Use the slope for a change in income, and use the positive square root of the explained proportion for r.",
+    "check": {"prompt": "What sign is the residual in part (e)?", "options": ["Negative", "Positive"], "answer": 1, "success": "The observed index is higher than the fitted value."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What predicted change does the original model give for a $20,000 income increase?", "options": ["4.668", "0.308"], "answer": 1, "reason": "The fitted change is the slope multiplied by $20,000."}
+  },
+  "general-2:Q6": {
+    "nextHint": "Compare the first and last years, the spacing of the larger peaks, and the small month-to-month movements.",
+    "check": {"prompt": "What spacing separates successive major peaks most closely?", "options": ["12 months", "2 months"], "answer": 0, "success": "The peaks recur at roughly yearly intervals."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the same trough occurred each July with no overall rise, which feature would still be present?", "options": ["An upward trend", "Seasonality"], "answer": 1, "reason": "A pattern tied to a month within each year is seasonal."}
+  },
+  "general-2:Q7": {
+    "nextHint": "December's score divided by its index gives the annual mean. Use that mean to recover the missing total.",
+    "check": {"prompt": "Which months enter the centred calculation?", "options": ["August, September and October", "September, October and November"], "answer": 0, "success": "September is the middle month of the three consecutive observations."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the December index were 1, what would the December score equal?", "options": ["The sum of the annual scores", "The annual mean"], "answer": 1, "reason": "The index is the score divided by the annual mean."}
+  },
+  "general-2:Q8": {
+    "nextHint": "Apply the same factor at each update, using the previous balance as the new base.",
+    "check": {"prompt": "What fraction of the initial value is left after two years?", "options": ["0.7225", "0.70"], "answer": 0, "success": "Multiply the retention factor 0.85 twice."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If annual depreciation were 20%, what factor would appear in the recurrence?", "options": ["0.8", "0.2"], "answer": 0, "reason": "Each year 80% of the previous value remains."}
+  },
+  "general-2:Q9": {
+    "nextHint": "The combined increase is the sum of the two constant dollar amounts, not a compound percentage.",
+    "check": {"prompt": "What is the combined interest each year?", "options": ["$7500", "$348"], "answer": 1, "success": "The two accounts add $180 and $168 each year."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "How much does the gap between accounts grow in one year?", "options": ["$348", "$12"], "answer": 1, "reason": "A earns $12 more per year than B."}
+  },
+  "general-2:Q10": {
+    "nextHint": "Compare successive decreases. For the new rate, find the balance after the last full payment and credit one more month's interest.",
+    "check": {"prompt": "What is the monthly rate in the original graph?", "options": ["4%", "0.4%"], "answer": 1, "success": "The first month earns $1000 on $250,000."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the balance were $1000 just after a withdrawal and the next interest rate were 1%, what would the last withdrawal be?", "options": ["$1000", "$1010"], "answer": 1, "reason": "Credit one last month of interest before withdrawing the remaining money."}
+  },
+  "general-2:Q11": {
+    "nextHint": "In the balance formula, both the scheduled payment and interest are per fortnight. The switch leaves 48 fewer payments overall.",
+    "check": {"prompt": "How many larger payments are made after the change?", "options": ["402", "602"], "answer": 0, "success": "The revised total is 602 and the first 200 were at the old amount."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the same balance had to be cleared in fewer fortnights at the same interest rate, what would happen to the required payment?", "options": ["It would increase", "It would fall"], "answer": 0, "reason": "A shorter schedule requires a faster reduction of the principal."}
+  },
+  "general-2:Q12": {
+    "nextHint": "Use the point values as weights, and use separate diagonal entries when separate totals are required.",
+    "check": {"prompt": "How many two-point field goals did the teams score together?", "options": ["78", "39"], "answer": 1, "success": "The relevant row contains 22 and 17 goals."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What calculation gives Olivia's points per game from a 180-point, 20-game season?", "options": ["180 × 20", "180 × 0.05"], "answer": 1, "reason": "Multiplying by one twentieth is equivalent to dividing by 20."}
+  },
+  "general-2:Q13": {
+    "nextHint": "The first step from players is forced to be to coaches. Check what coaches can reach on the second step.",
+    "check": {"prompt": "Which group must be the intermediate stop for a two-step link from the players?", "options": ["Referees", "Coaches"], "answer": 1, "success": "There is just one outgoing edge from the players."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Can players reach referees in exactly two steps?", "options": ["Yes", "No"], "answer": 0, "reason": "The path is players to coaches to referees."}
+  },
+  "general-2:Q14": {
+    "nextHint": "Game 1 already counts as a game on court B, and the same assignment repeats every three games.",
+    "check": {"prompt": "What is the first return game to court B for the second division?", "options": ["Game 3", "Game 4"], "answer": 1, "success": "Add the three-game period to game 1."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What matrix is P³, if the same rotation applies to every game?", "options": ["P", "The identity"], "answer": 1, "reason": "Division 1 stays fixed and the other three return after one cycle."}
+  },
+  "general-2:Q15": {
+    "nextHint": "For the long term the regional inflow and outflow balance. Treat departures and replacements separately in part (c).",
+    "check": {"prompt": "What fraction of regional players move to local each season?", "options": ["0.4", "0.2"], "answer": 0, "success": "Read the local row and regional column of T."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If 240 new players are needed each season to keep 1200 current, what is the retention fraction?", "options": ["0.2", "0.8"], "answer": 1, "reason": "Of the original 1200 players, 960 must stay to be joined by 240 others."}
+  },
+  "general-2:Q16": {
+    "nextHint": "The two degree-two candidates are B and E. Use the border with Braddon to distinguish them.",
+    "check": {"prompt": "How many borders does D have, with multiplicity?", "options": ["4", "3"], "answer": 0, "success": "Its row contains 1 to A, 2 to C and 1 to E."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What would adding one more C–D border do to the two corresponding matrix entries?", "options": ["Increase only the C-row entry", "Increase each by 1"], "answer": 1, "reason": "An undirected edge contributes in both directions off the diagonal."}
+  },
+  "general-2:Q17": {
+    "nextHint": "Degree-two places force both incident edges in a Hamiltonian cycle. Start with Ross, Mount Field and Coles Bay.",
+    "check": {"prompt": "Which node appears twice in the worked route before returning to Hobart?", "options": ["Launceston", "Queenstown"], "answer": 0, "success": "The route travels to Ross and then back to Launceston before taking the coastal section."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What must a Hamiltonian cycle do when it includes a degree-two vertex?", "options": ["Use both incident edges", "Use just the shorter edge"], "answer": 0, "reason": "It must enter and leave exactly once, and these are the only edges available."}
+  },
+  "general-2:Q18": {
+    "nextHint": "For the two-day reduction, both the 22-day path and the 21-day path must end by day 20.",
+    "check": {"prompt": "When can H start at the earliest?", "options": ["Day 10", "Day 8"], "answer": 0, "success": "It must wait for both predecessor branches, including the 10-day branch."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the original critical path alone were shortened by two days while the 21-day route stayed unchanged, when would the project finish?", "options": ["Day 20", "Day 21"], "answer": 1, "reason": "The longer remaining route would become critical."}
+  },
+  "methods-1:Q3": {
+    "nextHint": "In the exponential equation use a substitution that is always positive.",
+    "check": {"prompt": "Why discard the root u = −4?", "options": ["x cannot be negative", "5ˣ is positive for every real x"], "answer": 1, "success": "A real exponential with positive base never outputs −4."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the substitution were u = 2ˣ and a factor gave u = 1, what would x be?", "options": ["0", "1"], "answer": 0, "reason": "Any positive base raised to zero gives 1."}
+  },
+  "methods-1:Q4": {
+    "nextHint": "For coincident equations, the right-hand side must have exactly the same scaling as the coefficient row.",
+    "check": {"prompt": "What scaling links the coefficient rows at a = −3?", "options": ["−1", "3/2"], "answer": 1, "success": "Both −4 and 2 are multiplied by 3/2."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the left side of one equation is twice the other and both right sides are 3, how many solutions are there?", "options": ["None", "Infinitely many"], "answer": 0, "reason": "Doubling the first equation would also have to double its right side to 6."}
+  },
+  "methods-1:Q5": {
+    "nextHint": "The original function is strictly increasing. Its intersections with its inverse must be fixed points on y = x.",
+    "check": {"prompt": "What line reflects a graph into its inverse?", "options": ["The y-axis", "y = x"], "answer": 1, "success": "Reflection interchanges the input and output coordinates."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If g(2) = 7, which point lies on the inverse graph?", "options": ["(7, 2)", "(2, −7)"], "answer": 0, "reason": "The inverse takes the old output as input."}
+  },
+  "methods-1:Q6": {
+    "nextHint": "For the transformed graph, the factor inside sine determines its horizontal period. Reversing the original sine term needs a half-period phase shift.",
+    "check": {"prompt": "What is the period of the original sine term?", "options": ["4", "2"], "answer": 0, "success": "Use 2π divided by its angular coefficient π/2."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the period after replacing x by x/2?", "options": ["2", "8"], "answer": 1, "reason": "Halving the phase coefficient doubles the period."}
+  },
+  "methods-1:Q7": {
+    "nextHint": "The height changes sign at the positive root of 12 − x². The minimum of the squared distance occurs where its derivative changes from negative to positive.",
+    "check": {"prompt": "What is the vertical side length when x = 4?", "options": ["−4", "4"], "answer": 1, "success": "The point is below the axis at y = −4, but distance is positive."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Why can squared distance be minimised instead of distance?", "options": ["Squaring preserves the order of nonnegative distances", "Squaring changes the location of every minimum"], "answer": 0, "reason": "The function t² is strictly increasing for t ≥ 0."}
+  },
+  "methods-1:Q8": {
+    "nextHint": "For the conditional probability, exclude the all-blue outcome from the denominator.",
+    "check": {"prompt": "What event is excluded by the condition?", "options": ["Four red crabs", "Zero red crabs"], "answer": 1, "success": "A proportion of at least one quarter means at least one red crab."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the sample size doubled at the same red proportion, what would happen to the variance of the sample proportion?", "options": ["It would double", "It would halve"], "answer": 1, "reason": "For independent draws the variance is p(1 − p) divided by the sample size."}
+  },
+  "methods-1:Q9": {
+    "nextHint": "Since u increases for x > 3, find the sign intervals in u, then map the endpoints back to x.",
+    "check": {"prompt": "What value of u gives the stationary point?", "options": ["−1", "−2"], "answer": 0, "success": "The derivative numerator 2(u + 1) is zero there."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the right-hand limit of ln(x − 3) as x approaches 3?", "options": ["−∞", "0"], "answer": 0, "reason": "Its positive logarithm argument approaches zero."}
+  },
+  "methods-2:A1": {
+    "nextHint": "Reflection in the x-axis negates the new y-coordinate and preserves the x-coordinate.",
+    "check": {"prompt": "What is the point immediately before reflection?", "options": ["(2, −9)", "(2, −1)"], "answer": 0, "success": "The translation reduces the y-coordinate by 4."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If you reflect first and translate down 4 second, what is the image?", "options": ["(2, 9)", "(2, 1)"], "answer": 1, "reason": "The reflection gives y = 5 first, then translation gives y = 1."}
+  },
+  "methods-2:A2": {
+    "nextHint": "Parallel lines with equal intercepts coincide. You need equal slopes and different intercepts.",
+    "check": {"prompt": "What is the slope of the given line after substitution?", "options": ["2", "−2"], "answer": 0, "success": "Rearrange 2x − y = −30 for y."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "How many points do y = 2x + 30 and 2y = 4x + 60 share?", "options": ["None", "Infinitely many"], "answer": 1, "reason": "They are two equations of the same line."}
+  },
+  "methods-2:A3": {
+    "nextHint": "The value of pi is greater than 2, so follow the last assignment only.",
+    "check": {"prompt": "Which branch runs?", "options": ["h", "g"], "answer": 0, "success": "Both earlier branch conditions fail for π."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a were 2 exactly, which branch would run?", "options": ["h", "g"], "answer": 1, "reason": "The middle interval includes its endpoint 2."}
+  },
+  "methods-2:A4": {
+    "nextHint": "After finding the probabilities, weight each by its corresponding value of X.",
+    "check": {"prompt": "What is Pr(X = 2)?", "options": ["1/5", "2/5"], "answer": 0, "success": "It is half of ln k = 2/5."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If probability 0.1 moves from X = 0 to X = 3, how much does the expectation increase?", "options": ["0.3", "0.1"], "answer": 0, "reason": "The transferred mass receives three more units of weight."}
+  },
+  "methods-2:A5": {
+    "nextHint": "At x = 0 the derivative touches the axis and stays positive on both sides.",
+    "check": {"prompt": "Which sign pattern of f′ gives a local maximum?", "options": ["Negative then positive", "Positive then negative"], "answer": 1, "success": "The original function rises then falls."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What sort of stationary point has f′ positive on both sides?", "options": ["A local maximum", "Neither a local maximum nor a local minimum"], "answer": 1, "reason": "The function continues increasing through it."}
+  },
+  "methods-2:A6": {
+    "nextHint": "Find both axis intercepts before deciding which quadrants it passes through.",
+    "check": {"prompt": "What is the normal gradient?", "options": ["4/5", "−4/5"], "answer": 1, "success": "Its product with the tangent gradient 5/4 is −1."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a line with negative gradient passes through the origin, which quadrants does it enter?", "options": ["2 and 4", "1 and 3"], "answer": 0, "reason": "Its nonzero x- and y-coordinates always have opposite signs."}
+  },
+  "methods-2:A7": {
+    "nextHint": "Beyond x = 5 the shaded region ends at the x-axis on top, even though f continues above it.",
+    "check": {"prompt": "Which curve is the lower boundary from x = 5 to x = 6?", "options": ["g", "f"], "answer": 0, "success": "The shaded region ends above at y = 0."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If g lies below the axis throughout [a,b], what expression gives its area to the axis?", "options": ["Its integral from a to b unchanged", "The negative of its integral from a to b"], "answer": 1, "reason": "The signed integral is negative, so change the sign to obtain positive area."}
+  },
+  "methods-2:A8": {
+    "nextHint": "The reciprocal term diverges near the right endpoint. To locate the maximum, differentiate the difference or compare its values along the interval.",
+    "check": {"prompt": "Does x = π/6 belong to the difference's domain?", "options": ["Yes", "No"], "answer": 1, "success": "The denominator of g is zero there."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Is the upper endpoint of the range included?", "options": ["No", "Yes"], "answer": 1, "reason": "The maximum occurs at the included left endpoint."}
+  },
+  "methods-2:A9": {
+    "nextHint": "Set q = 2 raised to the power −a. Then 4 raised to the power −a is q squared.",
+    "check": {"prompt": "What interval describes the numerator event?", "options": ["X > 2 with no upper bound", "2 < X < 4"], "answer": 1, "success": "It is the intersection with the conditioning event."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a = 1, what value does the same conditional probability have?", "options": ["1/2", "1/3"], "answer": 1, "reason": "The ratio is (1/2)/(1 + 1/2)."}
+  },
+  "methods-2:A10": {
+    "nextHint": "A right shift of one half replaces x by x − 1/2 inside the derivative.",
+    "check": {"prompt": "What scale factor restores amplitude 1?", "options": ["π", "1/π"], "answer": 1, "success": "The derivative's amplitude is π."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a graph y = sin(2x), what input replaces x under a right shift of 3?", "options": ["x + 3", "x − 3"], "answer": 1, "reason": "The shifted graph takes its value from three units to the left."}
+  },
+  "methods-2:A11": {
+    "nextHint": "The right side tends to 0 at the join and has right-hand derivative 1 there.",
+    "check": {"prompt": "What right-hand derivative must the left-hand derivative match?", "options": ["1", "0"], "answer": 0, "success": "The derivative of sin(x − a) at x = a is cos(0)."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At a = −π/2, why does differentiability fail?", "options": ["The branches have different heights", "The one-sided slopes differ"], "answer": 1, "reason": "The branches meet but their slopes are −1 and 1."}
+  },
+  "methods-2:A12": {
+    "nextHint": "The triangle T uses two radii with included angle 120 degrees. The conditional denominator is the whole shaded sector.",
+    "check": {"prompt": "What fraction of the whole circle is the shaded sector?", "options": ["1/3", "1/2"], "answer": 0, "success": "Its central angle is 120 degrees out of 360."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the board were enlarged by doubling every length, how would the conditional probability change?", "options": ["It would be unchanged", "It would double"], "answer": 0, "reason": "The numerator and denominator would both be four times as large."}
+  },
+  "methods-2:A13": {
+    "nextHint": "Factor out the constant absolute value before integrating over the same interval.",
+    "check": {"prompt": "What is the area multiplier in terms of k?", "options": ["The absolute value of k − 1", "The absolute value of k"], "answer": 0, "success": "It measures the vertical gap between the two graphs."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If k = −1, what area lies between f and g?", "options": ["A", "2A"], "answer": 1, "reason": "Every height from the axis is reflected and the two copies give twice the gap."}
+  },
+  "methods-2:A14": {
+    "nextHint": "The output of the square root starts at zero and strictly increases. It never reaches the negative root of f.",
+    "check": {"prompt": "Which of f's roots can the inner function never reach?", "options": ["The negative root", "The root at zero"], "answer": 0, "success": "The square root returns only nonnegative values."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the inner function were g(x) = x² on all real inputs, how many intercepts would the same composition have?", "options": ["3", "2"], "answer": 0, "reason": "Zero has one preimage, the positive root has two, and the negative root still has none."}
+  },
+  "methods-2:A15": {
+    "nextHint": "Count one blue choice and two other admissible choices, then divide by the number of three-ball subsets of the reduced pool.",
+    "check": {"prompt": "How many balls are in the conditional pool?", "options": ["12", "16"], "answer": 0, "success": "Only blue, red and green balls remain eligible."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "With the same condition, how many three-ball subsets contain no blue?", "options": ["112", "56"], "answer": 1, "reason": "Choose all three from the eight red and green balls."}
+  },
+  "methods-2:A16": {
+    "nextHint": "Since log₃(8) = 3 log₃(2), the interior sample points are log₃(2) and log₃(4).",
+    "check": {"prompt": "What weight is used on an interior height?", "options": ["2", "1"], "answer": 0, "success": "It contributes to the trapezium on each side."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a straight line, how does a trapezium estimate compare with its true integral?", "options": ["It is always too high", "It is exact"], "answer": 1, "reason": "The area under each line segment is exactly trapezoidal when the signed heights are used."}
+  },
+  "methods-2:A17": {
+    "nextHint": "At both ends the sine is 1/2. A density cannot have scale zero, so the translated value must vanish there.",
+    "check": {"prompt": "What must the density equal at each end of its support here?", "options": ["1/2", "0"], "answer": 1, "success": "The exterior rule is zero and continuity is required."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the integral of a nonnegative unscaled density were 2.5, which positive factor would normalise it?", "options": ["0.4", "2.5"], "answer": 0, "reason": "Multiply by the reciprocal of the area."}
+  },
+  "methods-2:A18": {
+    "nextHint": "Solving the derivative equation gives two values of m. Use the condition m > 1 and substitute into f(1).",
+    "check": {"prompt": "What is the y-coordinate of the point of tangency?", "options": ["3/2", "17/8"], "answer": 0, "success": "Substitute x = 1 and m = 5 into the original rule."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a line with slope −2 through (3, 4), what is its y-intercept?", "options": ["10", "−2"], "answer": 0, "reason": "Moving three units left increases y by 6."}
+  },
+  "methods-2:A19": {
+    "nextHint": "A perpendicular direction is given by the negative reciprocal slope, or by the coefficients of 4x − 3y − 21 = 0.",
+    "check": {"prompt": "Which vector is perpendicular to a line of slope 4/3?", "options": ["(3, 4)", "(4, −3)"], "answer": 1, "success": "Its slope is −3/4, the negative reciprocal."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the translation is (3, 4), what is the distance between the two lines?", "options": ["0", "5"], "answer": 0, "reason": "The translation is parallel to the original line, so it maps the line onto itself."}
+  },
+  "methods-2:A20": {
+    "nextHint": "The intersections satisfy ax² + 2c = 0, so when there are two they occur at opposite x-values.",
+    "check": {"prompt": "If the line slopes upwards and the parabola opens upwards, which side is its vertex on?", "options": ["Right of the y-axis", "Left of the y-axis"], "answer": 1, "success": "Both a and b are positive, so −b/(2a) is negative."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a and c are both positive, how many intersections are possible?", "options": ["Two", "None"], "answer": 1, "reason": "The expression ax² + 2c is positive for every real x."}
+  },
+  "methods-2:B2": {
+    "nextHint": "For the second pendulum, adjacent lobes are separated by a half-cycle. A half-cycle shift flips the sine and multiplies the damping factor by a constant.",
+    "check": {"prompt": "What is the time between adjacent stationary points for k > 0?", "options": ["2π/k", "π/k"], "answer": 1, "success": "Successive tangent solutions differ by π in the phase kt."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For k = 8, what is the ratio of consecutive lobe areas between f₈ and f₋₈?", "options": ["e raised to −π/8", "1"], "answer": 0, "reason": "A shift of π/8 reverses the sine and reduces the exponential envelope by that factor."}
+  },
+  "methods-2:B3": {
+    "nextHint": "Use the same derivative for the turning point and Newton iteration. For the intersection, expand the logarithm of the product.",
+    "check": {"prompt": "Why is the point at x = 0 shown open?", "options": ["The limit at zero does not exist", "Zero is outside the stated domain"], "answer": 1, "success": "The expression tends to zero as x approaches zero from the right, but the function is undefined there."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the gradient of h when n = 10?", "options": ["−1", "1"], "answer": 0, "reason": "The base-10 logarithm of 10 is 1."}
+  },
+  "methods-2:B4": {
+    "nextHint": "Standardise using the stated standard deviation, and compare the confidence upper limits before rounding them.",
+    "check": {"prompt": "What distribution models the count of qualifying cans out of ten in part (a)(iv)?", "options": ["Binomial with success probability 27/32", "Binomial with success probability 5/32"], "answer": 0, "success": "A qualifying can has height at least 9.5, the complement of the earlier event."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What happens to the approximate margin of error if sample size quadruples and the sample proportion stays fixed?", "options": ["It halves", "It quarters"], "answer": 0, "reason": "The sample size appears under a square root in the denominator."}
+  },
+  "methods-2:B5": {
+    "nextHint": "Both graphs are strictly increasing, so their intersections lie on y = x. Set u = x − 1 + k > 0 to count fixed points.",
+    "check": {"prompt": "What is the rule of g composed with f on the domain of f?", "options": ["The reciprocal 1/x", "The identity x"], "answer": 1, "success": "The outer function reverses the effect of the inner function."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "How many intersections occur at the minimum of u + 1/u² as k varies?", "options": ["One", "Two"], "answer": 0, "reason": "The horizontal level touches the curve at its unique minimum."}
+  },
+  "specialist-1:Q1": {
+    "nextHint": "The single root at −2 reverses sign. The double root at 1 is approached through positive values from both sides.",
+    "check": {"prompt": "How does the right-hand side of the double root at x = 1 behave?", "options": ["It tends to positive infinity", "It tends to negative infinity"], "answer": 0, "success": "The squared factor approaches zero through positive values, with x + 2 positive."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If an original graph has a simple root and changes from negative to positive there, what does the reciprocal do on the two sides?", "options": ["It tends to negative infinity from the left and positive infinity from the right", "It tends to positive infinity on both sides"], "answer": 0, "reason": "The reciprocal preserves the sign while enlarging a magnitude approaching zero."}
+  },
+  "specialist-1:Q2": {
+    "nextHint": "Multiply the arguments by the respective powers, subtract, then bring the result into the principal interval.",
+    "check": {"prompt": "What is the argument of w in (−π,π]?", "options": ["5π/6", "π/6"], "answer": 0, "success": "It is in quadrant II with reference angle π/6."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the principal argument of a number with argument 7π/4?", "options": ["−π/4", "π/4"], "answer": 0, "reason": "Subtract 2π to enter the principal interval."}
+  },
+  "specialist-1:Q4": {
+    "nextHint": "The derivative of arcsin y includes y′ divided by the square root of 1 − y².",
+    "check": {"prompt": "What is arcsin(√3/2)?", "options": ["π/3", "2π/3"], "answer": 0, "success": "This angle is in the principal range and has the given sine."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What does implicit differentiation give for d(xy)/dx?", "options": ["xy′ only", "y + xy′"], "answer": 1, "reason": "The product rule differentiates each factor once."}
+  },
+  "specialist-1:Q5": {
+    "nextHint": "Once the integrand is expressed using cotangent, look for the derivative of a logarithm of sine.",
+    "check": {"prompt": "What does the integrand simplify to?", "options": ["4 cot(2x)", "2 cot(x)"], "answer": 0, "success": "The denominator is half of sin(2x), while the numerator is twice cos(2x)."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "On an interval avoiding the sine zeros, what differentiates to 4 cot(4x)?", "options": ["ln of the absolute value of cos(4x)", "ln of the absolute value of sin(4x)"], "answer": 1, "reason": "The inner derivative multiplies by 4, and dividing by sine gives cotangent."}
+  },
+  "specialist-1:Q6": {
+    "nextHint": "Choose the logarithm as the factor to differentiate and 1 as the factor to integrate.",
+    "check": {"prompt": "What is du when u = ln x?", "options": ["dx/x", "x dx"], "answer": 0, "success": "The derivative of the natural logarithm is 1/x."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a logarithm with base 5, what constant divides x ln(x) − x?", "options": ["5", "ln 5"], "answer": 1, "reason": "The change-of-base factor is 1 divided by the natural logarithm of the base."}
+  },
+  "specialist-1:Q8": {
+    "nextHint": "Use sec²t − tan²t = 1. The given t interval fixes which part of the resulting hyperbola is traced.",
+    "check": {"prompt": "What are the coordinates at t = 0?", "options": ["(0, 0)", "(2, 0)"], "answer": 1, "success": "Secant starts at 1 and tangent starts at 0."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Which component of velocity at t = π/3 is negative?", "options": ["The x-component", "The y-component"], "answer": 1, "reason": "The derivative of −3 tan t is −3 sec²t."}
+  },
+  "specialist-1:Q9": {
+    "nextHint": "The acute line–plane angle is complementary to the acute angle between the line and the normal.",
+    "check": {"prompt": "What is the magnitude of the plane normal (1,2,2)?", "options": ["3", "5"], "answer": 0, "success": "The sum of the squared components is 9."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a line's direction is perpendicular to the plane normal, what is its angle with the plane?", "options": ["90 degrees", "0 degrees"], "answer": 1, "reason": "Its direction lies parallel to the plane."}
+  },
+  "specialist-1:Q10": {
+    "nextHint": "Use N(0) = 1 to determine the integration constant before solving for N.",
+    "check": {"prompt": "What is (2 + N)/(2 − N) at t = 0?", "options": ["1", "3"], "answer": 1, "success": "Substitute N = 1."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the limiting N as t tends to positive infinity?", "options": ["2", "4"], "answer": 0, "reason": "Divide the numerator and denominator by the growing exponential."}
+  },
+  "specialist-1:Q11": {
+    "nextHint": "An acute angle is equivalent to a positive dot product. Use its mean and standard deviation to standardise the threshold zero.",
+    "check": {"prompt": "What is the standard deviation of S?", "options": ["2", "√2"], "answer": 1, "success": "Take the square root of its variance 2."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the constant 2 in S were replaced by 0, what would be Pr(S > 0)?", "options": ["0", "1/2"], "answer": 1, "reason": "The resulting normal distribution is symmetric about zero."}
+  },
+  "specialist-2:A1": {
+    "nextHint": "Negating an inequality reverses it. To obtain −b < 3 you need b > −3.",
+    "check": {"prompt": "Which inequality is equivalent to −b < 3?", "options": ["b > −3", "b < −3"], "answer": 0, "success": "Multiplying by −1 reverses the inequality."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What follows if a ≤ 4 and b ≥ 1?", "options": ["a − b ≥ 3", "a − b ≤ 3"], "answer": 1, "reason": "Add the upper bounds a ≤ 4 and −b ≤ −1."}
+  },
+  "specialist-2:A2": {
+    "nextHint": "The two midpoint radii are 2.25 and 2.75. Compute the difference of f at the endpoints of each slice.",
+    "check": {"prompt": "Why is there no iteration beginning at 3?", "options": ["The condition is left < 3", "The radius then becomes zero"], "answer": 0, "success": "At equality the loop terminates before its body runs."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the step were 0.25 with the same endpoints, how many loop iterations would run?", "options": ["5", "4"], "answer": 1, "reason": "The width of 1 is divided into four increments of 0.25."}
+  },
+  "specialist-2:A3": {
+    "nextHint": "At x = a the numerator changes sign once, but the denominator touches the axis and stays positive.",
+    "check": {"prompt": "What happens to the quotient at x = a?", "options": ["It has a vertical asymptote", "It has a removable hole"], "answer": 0, "success": "The denominator vanishes to higher order than the numerator."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If numerator and denominator both had simple zeros at a with no other vanishing factors there, what would the quotient have?", "options": ["A removable hole", "A vertical asymptote"], "answer": 0, "reason": "One common factor cancels, leaving a finite nonzero limit while a remains excluded."}
+  },
+  "specialist-2:A4": {
+    "nextHint": "The cubic has turning points at 0 and 2. Compare their heights c and c − 4 with zero.",
+    "check": {"prompt": "How many distinct real roots are needed in the denominator?", "options": ["One", "Two"], "answer": 0, "success": "It adds one vertical asymptote to the always-present horizontal one."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "When c = 4, how many straight-line asymptotes does the reciprocal have?", "options": ["2", "3"], "answer": 1, "reason": "The double root and the other root each give a vertical asymptote, plus there is y = 0."}
+  },
+  "specialist-2:A5": {
+    "nextHint": "Five nonzero roots are equally spaced on one circle. The extra root is at the centre.",
+    "check": {"prompt": "Which solution must be present for every a?", "options": ["z = 1", "z = 0"], "answer": 1, "success": "Both sides of the original equation are zero there."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For z⁴ = az with a nonzero, how many distinct solutions are there?", "options": ["3", "4"], "answer": 1, "reason": "There are three cube roots of a plus the origin."}
+  },
+  "specialist-2:A6": {
+    "nextHint": "A real number need not be zero. Multiplying a real number by i makes its real part zero.",
+    "check": {"prompt": "Which component of z + w must vanish?", "options": ["Real", "Imaginary"], "answer": 1, "success": "Conjugation changes only the sign of the imaginary part."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If z + w is purely imaginary, what is the real part of z + w?", "options": ["0", "The imaginary part of z"], "answer": 0, "reason": "Only an imaginary component may remain."}
+  },
+  "specialist-2:A7": {
+    "nextHint": "On the new interval theta is positive and below π/2, so the square root of tan²θ is tanθ.",
+    "check": {"prompt": "What is the transformed lower limit?", "options": ["π/3", "π/6"], "answer": 1, "success": "Its cosine is √3/2."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Under the same substitution with positive acute θ, what does √(x² − 1) become?", "options": ["sec θ", "tan θ"], "answer": 1, "reason": "Use sec²θ − 1 = tan²θ and the positive branch."}
+  },
+  "specialist-2:A8": {
+    "nextHint": "The factor x² does not change sign at the origin.",
+    "check": {"prompt": "Does the second derivative change sign at x = 0?", "options": ["No", "Yes"], "answer": 0, "success": "It is negative in the punctured interval immediately on either side."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If f″(x) = x³ near zero, is there an inflection point at zero?", "options": ["No", "Yes"], "answer": 1, "reason": "The sign of the second derivative changes across zero."}
+  },
+  "specialist-2:A9": {
+    "nextHint": "The second slope uses x₁ = a + 1 and the new y₁, rather than the initial pair.",
+    "check": {"prompt": "What is y₁ when a = 2?", "options": ["13", "16"], "answer": 1, "success": "Add 2² + 3² to the initial y₀ = 3."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "For a = 2 and step size 0.5, what is the first y update?", "options": ["9.5", "16"], "answer": 0, "reason": "Add 0.5 × (4 + 9) to 3."}
+  },
+  "specialist-2:A10": {
+    "nextHint": "Since the concentration is positive and decreasing, the proportionality constant must be negative.",
+    "check": {"prompt": "What sign must k have in A′ = kA for positive A to decay?", "options": ["Negative", "Positive"], "answer": 0, "success": "The derivative must be negative."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If k = 0 in the same equation, how would A evolve?", "options": ["It would immediately become zero", "It would stay constant"], "answer": 1, "reason": "The rate of change is identically zero."}
+  },
+  "specialist-2:A11": {
+    "nextHint": "The two sloping segments together take 10 − 6 seconds. They share the same peak height.",
+    "check": {"prompt": "What is the combined duration of acceleration and deceleration?", "options": ["4 seconds", "6 seconds"], "answer": 0, "success": "Subtract the six-second constant-speed segment from ten seconds."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the acceleration lasts longer but the combined sloping time and peak speed are unchanged, what happens to the distance?", "options": ["It is unchanged", "It increases"], "answer": 0, "reason": "The sum of the triangular areas depends only on their combined base and height."}
+  },
+  "specialist-2:A12": {
+    "nextHint": "Factor out the common sine and cosine from the two velocity components and use the Pythagorean identity.",
+    "check": {"prompt": "Which quantity is integrated to get travelled distance?", "options": ["The magnitude of velocity", "Squared speed"], "answer": 0, "success": "Distance adds speed regardless of direction."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Across an interval on which sin(2t) is negative, what would the speed be?", "options": ["sin(2t)", "−sin(2t)"], "answer": 1, "reason": "Speed is the absolute value of that expression on the interval."}
+  },
+  "specialist-2:A13": {
+    "nextHint": "A scalar resolute is a number. The vector whose length enters the result is the vector being resolved.",
+    "check": {"prompt": "Which vector is normalised in the dot product for this resolute?", "options": ["a", "b"], "answer": 1, "success": "It supplies the direction onto which a is projected."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the scalar resolute of a in the direction of b if the vectors are perpendicular?", "options": ["0", "The magnitude of a"], "answer": 0, "reason": "The dot product with the unit direction is zero."}
+  },
+  "specialist-2:A14": {
+    "nextHint": "Differentiate the z-coordinate and set the result equal to zero.",
+    "check": {"prompt": "What is the vertical velocity component?", "options": ["3 + 2t − 5t²", "2 − 10t"], "answer": 1, "success": "Differentiate 3 + 2t − 5t²."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Is the aeroplane ascending or descending at t = 0.5?", "options": ["Ascending", "Descending"], "answer": 1, "reason": "Its vertical velocity is 2 − 5 = −3."}
+  },
+  "specialist-2:A15": {
+    "nextHint": "Different constant x-coordinates rule out intersection when both directions have x-component zero.",
+    "check": {"prompt": "What test rules out parallelism here?", "options": ["The initial points are distinct", "The direction vectors are not scalar multiples"], "answer": 1, "success": "Parallel lines must share a direction up to scaling."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Two lines in the same plane have nonparallel directions. Can they be nonintersecting?", "options": ["No", "Yes"], "answer": 0, "reason": "Within one plane, two distinct nonparallel lines meet."}
+  },
+  "specialist-2:A16": {
+    "nextHint": "Their product cancels the exponential parameter.",
+    "check": {"prompt": "What is (x + y)(x − y)?", "options": ["2", "4"], "answer": 1, "success": "The exponential factors cancel after multiplication."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Which point of the curve is reached at t = 0?", "options": ["(2, 0)", "(0, 2)"], "answer": 0, "reason": "Both exponentials equal 1."}
+  },
+  "specialist-2:A17": {
+    "nextHint": "The z-axis is normal to the xy-plane. The angle between the plane itself and that axis is complementary.",
+    "check": {"prompt": "Which axis is perpendicular to the xy-plane?", "options": ["z-axis", "x-axis"], "answer": 0, "success": "A normal vector to the coordinate plane is (0,0,1)."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the acute angle between the z-axis and the tilted plane itself?", "options": ["30 degrees", "60 degrees"], "answer": 1, "reason": "It is the complement of the angle between the axis and the normal line."}
+  },
+  "specialist-2:A18": {
+    "nextHint": "Divide the difference of the right sides by the Euclidean norm of the shared normal.",
+    "check": {"prompt": "What is the norm of the shared normal?", "options": ["5", "3"], "answer": 1, "success": "The squares of 2, −2 and 1 sum to 9."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If c = −12, what is the distance?", "options": ["4", "0"], "answer": 1, "reason": "Then the rescaled right side is 6, so the planes coincide."}
+  },
+  "specialist-2:A19": {
+    "nextHint": "Variance adds for independent variables even when their values are subtracted. Use a two-sided interval.",
+    "check": {"prompt": "What is the variance of the difference?", "options": ["50", "0"], "answer": 0, "success": "Both independent times contribute variance 25."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is the probability the first time exceeds the second, if they have the same continuous distribution?", "options": ["0.5", "0"], "answer": 0, "reason": "The difference is symmetric and exact equality has zero probability."}
+  },
+  "specialist-2:A20": {
+    "nextHint": "A 95% margin is close to twice the standard error, not one standard error.",
+    "check": {"prompt": "What is the standard error estimate?", "options": ["0.5", "0.25"], "answer": 0, "success": "Divide sample variance 10 by n = 40, then take the square root."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the sample size were 160 with the same variance, what would the standard error be?", "options": ["0.25", "0.125"], "answer": 0, "reason": "Quadrupling the sample size halves the standard error."}
+  },
+  "specialist-2:B1": {
+    "nextHint": "Rewrite the rule in terms of x + 1 to see which part is odd about x = −1.",
+    "check": {"prompt": "What is the graph's symmetry centre?", "options": ["(0, 0)", "(-1, 1)"], "answer": 1, "success": "Values at equal distances from −1 add to 2, which is twice the centre height."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Why does the rotation integral require f(x)²?", "options": ["Cross-sections have area π times the radius", "Each slice is a disk with area π times its radius squared"], "answer": 1, "reason": "The distance from the curve to the axis is the disk radius."}
+  },
+  "specialist-2:B2": {
+    "nextHint": "Square each equality and cancel x² and y². For the last part, impose the open endpoint of the ray after solving the line intersection.",
+    "check": {"prompt": "Why is the starting point of the ray open?", "options": ["Its real part equals −1", "Its imaginary part equals 1"], "answer": 0, "success": "The ray requires the real part to be strictly greater than −1."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What set is equidistant from 0 and 4 on the complex plane?", "options": ["The vertical line x = 2", "The horizontal line y = 2"], "answer": 0, "reason": "It is the perpendicular bisector of the segment between the two points."}
+  },
+  "specialist-2:B3": {
+    "nextHint": "In the horizontal calculation, first differentiate the implicit curve with respect to x. For velocities, multiply dy/dx by dx/dt.",
+    "check": {"prompt": "At what downward speed is dv/dt zero?", "options": ["5.6 m/s", "3.75 m/s"], "answer": 1, "success": "Solve 4.5 − 1.2v = 0."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What is dy/dt when dy/dx = −0.25 and dx/dt = −3?", "options": ["0.75", "−0.75"], "answer": 0, "reason": "The chain rule multiplies the two signed rates."}
+  },
+  "specialist-2:B5": {
+    "nextHint": "The midpoint of DE is (2,0,1). For the line intersection, equate coefficients of OE and OG separately.",
+    "check": {"prompt": "What direction leads from the midpoint to the closest point on the plane?", "options": ["A direction parallel to OE", "A direction parallel to the plane normal"], "answer": 1, "success": "The shortest segment from a point to a plane is perpendicular to the plane."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a point lies in the plane already, what displacement along the normal is needed to project it onto the plane?", "options": ["One unit", "Zero"], "answer": 1, "reason": "The starting point is itself its closest point on the plane."}
+  },
+  "specialist-2:B6": {
+    "nextHint": "A Type II error is failure to reject when the true mean is lower. For the mixed sample, add the variances of the independent totals before dividing by the square of the total count.",
+    "check": {"prompt": "Which distribution is used to shade Type II error in part (b)?", "options": ["The curve centred at 3.7", "The curve centred at 3.5"], "answer": 1, "success": "Type II error is calculated under the stated true alternative mean."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "With the test's cutoff fixed, what happens to Type II error if the true mean drops farther below 3.7?", "options": ["It increases", "It decreases"], "answer": 1, "reason": "More probability falls to the left of the cutoff in the rejection region."}
+  },
+  "foundation:A2": {
+    "nextHint": "One complete turn of the small cog accounts for 20 teeth of chain movement.",
+    "check": {"prompt": "How many teeth move past in two large-cog turns?", "options": ["100", "40"], "answer": 0, "success": "Each complete large-cog turn moves 50 teeth."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What if the large cog turns once instead of twice?", "options": ["The small cog turns 0.4 times", "The small cog turns 2.5 times"], "answer": 1, "reason": "Divide the 50 teeth moved by 20 teeth per small-cog turn."}
+  },
+  "foundation:A3": {
+    "nextHint": "The greatest difference uses Anzac and Arden, the two extremes.",
+    "check": {"prompt": "Which station has the greatest labelled depth?", "options": ["Anzac", "State Library"], "answer": 0, "success": "Its 37 m label exceeds the other depths."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a station 42 m deep were added, what would the range of depths become?", "options": ["23 m", "28 m"], "answer": 1, "reason": "The new maximum is 42 m and the minimum remains 14 m."}
+  },
+  "foundation:A4": {
+    "nextHint": "Use the State Library label. The given rate is already time per unit distance.",
+    "check": {"prompt": "What vertical distance does the elevator travel?", "options": ["36 m", "27 m"], "answer": 0, "success": "Read the State Library depth from street to platform."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At the same rate, how long would an ascent of 14 m take?", "options": ["4.7 seconds", "42 seconds"], "answer": 1, "reason": "Multiply 14 metres by 3 seconds per metre."}
+  },
+  "foundation:A5": {
+    "nextHint": "Every participant selected one activity, and each displayed share is a whole percentage.",
+    "check": {"prompt": "What total do the displayed labels give?", "options": ["100%", "99%"], "answer": 1, "success": "This is the sum of the five rounded labels."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Could independently rounded percentages from a complete survey add to 101%?", "options": ["No", "Yes"], "answer": 1, "reason": "If enough categories are rounded up, the rounded total can exceed the exact total."}
+  },
+  "foundation:A6": {
+    "nextHint": "The remaining slices should be ordered from frisbee, the largest of those left, to bocce, the smallest.",
+    "check": {"prompt": "About how many degrees should the cricket sector occupy?", "options": ["180 degrees", "90 degrees"], "answer": 0, "success": "Half of a full turn is 180 degrees."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What angle corresponds to exactly 20% of a whole circle?", "options": ["20 degrees", "72 degrees"], "answer": 1, "reason": "Multiply 360 degrees by 0.20."}
+  },
+  "foundation:A7": {
+    "nextHint": "The diesel value contains the original 180 grams as well as the extra 10%.",
+    "check": {"prompt": "How many grams per kilometre are added?", "options": ["10", "18"], "answer": 1, "success": "One tenth of 180 is 18."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What would a car emitting 10% less than the petrol car emit per kilometre?", "options": ["170 g", "162 g"], "answer": 1, "reason": "Subtract the same 18 g increase amount from 180 g."}
+  },
+  "foundation:A8": {
+    "nextHint": "For the casual comparison, compare the white segment's width with the black segment's width, rather than their right endpoints.",
+    "check": {"prompt": "Which bar has the largest non-binary share?", "options": ["Casual", "Full-time"], "answer": 0, "success": "Its black segment is widest."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a segment begins at 56% and ends at 96%, what share does it represent?", "options": ["40%", "96%"], "answer": 0, "reason": "Take the width 96 − 56 in percentage points."}
+  },
+  "foundation:A9": {
+    "nextHint": "The question asks for the saving, which is the discounted portion of the original bill.",
+    "check": {"prompt": "What is the combined monthly premium before the discount?", "options": ["$331.50", "$390"], "answer": 1, "success": "Add the two original premiums, $180 and $210."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the same bundle offered 20% off, how much would it save each month?", "options": ["$78", "$312"], "answer": 0, "reason": "Take one fifth of $390."}
+  },
+  "foundation:A10": {
+    "nextHint": "Bars exactly ten do not qualify. Each year contributes one observation.",
+    "check": {"prompt": "Should a year with exactly 10 hot days be counted as a success?", "options": ["No", "Yes"], "answer": 0, "success": "More than 10 is a strict comparison."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If 12 out of 30 observed years qualified, what estimated probability would you use?", "options": ["2/5", "3/5"], "answer": 0, "reason": "The observed relative frequency is 12 divided by 30."}
+  },
+  "foundation:A11": {
+    "nextHint": "A return trip counts the distance to Adelaide twice. Convert 88 cents into dollars before multiplying.",
+    "check": {"prompt": "How far is the Adelaide return journey?", "options": ["614 km", "1228 km"], "answer": 1, "success": "Count the outward and homeward trips."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What would the deduction be for another 100 qualifying kilometres at the same rate?", "options": ["$88", "$0.88"], "answer": 0, "reason": "Multiply 100 by $0.88."}
+  },
+  "foundation:A12": {
+    "nextHint": "A family day ticket suits the larger visit. Check the cost of individual tickets on the smaller visit.",
+    "check": {"prompt": "What is the cheapest ticket combination for just visit two?", "options": ["One adult day ticket and two child day tickets", "One family day ticket"], "answer": 0, "success": "They cost $84, below a family ticket."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If both visits had two adults and three children, how would two family day tickets compare in cost with the two-adult annual pass?", "options": ["The two family tickets would cost less", "They would cost the same"], "answer": 1, "reason": "Two tickets at $110 total the $220 pass price."}
+  },
+  "foundation:A13": {
+    "nextHint": "The peak is 7.3 and the lowest point is 0.7. A range is found by subtraction.",
+    "check": {"prompt": "What is the smallest plotted increase?", "options": ["2.8%", "0.7%"], "answer": 1, "success": "It is the first data point, in September 2020."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Why does the range have units of percentage points?", "options": ["It is the difference between two rates already expressed as percentages", "It is a percentage increase relative to the smaller rate"], "answer": 0, "reason": "It compares their absolute gap on the percentage scale."}
+  },
+  "foundation:A14": {
+    "nextHint": "Each label belongs to the year ending at that label. Use Sep-2022, Sep-2023 and Sep-2024.",
+    "check": {"prompt": "Does the 3.0% label at Sep-2021 belong in this calculation?", "options": ["No", "Yes"], "answer": 0, "success": "It describes the period ending at the starting point, so it is already reflected in the starting amount."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a cost increases by 10% in two successive years, what is the overall increase?", "options": ["20%", "21%"], "answer": 1, "reason": "The growth factor is 1.10 × 1.10 = 1.21."}
+  },
+  "foundation:A15": {
+    "nextHint": "Compute volume in cubic metres first. Each cubic metre holds 1000 litres.",
+    "check": {"prompt": "What is the radius in metres?", "options": ["0.6", "1.2"], "answer": 0, "success": "The 1200 mm diameter is 1.2 m, and the radius is half."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "How does doubling the radius while holding height fixed affect the volume?", "options": ["It quadruples", "It doubles"], "answer": 0, "reason": "Cylinder volume depends on the square of the radius."}
+  },
+  "foundation:A16": {
+    "nextHint": "Use the labelled scale. At five minutes the line is at about 90 litres.",
+    "check": {"prompt": "What is the pumping rate?", "options": ["18 L/min", "90 L/min"], "answer": 0, "success": "Divide 90 litres by 5 minutes."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At the same rate, how much water is pumped in 15 minutes?", "options": ["1350 L", "270 L"], "answer": 1, "reason": "Multiply the constant rate by the elapsed minutes."}
+  },
+  "foundation:A17": {
+    "nextHint": "Divide the given length by one square's side to get the number in each row. Use the total to find the other dimension.",
+    "check": {"prompt": "How many squares fit along the length?", "options": ["14", "15"], "answer": 1, "success": "Divide 114.3 cm by 7.62 cm per square."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At the same square size and length, how many squares would a quilt with 10 squares across use?", "options": ["150", "25"], "answer": 0, "reason": "Its grid would be 15 by 10."}
+  },
+  "foundation:A18": {
+    "nextHint": "The long hand points to the reflected 9, which still represents 45 minutes on the actual face.",
+    "check": {"prompt": "Which minute reading corresponds to the numeral 9?", "options": ["15 minutes", "45 minutes"], "answer": 1, "success": "Each numeral on the minute scale is five minutes apart."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Could an analogue clock with no other indicator distinguish 1.45 am from 1.45 pm?", "options": ["No", "Yes"], "answer": 0, "reason": "The same hand positions repeat after 12 hours."}
+  },
+  "foundation:A19": {
+    "nextHint": "Ninety bottles divide evenly into groups of three for A and pairs for B.",
+    "check": {"prompt": "How much is each pair from supplier B?", "options": ["$3.00", "$2.25"], "answer": 1, "success": "Add $1.50 and $0.75."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What discount in cents per bottle does C give on its $1.45 price?", "options": ["29 cents", "20 cents"], "answer": 0, "reason": "One fifth of 145 cents is 29 cents."}
+  },
+  "foundation:A20": {
+    "nextHint": "The weights do not add to 1, so divide by their actual sum.",
+    "check": {"prompt": "What is the total weight?", "options": ["1.2", "1.0"], "answer": 0, "success": "Add 0.3, 0.4 and 0.5."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If every weight were doubled, what would happen to the index?", "options": ["It would double", "It would be unchanged"], "answer": 1, "reason": "Both the weighted sum and total weight would double."}
+  },
+  "foundation:B1": {
+    "nextHint": "The mean covers the 12 listed countries only. Dividing the USD price by 0.64 gives the number of Australian dollars.",
+    "check": {"prompt": "Which operation converts the burger's USD price to AUD at this rate?", "options": ["Multiply by 0.64", "Divide by 0.64"], "answer": 1, "success": "Each Australian dollar accounts for 0.64 US dollars."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "At the same exchange rate, how many US dollars would 10 AUD be worth?", "options": ["$6.40 USD", "$15.63 USD"], "answer": 0, "reason": "Each of the ten Australian dollars buys 0.64 USD."}
+  },
+  "foundation:B2": {
+    "nextHint": "Tokyo is two hours behind Melbourne. Add the duration, then apply the time-zone difference.",
+    "check": {"prompt": "How much trip cost is charged per individual before shared costs?", "options": ["$2630", "$5260"], "answer": 0, "success": "Add one flight fare and ten daily entry fees."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "When it is noon in Tokyo at UTC +9, what time is it in Melbourne at UTC +11?", "options": ["2.00 pm", "10.00 am"], "answer": 0, "reason": "Melbourne is two hours ahead of Tokyo at the stated offsets."}
+  },
+  "foundation:B3": {
+    "nextHint": "Read Melbourne's projection at both required dates from the black bars. For 2030, first find the total for all households.",
+    "check": {"prompt": "What is the percentage increase measured relative to in part (b)?", "options": ["460 MW", "733 MW"], "answer": 0, "success": "It is the original Melbourne projection in 2027."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If the data centre share were 4% with the same household figures, how would the unrounded estimate change?", "options": ["It would fall by 4 MW", "It would halve"], "answer": 1, "reason": "The model is proportional to the percentage share."}
+  },
+  "foundation:B5": {
+    "nextHint": "The taxable income is just below $135,000. Use the correct bracket, with its fixed amount and threshold, for the income tax.",
+    "check": {"prompt": "Which threshold does the 30% marginal rate apply above for this taxable income?", "options": ["$135,000", "$45,000"], "answer": 1, "success": "The taxable income sits in the $45,001–$135,000 bracket."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If taxable income falls by $100 but remains in the same bracket, how much does the income tax from that bracket fall?", "options": ["$30", "$100"], "answer": 0, "reason": "Only the amount above the threshold changes, at 30 cents per dollar."}
+  },
+  "foundation:B7": {
+    "nextHint": "Removing one row of tiles from each side reduces both tile counts by two. Work out the cost of the fence components separately.",
+    "check": {"prompt": "How many edge tiles are there?", "options": ["100", "96"], "answer": 1, "success": "The interior uses 504 of the 600 tiles."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "Why does adding 30 + 30 + 20 + 20 overcount the edge tiles?", "options": ["It omits each corner", "It counts each corner twice"], "answer": 1, "reason": "Each corner belongs to both a horizontal and a vertical edge."}
+  },
+  "foundation:B8": {
+    "nextHint": "The methane number for dairy cattle is a percentage of the entire chart. Rebase it to the dairy cattle share for part (c).",
+    "check": {"prompt": "What fraction of dairy cattle emissions is methane?", "options": ["38/47", "38/100"], "answer": 0, "success": "Both figures are shares of the overall chart; their ratio gives the within-source fraction."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "What fraction of sheep emissions in this chart is nitrous oxide?", "options": ["5/26", "5/100"], "answer": 0, "reason": "Divide the sheep nitrous oxide share by the whole sheep sector."}
+  },
+  "foundation:B9": {
+    "nextHint": "The GST line is the difference between the total due and the sum of the item subtotals. For a city, subtract its 2019 price from its 2025 price.",
+    "check": {"prompt": "What is the total before GST?", "options": ["$839.08", "$762.80"], "answer": 1, "success": "Add the five item subtotals and leave the GST out."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "In a practice chart, a coffee price increases from $3.40 to $5.10. What is its dollar increase?", "options": ["$1.50", "$1.70"], "answer": 1, "reason": "Subtract the earlier price from the later one."}
+  },
+  "foundation:B10": {
+    "nextHint": "Convert the billing-period consumption to litres. For the percentage decrease, use the July bar as the denominator.",
+    "check": {"prompt": "What is the recorded water consumption in kilolitres?", "options": ["14 kL", "240 kL"], "answer": 0, "success": "Subtract 113 from 127."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If daily usage remained 160 L for 50 days, what volume would that be in kL?", "options": ["8 kL", "80 kL"], "answer": 0, "reason": "The consumption is 8000 L and 1000 L make one kL."}
+  },
+  "foundation:B11": {
+    "nextHint": "The half-span is 2400 mm. Relative to the base angle, height is opposite, half-span is adjacent and the rafter is the hypotenuse.",
+    "check": {"prompt": "Which length is adjacent to the 30-degree base angle in the right triangle?", "options": ["4800 mm", "2400 mm"], "answer": 1, "success": "The vertical line from the peak bisects the horizontal span."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If both base angles were 45 degrees, what would the angle at the peak be?", "options": ["45 degrees", "90 degrees"], "answer": 1, "reason": "Subtract the two base angles from 180 degrees."}
+  },
+  "foundation:B12": {
+    "nextHint": "Count how many overseas intervals lie above and below Australia's. In the chart, find the renewable segment's width, from its lower end to 100%.",
+    "check": {"prompt": "How many of the other listed countries have a coal-share interval above Australia's?", "options": ["10", "4"], "answer": 1, "success": "Indonesia, India, Mongolia and South Africa are above 40–50%."},
+    "activity": {"kind": "choice", "title": "Apply the method", "prompt": "If a coal-free bar has 27% gas/oil and no other nonrenewable category, what is its renewable percentage?", "options": ["27%", "73%"], "answer": 1, "reason": "The mix totals 100%, so subtract 27%."}
   }
 }

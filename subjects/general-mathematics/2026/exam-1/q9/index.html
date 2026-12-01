@@ -6,10 +6,11 @@
 <meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
 <title>Residuals from least squares regression · 2026 Q9 · VCE Exam Guides</title>
 <link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../../../../assets/site.css">
 <script src="../../../../../assets/site.js" defer></script>
 </head>
-<body class="">
+<body class="guide-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap header-inner">
@@ -26,7 +27,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 1</a></li><li aria-current="page">Q9</li></ol></nav>
 <header class="page-intro guide-intro">
 <p class="eyebrow">Exam 1 · Q9 · 1 mark</p>
-<h1>Residuals from least squares regression</h1></header>
+<h1>Residuals from least squares regression</h1>
+</header>
+<div class="guide-layout">
 <section class="guide-card guide-question" id="question"><h2>Question</h2>
 <div class="question-content"><p>Twelve teams played in a competition. The total points scored by each team, <em>points for</em>, and the total points scored against each team, <em>points against</em>, are shown in the table below.</p>
 <div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
@@ -95,7 +98,42 @@
 <li><p><strong>C.</strong> 7</p></li>
 <li><p><strong>D.</strong> 8</p></li>
 </ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-1.pdf#page=6" target="_blank" rel="noopener">Open the official question PDF (p. 6)</a></p></section>
-<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<aside class="guide-sidebar" aria-label="Study controls">
+<div class="guide-sidebar-inner">
+<div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
+<p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
+</div></aside>
+<div class="guide-main">
+<section class="guide-card" id="attempt"><h2>Your attempt</h2>
+<label for="attempt-draft" class="sr-only">Write your attempt</label>
+<textarea id="attempt-draft" rows="4" placeholder="Write down your approach, calculations or questions…"></textarea>
+<p class="muted draft-status" id="draft-status" role="status">Attempts are saved on this device.</p>
+<form data-checkpoint class="checkpoint"><h3>Check a step</h3>
+<fieldset><legend>Which residual sign are you counting?</legend><label class="choice"><input type="radio" name="checkpoint" value="0"><span>Negative</span></label><label class="choice"><input type="radio" name="checkpoint" value="1"><span>Positive</span></label></fieldset><button type="submit" class="button primary">Check answer</button>
+<p class="feedback" data-checkpoint-feedback role="status"></p></form>
+</section>
+<section class="guide-card" id="hints"><div class="card-heading"><h2>Hints</h2><p class="muted" id="hint-count" role="status">0 of 2 revealed</p></div>
+<ol class="hints"><li hidden><p>Use points for as the explanatory variable and compare actual values with predicted values.</p></li><li hidden><p>A predicted value below the actual value means a positive residual when you subtract predicted from actual.</p></li></ol>
+<button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
+<section class="guide-card" id="reasoning"><h2>Worked solution</h2>
+<details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content"><p>Regress points against on points for to get <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="true">^</mo></mover><mo>≈</mo><mn>371.332</mn><mo>−</mo><mn>0.66599</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\widehat y\approx371.332-0.66599x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.865em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6706em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span class="svg-align" style="width:calc(100% - 0.1111em);margin-left:0.1111em;top:-3.4306em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="0.24em" viewBox="0 0 1062 239" preserveAspectRatio="none"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">371.332</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.66599</span><span class="mord mathnormal">x</span></span></span></span>. Subtract <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="true">^</mo></mover></mrow><annotation encoding="application/x-tex">\widehat y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.865em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6706em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span class="svg-align" style="width:calc(100% - 0.1111em);margin-left:0.1111em;top:-3.4306em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="0.24em" viewBox="0 0 1062 239" preserveAspectRatio="none"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span> from actual points against. Rows <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>9</mn><mo separator="true">,</mo><mn>11</mn><mo separator="true">,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">1,2,3,7,9,11,12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">11</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span></span></span></span> give positive differences, so the answer is seven. Choose <strong>C</strong>.</p></div></details>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></section>
+<section class="guide-card" id="activity"><h2>Related activity</h2><details class="activity-panel" id="activity-details">
+<summary>Apply the method</summary>
+<div class="details-content"><p>A team concedes 198 points and the model predicts 210. What is the residual?</p><form data-variation>
+<fieldset><legend class="sr-only">Choose one result</legend><label class="choice"><input type="radio" name="variation" value="0"><span>12</span></label><label class="choice"><input type="radio" name="variation" value="1"><span>−12</span></label></fieldset>
+<button type="submit" class="button secondary">Compare answer</button>
+<p class="feedback" data-variation-feedback role="status"></p></form></div></details></section>
+<section class="guide-card completion">
+<div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
+<button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
+</section>
+<noscript><p>Enable JavaScript to use the checkpoints, hints and activities. The question and worked solution are available above.</p></noscript>
+</div></div></div><script type="application/json" id="guide-config">{"key": "subjects/general-mathematics/2026/exam-1/q9", "check": {"prompt": "Which residual sign are you counting?", "options": ["Negative", "Positive"], "answer": 1, "success": "The observed value exceeds the fitted value."}, "activity": {"kind": "choice", "title": "Apply the method", "prompt": "A team concedes 198 points and the model predicts 210. What is the residual?", "options": ["12", "−12"], "answer": 1, "reason": "Subtract the prediction from the observation."}}</script></main>
 <footer class="site-foot">
   <div class="wrap footer-inner">
     <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>

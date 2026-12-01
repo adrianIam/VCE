@@ -562,6 +562,7 @@ def question_page(paper, question, latest):
 
 def guide_page(paper, question, latest):
     guide = question["guide"]
+    focus = f'<p>{esc(guide["focus"])}</p>' if guide.get("focus") else ""
     route = question["route"]
     ref = question["ref"]
     check = guide["check"]
@@ -582,7 +583,7 @@ def guide_page(paper, question, latest):
 {crumbs(route, [*paper_crumbs(paper), (paper["label"], paper["route"]), (ref, None)])}
 <header class="page-intro guide-intro">
 <p class="eyebrow">{esc(paper["label"])} · {esc(ref)} · {wording(question["marks"], "mark")}</p>
-<h1>{esc(question["topic"])}</h1><p>{esc(guide["focus"])}</p>
+<h1>{esc(question["topic"])}</h1>{focus}
 </header>
 <div class="guide-layout">
 {question_card(paper, question)}
@@ -646,7 +647,7 @@ def sources_page(papers, indexes, latest):
     body = f'''<div class="wrap inner-page">
 {crumbs(route, [("Sources", None)])}
 <header class="page-intro"><h1>Sources and attribution</h1>
-<p>The Victorian Curriculum and Assessment Authority owns the original exam papers. The pilot guides provide independent hints, activities and worked solutions.</p></header>
+<p>The Victorian Curriculum and Assessment Authority owns the original exam papers. The study guides provide independent hints, activities and worked solutions.</p></header>
 {"".join(groups)}</div>'''
     return shell(route, "Sources and attribution", body, latest, active="sources")
 

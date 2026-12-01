@@ -37,3 +37,226 @@ $C=2e^6/3-10$. Therefore
 \end{enumerate}
 \BankCheck The positive intercept in part (a)(iii) occurs at a maximum. A solver may display the same repeated solution twice.
 }
+
+\Hint{methods-1:Q3}{Test the zero of the given linear factor, then divide the cubic by that factor.}
+\Hint{methods-1:Q4}{Check both parameter values at which the coefficient rows are dependent.}
+\Hint{methods-1:Q5}{Read the area limits from the axes, then use reflection for the inverse.}
+\Hint{methods-1:Q6}{Solve the sine equation using the phase angle, then convert back to x.}
+\Hint{methods-1:Q7}{Use the magnitude of the height and minimise squared distance instead of distance.}
+\Hint{methods-1:Q8}{Write the sample proportion as the number of reds divided by four.}
+\Hint{methods-1:Q9}{Set u = ln(x \ensuremath{-} 3) to use the same quadratic on all parts.}
+\Hint{methods-2:A1}{Apply the translation before reflecting.}
+\Hint{methods-2:A2}{Substitute the value of k and compare slopes and intercepts.}
+\Hint{methods-2:A3}{Compare the assigned value with the branch boundaries before evaluating any function.}
+\Hint{methods-2:A4}{Use the total probability to find the unknown logarithm.}
+\Hint{methods-2:A5}{Look for a change from increasing to decreasing in f using the sign of its derivative.}
+\Hint{methods-2:A6}{Use the negative reciprocal of the tangent gradient to find the normal line.}
+\Hint{methods-2:A7}{Trace the upper and lower boundaries of the shaded area on each interval.}
+\Hint{methods-2:A8}{Identify the common domain and the behaviour near its open endpoint.}
+\Hint{methods-2:A9}{Integrate the density to express both parts of the conditional probability.}
+\Hint{methods-2:A10}{Differentiate first, then test the direction and scale of the proposed shifts.}
+\Hint{methods-2:A11}{Match both function values and derivatives at the joining point.}
+\Hint{methods-2:A12}{Find the central angle of the shaded sector and separate the triangle area from the sector area.}
+\Hint{methods-2:A13}{Write the vertical separation of the two graphs as an absolute value.}
+\Hint{methods-2:A14}{List which inputs make f zero, then ask which of those g can produce.}
+\Hint{methods-2:A15}{Condition first by removing yellow balls from the pool of admissible selections.}
+\Hint{methods-2:A16}{Use the full interval width divided by three and list the four sample points.}
+\Hint{methods-2:A17}{Apply the transformations in order, then impose continuity and unit total area.}
+\Hint{methods-2:A18}{Differentiate using the quotient rule and apply the derivative condition before forming the tangent.}
+\Hint{methods-2:A19}{Project each proposed translation onto a unit normal to the original line.}
+\Hint{methods-2:A20}{Look for opposite y-intercepts and use the line slope to infer the parabola's vertex position.}
+\Hint{methods-2:B2}{Use the sine zeros for equilibrium and the derivative zeros for stationary displacement.}
+\Hint{methods-2:B3}{Rewrite the logarithm in natural-log form to differentiate consistently.}
+\Hint{methods-2:B4}{Use the density only on its support. Convert counts to proportions when forming confidence intervals.}
+\Hint{methods-2:B5}{Use the inverse relationship for compositions and intersections.}
+
+\Worked{methods-1:Q3}{Factor theorem and exponential substitution}{
+\begin{enumerate}
+\item[(a)] $f(1/2)=1/4+3/4-9+8=0$, so the factor theorem gives $2x-1$.
+\item[(b)] Dividing by $2x-1$ gives $x^2+2x-8=(x+4)(x-2)$. Thus $f(x)=(2x-1)(x+4)(x-2)$.
+\item[(c)] Write $u=5^x>0$. The factorisation gives $u=1/2$ or $u=2$, while $u=-4$ is excluded. Thus $x=\log_5 2$ or $x=-\log_5 2$.
+\end{enumerate}
+}
+
+\Worked{methods-1:Q4}{Parameters in simultaneous equations}{
+Only $a=-3$ or $a=2$ can give infinitely many solutions. At $a=-3$, the equations have left sides $-4x+2y$ and $-6x+3y$ and the first right side is $8$. The factor $3/2$ gives $b^2=12$, hence $b=\pm2\sqrt3$. At $a=2$, the second left side is the negative of the first and the first right side is $3$. This would require $b^2=-3$, impossible for real $b$.
+}
+
+\Worked{methods-1:Q5}{Definite area and inverse graph}{
+\begin{enumerate}
+\item[(a)] On $[0,5]$, $g$ is positive. The area is $\left[2(x+4)^{3/2}-4x\right]_0^5=18$.
+\item[(b)] Reflect the curve in $y=x$. The reflected curve is $g^{-1}(x)=(x+4)^2/9-4$ for $x\ge-4$. The fixed-point equation $3\sqrt{x+4}=x+4$ gives $x=-4$ and $x=5$, so label $(-4,-4)$ and $(5,5)$.
+\item[(c)] At $x=0$ the inverse gives $16/9-4=-20/9$. The intercept is $(0,-20/9)$.
+\end{enumerate}
+}
+
+\Worked{methods-1:Q6}{Trigonometric roots, graph and phase shift}{
+\begin{enumerate}
+\item[(a)] Set $\sin(\pi x/2)=1/2$. Within the angular interval $[0,3\pi]$, the angles are $\pi/6,5\pi/6,13\pi/6,17\pi/6$. So $x=1/3,5/3,13/3,17/3$.
+\item[(b)] Sketch $-2\sin(\pi x/4)-1$ through $(0,-1),(2,-3),(4,-1),(6,1)$, labelling the first and last as endpoints.
+\item[(c)] The phase needs a shift of $\pi+2k\pi$, so $(\pi/2)d=\pi+2k\pi$, giving $d=2+4k$ for integer $k$.
+\end{enumerate}
+}
+
+\Worked{methods-1:Q7}{Triangle area, minimum distance and tangent}{
+\begin{enumerate}
+\item[(a)] The sign changes at $c=\sqrt{12}=2\sqrt3$. For $x>c$ the height is $x^2-12$, giving $g(x)=x(x^2-12)/2$.
+\item[(b)] At $x=3$, $|f(3)|=3$ equals the base. At $x=4$, $|f(4)|=4$ also equals the base.
+\item[(c)(i)] $D^2=x^2+(12-x^2)^2$ has derivative $2x(2x^2-23)$. On $x>0$ it changes from negative to positive at $r=\sqrt{23/2}$, the global minimiser.
+\item[(c)(ii)] $f(r)=1/2$ and $f'(r)=-2r$. The tangent is $y-1/2=-2r(x-r)$, or $y=-\sqrt{46}\,x+47/2$.
+\end{enumerate}
+}
+
+\Worked{methods-1:Q8}{Sample proportion and conditional probability}{
+Let $X\sim\operatorname{Bin}(4,2/3)$ and $\hat P=X/4$.
+
+\begin{enumerate}
+\item[(a)] $\operatorname{var}(\hat P)=(2/3)(1/3)/4=1/18$.
+\item[(b)] The numerator is $\Pr(X=3)=\binom43(2/3)^3(1/3)=32/81$. The conditioning event is $X\ge1$, with probability $1-(1/3)^4=80/81$. The ratio is $2/5$.
+\end{enumerate}
+}
+
+\Worked{methods-1:Q9}{Composite logarithm, stationary point and signs}{
+\begin{enumerate}
+\item[(a)(i)] $g(x)=x(x+2)$ vanishes at $0,-2$.
+\item[(a)(ii)] For $u=\ln(x-3)$, $u=0,-2$ gives intercepts $(4,0)$ and $(3+e^{-2},0)$.
+\item[(b)] The derivative of $u(u+2)$ is $2(u+1)/(x-3)$. Its only zero is $u=-1$, which gives $(3+e^{-1},-1)$.
+\item[(c)] Since $x-3>0$, the product has the sign of $u(u+2)(u+1)$. This is positive on $(-2,-1)$ or $(0,\infty)$. Hence $x\in(3+e^{-2},3+e^{-1})\cup(4,\infty)$.
+\end{enumerate}
+}
+
+\Worked{methods-2:A1}{Sequence of point transformations}{
+The point moves from $(2,-5)$ to $(2,-9)$, then reflects to $(2,9)$. Choose \textbf{A}.
+}
+
+\Worked{methods-2:A2}{Parallel lines and a parameter}{
+The given line becomes $2x-y=-30$, or $y=2x+30$. Option C becomes $-2x+y=12$, so $y=2x+12$. These lines are distinct and parallel. B is the original line and A and D have slope $-2$. Choose \textbf{C}.
+}
+
+\Worked{methods-2:A3}{Tracing a piecewise algorithm}{
+Since $a=\pi>2$, the algorithm sets $y=h(\pi)=\ln(4-\pi)\approx-0.153$. Choose \textbf{A}.
+}
+
+\Worked{methods-2:A4}{Discrete probability distribution}{
+The entries sum to $2\ln k+1/5=1$, so $\ln k=2/5$. The probabilities are $2/5,1/5,1/5,1/5$. Thus $E(X)=0+1/5+2/5+3/5=6/5$, option \textbf{D}.
+}
+
+\Worked{methods-2:A5}{Stationary points from a derivative}{
+At $0$, $f'$ remains positive nearby, so $f$ does not have a maximum there. At $5$, $f'$ changes from positive to negative, so $f$ has its unique local maximum there. The point $(2,3)$ belongs to the derivative graph. Choose \textbf{D}.
+}
+
+\Worked{methods-2:A6}{Normal line and axis quadrants}{
+The normal gradient is $-4/5$ and the line through $(5,-3)$ is $y=-4x/5+1$. It crosses the axes at $(0,1)$ and $(5/4,0)$. Negative $x$ always gives positive $y$, while positive $x$ gives portions in quadrants 1 and 4. Quadrant 3 is absent, so choose \textbf{C}.
+}
+
+\Worked{methods-2:A7}{Definite integrals from graphs}{
+The upper minus lower differences are $g-f$ on $[1,4]$, $f-g$ on $[4,5]$, and $0-g$ on $[5,6]$. The last integral is $\int_5^6 -g(x)\,dx=\int_6^5g(x)\,dx$. This matches \textbf{C}.
+}
+
+\Worked{methods-2:A8}{Range of a difference of functions}{
+Write $u=x+\pi/6$ and $h=\pi/3$. Then $f-g=-\cos(3u)-(h-u)^{-2}$ for $0\le u<h$. Its derivative is $3\sin(3u)-2/(h-u)^3<0$: use $3\sin(3u)\le9u$ and the maximum of $9u(h-u)^3$, namely $243h^4/256<2$. At $u=0$ the value is $-1-9/\pi^2$. As $u\to h$ the value tends to $-\infty$. The range is $\bigl(-\infty,-1-9/\pi^2\bigr]$, option \textbf{C}.
+}
+
+\Worked{methods-2:A9}{Conditional probability from a density}{
+The survival probability at $x\ge1$ is $x^{-a}$. Therefore the ratio is $(2^{-a}-4^{-a})/(1-4^{-a})$. Put $q=2^{-a}\in(0,1)$ to simplify it to $q/(1+q)$. Setting this to $1/5$ gives $q=1/4$, hence $a=2$. Choose \textbf{B}.
+}
+
+\Worked{methods-2:A10}{Transforming a trigonometric derivative}{
+$f'(x)=-\pi\sin(\pi x+3)$. A right shift by $1/2$ gives $-\pi\sin(\pi x+3-\pi/2)=\pi\cos(\pi x+3)$. Scaling heights by $1/\pi$ recovers $f(x)$. Choose \textbf{B}.
+}
+
+\Worked{methods-2:A11}{Differentiability at a piecewise join}{
+Continuity requires $-\cos a=0$. Derivatives at the join must also match, so $\sin a=\cos(0)=1$. Both conditions hold at $a=\pi/2+2k\pi$. In the interval given these are $-3\pi/2$ and $\pi/2$. Choose \textbf{C}.
+}
+
+\Worked{methods-2:A12}{Geometric probability on a dartboard}{
+There are three equal central sectors, so the central angle is $120^\circ$. The chord is $2r\sin60^\circ=2\sqrt3$, hence $r=2$. The triangle has area $\tfrac12(2)^2\sin120^\circ=\sqrt3$ and the sector has area $4\pi/3$. The ratio is $3\sqrt3/(4\pi)$, option \textbf{D}.
+}
+
+\Worked{methods-2:A13}{Signed area under a curve}{
+The separation is $|kf(x)-f(x)|=|k-1|\,|f(x)|$. Thus the total area is $|k-1|A$. Equating it to $3A$ gives $k-1=\pm3$, so $k=-2$ or $4$. Choose \textbf{B}.
+}
+
+\Worked{methods-2:A14}{Intercepts under function composition}{
+Let the three roots of $f$ be a negative number, $0$ and a positive number $r$. The range of $g$ is $[0,\infty)$, so its output can hit only $0$ and $r$. Each is attained once: $x=-a$ for $g(x)=0$ and $x=r^2-a$ for $g(x)=r$. Therefore the composition has two $x$-intercepts, option \textbf{C}.
+}
+
+\Worked{methods-2:A15}{Conditional probability without replacement}{
+Conditioned on no yellow, all size-$3$ subsets of the remaining $12$ balls are equally likely. The favourable count is $\binom41\binom82=112$, so $112/\binom{12}3=112/220\approx0.509$. Choose \textbf{D}.
+}
+
+\Worked{methods-2:A16}{Exact area for an exponential graph}{
+The step is $h=\log_3(8)/3=\log_3(2)$. Composite trapeziums give $h[f(0)+2f(h)+2f(2h)+f(3h)]/2$. With $f(0)=0$ this is \textbf{A}. The weights are $1,2,2,1$ because the inner heights belong to two trapeziums.
+}
+
+\Worked{methods-2:A17}{Dilations and translations of a sine graph}{
+The transformed rule is $g(x)=q(\sin x+p)$. Continuity at the endpoints gives $p=-1/2$. On the interval $\sin x-1/2\ge0$. Its integral is $\sqrt3-\pi/3$, so $q=1/(\sqrt3-\pi/3)=3/(3\sqrt3-\pi)$. This is positive and gives unit area. Choose \textbf{D}.
+}
+
+\Worked{methods-2:A18}{Tangent to a rational function}{
+The quotient rule gives $f'(x)=-2m/(mx-1)^2$. Thus $-2m/(m-1)^2=-5/8$, which is equivalent to $5m^2-26m+5=(5m-1)(m-5)=0$. Only $m=5$ satisfies $m>1$. Then $f(1)=6/4=3/2$, so the tangent is $y-3/2=-\tfrac58(x-1)$. At $x=0$ it has intercept $(0,17/8)$, option \textbf{A}.
+}
+
+\Worked{methods-2:A19}{Transformations that preserve line gradient}{
+The unit normal is $(4,-3)/5$. The perpendicular separation produced by translating by $(u,v)$ is $|4u-3v|/5$. In option B, $(u,v)=(4,-3)$ gives $|16+9|/5=5$. The other choices give $7/5,0,24/5$ respectively. Choose \textbf{B}.
+}
+
+\Worked{methods-2:A20}{Matching linear and quadratic graphs}{
+The diagrams show upward parabolas, so $a>0$. The vertex of $f$ has $x=-b/(2a)$, opposite in sign to the nonzero slope $b$ of $g$. With a positive slope the vertex is left of the axis, and the intercepts are opposite. A satisfies this and has two symmetric intersection abscissae. B and D have the vertex on the wrong side for their slope. So does C for its negative slope. Choose \textbf{A}.
+}
+
+\Worked{methods-2:B2}{Pendulum model, rates and areas}{
+\begin{enumerate}
+\item[(a)(i)] The times are $0,\pi/6,\pi/3,\pi/2$ seconds.
+\item[(a)(ii)] $f'=10e^{-t}(\sin 6t-6\cos 6t)$. Solving $\tan(6t)=6$ on $[0,2]$ gives $0.23,0.76,1.28,1.81$ seconds.
+\item[(a)(iii)] The first negative and first positive stationary displacements give the extremes because the successive extrema shrink in magnitude. The range is approximately $[-7.80,4.62]$ cm.
+\item[(a)(iv)] The average is $\tfrac12\int_0^2 -10e^{-t}\sin(6t)\,dt\approx-0.73$ cm.
+\item[(b)(i)] The next zero is $\pi/k$.
+\item[(b)(ii)] The first solution of $\sin(kt)=k\cos(kt)$ is $t=\arctan(k)/k$.
+\item[(b)(iii)] Adjacent solutions are $\pi/k$ apart.
+\item[(c)(i)] For the first lobe integrate the vertical separation $20e^{-t}\sin(4t)$ from $0$ to $\pi/4$. The area is $80(1+e^{-\pi/4})/17\approx6.85147$.
+\item[(c)(ii)] Shifting by $\pi/4$ multiplies the absolute height difference by $r=e^{-\pi/4}$.
+\item[(c)(iii)] The total is $A(1+r+r^2+r^3)\approx12.048987$, or $12.049$ to three decimals.
+\end{enumerate}
+}
+
+\Worked{methods-2:B3}{Logarithmic graph and Newton iteration}{
+\begin{enumerate}
+\item[(a)] $f'(x)=[\ln(x/2)+1]/\ln10$. Sketch from the open endpoint $(0,0)$, since $x\ln x$ tends to zero there. The graph decreases to $(2/e,-2/(e\ln10))$, crosses at $(2,0)$ and ends at $(4,4\log_{10}2)$.
+\item[(b)] The largest strictly decreasing interval is $(0,2/e]$.
+\item[(c)] Set $F=f-1/5$. Newton's update is
+\[x_1=x_0-\frac{F(x_0)}{f'(x_0)}.\] The starts $1,2,3,4$ give about $4.760,2.461,2.462,2.634$ respectively. For $x_0\ge4$, this update increases with $x_0$ since its derivative is $F f''/(f')^2>0$. Hence $x_0=4$.
+\item[(d)(i)] Equality, after dividing by $x>0$, is $(1-n)\log_{10}(x/2)=n\log_{10}n$, so $x=2n^{n/(1-n)}$, uniquely.
+\item[(d)(ii)] Subtraction gives $h(x)=-x\log_{10}n$, a line of gradient $-\log_{10}n$.
+\end{enumerate}
+}
+
+\Worked{methods-2:B4}{Continuous distributions and a confidence interval}{
+\begin{enumerate}
+\item[(a)(i)] $\int_9^{9.5}\tfrac34[1-(x-10)^2]\,dx=5/32$.
+\item[(a)(ii)] With $u=x-10$, the centred distribution is symmetric and has second moment $\int_{-1}^1 u^2\tfrac34(1-u^2)\,du=1/5$. Hence $E(H^2)=100+1/5=100.2$.
+\item[(a)(iii)] The mass below $9.25$ is $11/256$. The required ratio is $(5/32-11/256)/(5/32)=29/40$.
+\item[(a)(iv)] For $X=10\hat P$, use $\operatorname{Bin}(10,27/32)$. Evaluating the masses for $X=0,\ldots,10$ gives the match at $7$, where the probability is about $0.13936$. Thus $k=0.7$.
+\item[(b)(i)] $z=(3-4)/0.5=-2$, so the upper-tail probability is $0.977$ to three decimals.
+\item[(b)(ii)] The lower tenth percentile is $z\approx-1.28155$. Set $-1/s=-1.28155$ to obtain $s=0.780$ cm.
+\item[(c)(i)] Variance gives $E(R^2)=s^2+m^2$.
+\item[(c)(ii)] From $600<10\pi R^2<700$, the positive radius band is $\sqrt{60/\pi}<R<\sqrt{70/\pi}$. The corresponding negative radius band has negligible normal mass at the requested precision. Standardising and subtracting CDF values gives $0.509$.
+\item[(d)(i)] With $\hat p=0.075$, use $\hat p\pm1.6448536\sqrt{\hat p(1-\hat p)/2000}$ to get $(0.065,0.085)$ to three decimals.
+\item[(d)(ii)] For $179$ cans the upper limit is about $0.09999938$, strictly below $0.1$. For $180$ it is $0.10052578$. The upper limit increases for counts up to $200$, and higher counts already have $\hat p>0.1$. The maximum is $179$.
+\end{enumerate}
+}
+
+\Worked{methods-2:B5}{Inverses, composition and intersections}{
+\begin{enumerate}
+\item[(a)(i)] At $k=1$, the sum at $1/3$ is $1-9+\sqrt{3/2}=-8+\sqrt{3/2}$.
+\item[(a)(ii)] Start at the closed point $(1/3,-8+\sqrt{3/2})$. The sum $1-x^{-2}+(1-x)^{-1/2}$ increases on the interval and tends to $+\infty$ as $x\to1$ from the left. Draw it approaching the given asymptote, crossing the axis near $x=0.62$.
+\item[(b)] Setting $f(x)=0$ gives $x-1+k=1$ by the domain, hence $(2-k,0)$.
+\item[(c)] The ranges are $(-\infty,1)$ for $f$ and $(1-k,\infty)$ for $g$.
+\item[(d)(i)] Solving $y=1-(x-1+k)^{-2}$ gives $x=1-k+1/\sqrt{1-y}$ because $x-1+k>0$. Thus $g=f^{-1}$.
+\item[(d)(ii)] $g\circ f(x)=x$ on $(1-k,\infty)$.
+\item[(d)(iii)] $f\circ g$ is the identity on $(-\infty,1)$, which is its range.
+\item[(e)] At $k=2$ the equation $x=f(x)$ factors as $x(x^2+x-1)=0$ after clearing denominators. The intersections in the common domain are at $0$ and $r=(\sqrt5-1)/2$. Between them $f>g$, so integrate $f-g$. An antiderivative is $2x+(x+1)^{-1}+2\sqrt{1-x}$. Its change from $0$ to $r$ is about $0.09017$.
+\item[(f)] If an increasing function and its inverse met off the diagonal, they would exchange two unequal inputs, contradicting strict increase. On the diagonal the equation becomes $k=u+u^{-2}$ for $u>0$. This decreases and then increases, with unique minimum $3/2^{2/3}$ at $u=2^{1/3}$. Therefore there are two intersections precisely for $k>3/2^{2/3}$.
+\item[(g)] Scale heights by $1/\sqrt2$, then translate vertically by $k-(1-k)/\sqrt2$. This is a signed displacement in the positive y-direction.
+\end{enumerate}
+}
