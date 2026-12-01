@@ -1,0 +1,31 @@
+The basketball stadium where the games are played has four courts: A, B, C and D.
+
+Each season, teams are grouped into divisions: first, second, third and fourth.
+
+The table below shows the court allocation for each division for game one of the season.
+
+\begin{tabular}{lc}
+\textbf{Division}&\textbf{Court}\\first&A\\second&B\\third&C\\fourth&D
+\end{tabular}
+
+The court allocation for game one is also shown in matrix \(K\) below.
+\[
+K=\begin{bmatrix}A\\B\\C\\D\end{bmatrix}
+\]
+
+Let \(P\) be a permutation matrix.
+
+From game two onwards, the matrix product \(P^nK\) gives the court allocation \(n\) games after game one.
+
+For example, the court allocation for game three is determined from \(P^2K\).
+
+Teams in the first division are always allocated to court A.
+
+Teams in all other divisions are allocated only to courts B, C and D on a three-game rotation. The teams in each of these three divisions move one court each game (B to C, C to D and D to B) and this rotation repeats from the fourth game onwards.
+
+\begin{enumerate}
+\item[a.] Which element in matrix \(P\) should have a \textquoteleft{}1\textquoteright{} to show that the teams in the first division always play on court A? Write your answer in the form \(p_{ij}\).
+\hfill\textbf{1 mark}
+\item[b.] Over a 20-game season, how many times will the teams in the second division play on court B?
+\hfill\textbf{1 mark}
+\end{enumerate}

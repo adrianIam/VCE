@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practise past VCE questions with original interactive guides, hints and worked solutions.">
+<title>Representing court allocations in a matrix · 2026 Q14 · VCE Exam Guides</title>
+<link rel="icon" type="image/svg+xml" href="../../../../../assets/vce-logo.svg">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script src="../../../../../assets/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../../../"><img class="brand-mark" src="../../../../../assets/vce-logo.svg" width="40" height="40" alt=""><span>VCE Exam Guides</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="../../../../../" aria-current="page">Catalogue</a>
+      <a href="../../../../../how-to-study/">How to study</a>
+      <a href="../../../../../sources/">Sources</a>
+    </nav>
+    <span class="archive-year">2026 archive</span>
+  </div>
+</header>
+<main id="main"><div class="wrap inner-page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../../">Catalogue</a></li><li><a href="../../../">General Mathematics</a></li><li><a href="../../">2026</a></li><li><a href="../">Exam 2</a></li><li aria-current="page">Q14</li></ol></nav>
+<header class="page-intro guide-intro">
+<p class="eyebrow">Exam 2 · Q14 · 2 marks</p>
+<h1>Representing court allocations in a matrix</h1></header>
+<section class="guide-card guide-question" id="question"><h2>Question</h2>
+<div class="question-content"><p>The basketball stadium where the games are played has four courts: A,
+B, C and D.</p>
+<p>Each season, teams are grouped into divisions: first, second, third
+and fourth.</p>
+<p>The table below shows the court allocation for each division for game
+one of the season.</p>
+<div class="table-scroll" role="region" aria-label="Question table" tabindex="0"><table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Division</strong></td>
+<td style="text-align: center;"><strong>Court</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">first</td>
+<td style="text-align: center;">A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">second</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">third</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fourth</td>
+<td style="text-align: center;">D</td>
+</tr>
+</tbody>
+</table></div>
+<p>The court allocation for game one is also shown in matrix
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></span>
+below.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>A</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>B</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>C</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>D</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">K=\begin{bmatrix}A\\B\\C\\D\end{bmatrix}</annotation></semantics></math></p>
+<p>Let
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>
+be a permutation matrix.</p>
+<p>From game two onwards, the matrix product
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mi>n</mi></msup><mi>K</mi></mrow><annotation encoding="application/x-tex">P^nK</annotation></semantics></math></span>
+gives the court allocation
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span>
+games after game one.</p>
+<p>For example, the court allocation for game three is determined from
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mn>2</mn></msup><mi>K</mi></mrow><annotation encoding="application/x-tex">P^2K</annotation></semantics></math></span>.</p>
+<p>Teams in the first division are always allocated to court A.</p>
+<p>Teams in all other divisions are allocated only to courts B, C and D
+on a three-game rotation. The teams in each of these three divisions
+move one court each game (B to C, C to D and D to B) and this rotation
+repeats from the fourth game onwards.</p>
+<ol>
+<li><p><strong>a.</strong> Which element in matrix
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></span>
+should have a ‘1’ to show that the teams in the first division always
+play on court A? Write your answer in the form
+<span class="inline-math"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">p_{ij}</annotation></semantics></math></span>.
+<strong>1 mark</strong></p></li>
+<li><p><strong>b.</strong> Over a 20-game season, how many times will
+the teams in the second division play on court B? <strong>1
+mark</strong></p></li>
+</ol></div><p class="muted question-credit">© Victorian Curriculum and Assessment Authority. <a href="https://www.vic.gov.au/sites/default/files/2026-11/2026-General-Maths-2.pdf#page=19" target="_blank" rel="noopener">Open the official question PDF (p. 19)</a></p></section>
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div></main>
+<footer class="site-foot">
+  <div class="wrap footer-inner">
+    <span>VCE Exam Guides <span class="footer-sep">·</span> Independent study companion</span>
+    <a href="../../../../../sources/">Sources and attribution</a>
+    <a href="https://github.com/adrianIam/VCE">Project repository</a>
+  </div>
+</footer>
+</body>
+</html>

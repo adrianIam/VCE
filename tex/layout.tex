@@ -8,6 +8,8 @@
 \usepackage{xcolor}
 \usepackage{pdfpages}
 \usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xurl}
 \usepackage{hyperref}
 
 \definecolor{ink}{HTML}{13233B}
@@ -32,6 +34,7 @@
 \renewcommand{\headrulewidth}{0pt}
 
 \newcommand{\BankCover}[4]{%
+  \ifdefined\BankTranscriptions\input{\BankTranscriptions}\fi
   \pdfbookmark[0]{Paper index}{contents}
   {\sffamily\bfseries\large\color{accent} VCE MATHEMATICS\par}
   \vspace{5mm}
@@ -48,6 +51,10 @@
   \else
     Select a page number in the index to open the official PDF. Some PDF viewers
     open at the cover. Use the listed page number to find the question.
+    \ifdefined\BankTranscriptions
+      Linked question references jump to their LaTeX transcriptions.
+      This edition includes \BankTranscriptionCount{} transcribed questions.
+    \fi
   \fi
   \par
   A dagger (\textdagger) marks a shared stimulus on an earlier page. Open the hint separately from the worked solution when practising.
@@ -121,7 +128,8 @@
 }
 \newcommand{\BankQuestion}[8]{%
   \csxdef{label@\PaperId:#1}{\PaperTitle\space/\space\PaperExam\space/\space#1}%
-  \hypertarget{index.\PaperId:#1}{\bfseries #1} &
+  \hypertarget{index.\PaperId:#1}{\bfseries
+    \ifcsdef{transcribed@\PaperId:#1}{\hyperlink{transcription.\PaperId:#1}{#1}}{#1}} &
   #2 & \PaperPageLink{#5}{#3}{#4} & #6 &
   #7\ifstrempty{#8}{}{\textsuperscript{#8}} &
   \ifcsdef{guide@\PaperId:#1}{%
@@ -145,6 +153,34 @@
 }
 
 \newcommand{\HintEntries}{}
+\newcommand{\TranscriptionEntries}{}
+\newcommand{\DeclareTranscription}[8]{%
+  \csgdef{transcribed@#1}{1}%
+  \gappto\TranscriptionEntries{\PrintTranscription{#1}{#2}{#3}{#4}{#5}{#6}{#7}{#8}}%
+}
+\newcommand{\PrintTranscription}[8]{%
+  \Needspace{8\baselineskip}%
+  \subsection*{\hypertarget{transcription.#1}{\csuse{label@#1}}}%
+  \textbf{#2~\ifnum#2=1 mark\else marks\fi}\par
+  \begingroup
+  \graphicspath{{#4/figures/}}%
+  \ifstrempty{#8}{}{\input{#8}\par}%
+  \input{#3}%
+  \endgroup
+  \par{\small
+    \hyperlink{index.#1}{Question index}\quad
+    \href{#5\#page=#6}{Official VCAA paper (PDF \PageRange{#6}{#7})}\par}
+}
+\newcommand{\PrintTranscriptions}{%
+  \ifdefempty{\TranscriptionEntries}{}{%
+    \clearpage
+    \pdfbookmark[0]{Transcribed questions}{transcriptions}
+    \section*{Transcribed questions}
+    \textcopyright\ Victorian Curriculum and Assessment Authority.
+    Page numbers within question text refer to the official paper.\par
+    \TranscriptionEntries
+  }%
+}
 \newcommand{\WorkedEntries}{}
 \newcommand{\OfficialEntries}{}
 \newcommand{\Hint}[2]{\gappto\HintEntries{\PrintHint{#1}{#2}}}

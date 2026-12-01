@@ -1,0 +1,37 @@
+name: VCE guide
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Pandoc
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 3 \
+            --output pandoc.deb \
+            https://github.com/jgm/pandoc/releases/download/3.1.11.1/pandoc-3.1.11.1-1-amd64.deb
+          echo 'ab0ac0aa1c3f9b23243d14e43023e06cbce51a52420aba17d27bd0d9c28f73ac  pandoc.deb' | sha256sum --check
+          sudo dpkg --install pandoc.deb
+      - name: Build guide
+        run: python3 tools/build_site.py
+      - name: Check the files published by GitHub Pages
+        run: |
+          test -f .nojekyll
+          diff -u dist/index.html index.html
+          diff -u dist/sources/index.html sources/index.html
+          diff -qr dist/assets assets
+          diff -qr dist/how-to-study how-to-study
+          diff -qr dist/subjects subjects

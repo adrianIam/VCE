@@ -4,7 +4,6 @@
 import argparse
 import html
 import json
-import math
 from pathlib import Path
 import posixpath
 import re
@@ -12,7 +11,7 @@ import shutil
 import subprocess
 from urllib.parse import urlsplit
 
-from bank import ORIGIN, ROOT, read_papers, require, validate_editorial
+from bank import ORIGIN, ROOT, read_papers, read_transcriptions, require, validate_editorial
 
 SITE = ROOT / "site"
 GITHUB = "https://github.com/adrianIam/VCE"
@@ -86,19 +85,28 @@ def markup(text, kind):
     return result
 
 
-def question_prompt(year, subject, paper, ref, guide, route):
-    directory = SITE / "questions" / str(year) / subject / paper
-    path = directory / f"{ref.lower()}.md"
-    require(path.is_file(), f"Missing question prompt {path.relative_to(ROOT)}")
-    content = path.read_text(encoding="utf-8").strip()
-    require(bool(content), f"Empty question prompt {path.relative_to(ROOT)}")
-    if "questionContext" in guide:
-        name = guide["questionContext"]
-        require(SLUG.fullmatch(name), f"Invalid shared question context {name}")
-        context = (directory / f"{name}.md").read_text(encoding="utf-8").strip()
-        require(bool(context), f"Empty shared question context {name}")
-        content = f"{context}\n\n{content}"
-    return markup(content, "markdown").replace('src="assets/', f'src="{link(route, "assets")}')
+def question_html(transcription):
+    # Pandoc drops optional labels on LaTeX \item, so render them in the item body.
+    content = re.sub(r"\\item\[([^]]+)\]", r"\\item \\textbf{\1} ", transcription["content"])
+    rendered = markup(content, "latex")
+    for name, figure in transcription["figures"].items():
+        expected = f'<img src="{name}" alt="image"'
+        require(expected in rendered, f'{transcription["path"]}: unrendered figure {name}')
+        rendered = rendered.replace(expected, f'<img src="figures/{name}" alt="{esc(figure["alt"])}"')
+    rendered = re.sub(
+        r"<table\b[^>]*>.*?</table>",
+        lambda table: '<div class="table-scroll" role="region" aria-label="Question table" tabindex="0">'
+        + table[0] + "</div>",
+        rendered,
+        flags=re.DOTALL,
+    )
+    rendered = re.sub(
+        r'<math display="inline"[^>]*>.*?</math>',
+        r'<span class="inline-math">\g<0></span>',
+        rendered,
+        flags=re.DOTALL,
+    )
+    return rendered
 
 
 def load_catalogue():
@@ -109,6 +117,7 @@ def load_catalogue():
     bank_papers = read_papers()
     validate_editorial(bank_papers)
     bank = {paper["id"]: paper for paper in bank_papers}
+    transcriptions = read_transcriptions(bank_papers)
     editorial = {}
     for subject in {paper["subject"] for paper in bank_papers}:
         for kind, args in latex_macros(ROOT / subject / "guides.tex"):
@@ -157,6 +166,10 @@ def load_catalogue():
                                     open=int(row.get("open") or row["first"]))
                     require(0 < question["open"] <= question["first"] <= question["last"],
                             f"Invalid source pages for {key}")
+                if key in transcriptions:
+                    transcription = transcriptions[key]
+                    question["transcription"] = transcription
+                    question["prompt"] = question_html(transcription)
                 if key in guides:
                     seen_guides.add(key)
                     guide = guides[key]
@@ -169,8 +182,7 @@ def load_catalogue():
                         hint = markup(guide["hintMarkdown"], "markdown")
                         worked = markup(guide["workedMarkdown"], "markdown")
                     require(hint and worked, f"Empty guide text for {key}")
-                    prompt = question_prompt(year, subject["id"], paper_slug, ref, guide, question["route"])
-                    question["guide"] = {**guide, "prompt": prompt, "hint": hint, "worked": worked}
+                    question["guide"] = {**guide, "hint": hint, "worked": worked}
                 paper["questions"].append(question)
             require(paper["questions"], f"Paper {base} has no questions")
             papers.append(paper)
@@ -286,12 +298,14 @@ def shell(route, title, body, latest, page_class="", active="catalogue"):
 
 
 def guide_link(current, paper, question):
-    return link(current, question["route"]) if "guide" in question else link(current, paper["route"], question["ref"].lower())
+    if "guide" in question or "prompt" in question:
+        return link(current, question["route"])
+    return link(current, paper["route"], question["ref"].lower())
 
 
 def search_payload(papers):
     return [{"subject": p["subject"]["name"], "year": p["year"], "paper": p["label"],
-             "ref": q["ref"], "topic": q["topic"], "guide": "guide" in q,
+             "ref": q["ref"], "topic": q["topic"], "guide": "guide" in q, "transcribed": "prompt" in q,
              "url": guide_link("", p, q)}
             for p in papers for q in p["questions"]]
 
@@ -429,6 +443,7 @@ def paper_crumbs(paper):
 
 def paper_page(paper, latest):
     route = paper["route"]
+    transcribed = sum("prompt" in question for question in paper["questions"])
     sections = {}
     for question in paper["questions"]:
         sections.setdefault(question["section"], []).append(question)
@@ -438,8 +453,14 @@ def paper_page(paper, latest):
         for q in questions:
             code = q["ref"].lower()
             guide = "guide" in q
-            topic = f'<a href="{link(route, q["route"])}">{esc(q["topic"])}</a>' if guide else esc(q["topic"])
-            badge = f'<a class="pill available" href="{link(route, q["route"])}">Open guide</a>' if guide else '<span class="muted">Paper only</span>'
+            question_link = link(route, q["route"])
+            topic = f'<a href="{question_link}">{esc(q["topic"])}</a>' if guide or "prompt" in q else esc(q["topic"])
+            if guide:
+                badge = f'<a class="pill available" href="{question_link}">Open guide</a>'
+            elif "prompt" in q:
+                badge = f'<a class="pill" href="{question_link}">Read question</a>'
+            else:
+                badge = '<span class="muted">Paper only</span>'
             note = f'<div class="source-note">{esc(q["note"])}</div>' if q.get("note") else ""
             rows.append(f'''<tr id="{code}" data-question data-guide="{str(guide).lower()}" data-query="{esc(q["ref"] + " " + q["topic"])}">
 <th scope="row">{esc(q["ref"])}</th><td>{topic}{note}</td><td>{q["marks"]}</td>
@@ -447,7 +468,7 @@ def paper_page(paper, latest):
 <td>{badge}</td></tr>''')
         tables.append(f'''<section class="paper-section" data-question-section aria-labelledby="section-{i}">
 <h2 id="section-{i}">{esc(heading)}</h2><div class="table-scroll" tabindex="0" aria-label="{esc(heading)} table">
-<table><thead><tr><th>Ref.</th><th>Question topic</th><th>Marks</th><th>Official PDF</th><th>Guide</th></tr></thead>
+<table><thead><tr><th>Ref.</th><th>Question topic</th><th>Marks</th><th>Official PDF</th><th>Study</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>''')
     metadata = " · ".join(filter(None, [paper.get("date"),
                                        f'{paper["minutes"]} min writing' if paper.get("minutes") else "",
@@ -463,6 +484,7 @@ def paper_page(paper, latest):
 <label><span class="sr-only">Filter this paper</span><input id="paper-filter" type="search" placeholder="Filter by topic or question…"></label>
 <label class="check-filter"><input type="checkbox" id="paper-guides"> Guides only</label>
 <span class="muted" id="paper-count" role="status">{wording(len(paper["questions"]), "question")} · {wording(count_guides([paper]), "guide")}</span>
+{f'<span class="muted">{wording(transcribed, "transcription")}</span>' if transcribed else ''}
 </div>
 {"".join(tables)}
 <p id="paper-empty" hidden>No questions match those filters.</p>
@@ -496,34 +518,42 @@ def activity_markup(activity):
 <div class="details-content"><p>{esc(activity["prompt"])}</p>{controls}</div></details>'''
 
 
-def series_markup(series):
-    observations = series["observations"]
-    largest = max(value for _, value in observations)
-    step = max(1, math.ceil(largest / 6))
-    ceiling = max(1, math.ceil(largest / step)) * step
-    ticks = "".join(f"<span>{tick}</span>" for tick in range(ceiling, -1, -step))
-    bars = "".join(
-        f'<li><div class="series-track"><span style="height:{100 * value / ceiling:.3f}%"></span>'
-        f'</div><span>{year}</span></li>'
-        for year, value in observations
-    )
+def series_table(series):
     rows = "".join(f'<tr><th scope="row">{year}</th><td>{value:.2f}</td></tr>'
-                   for year, value in observations)
+                   for year, value in series["observations"])
     title = esc(series["title"])
     unit = esc(series["unit"])
-    return f'''<figure class="series-figure">
-<figcaption><h3>{title}</h3><p>{unit.capitalize()}</p></figcaption>
-<div class="series-scroll" tabindex="0" role="region" aria-label="Attendance graph. The values are listed in the table below.">
-<div class="series-chart" aria-hidden="true" style="--series-step:{100 * step / ceiling:.4f}%">
-<div class="series-ticks">{ticks}</div>
-<ol class="series-bars">{bars}</ol>
-</div></div>
+    return f'''<details class="series-data"><summary>Show estimated attendance values</summary>
 <p class="muted series-source">{esc(series["sourceNote"])} {esc(series["methodNote"])}</p>
-<details><summary>Show attendance values</summary>
 <div class="table-scroll"><table><caption class="sr-only">{title}</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">{unit.capitalize()}</th></tr></thead>
-<tbody>{rows}</tbody></table></div></details>
-</figure>'''
+<tbody>{rows}</tbody></table></div></details>'''
+
+
+def question_card(paper, question):
+    official = f'<a href="{esc(source(paper, question))}" target="_blank" rel="noopener">Open the official question PDF ({source_pages(question) or question["ref"]})</a>'
+    if "prompt" in question:
+        text = f'<div class="question-content">{question["prompt"]}</div>'
+        credit = f'© Victorian Curriculum and Assessment Authority. {official}'
+    else:
+        text = f'<p>{official}</p>'
+        credit = "The LaTeX transcription for this question is pending."
+    note = f'<p class="muted source-note">{esc(question["note"])}</p>' if question.get("note") else ""
+    supplement = series_table(question["supplement"]) if "supplement" in question else ""
+    return f'''<section class="guide-card guide-question" id="question"><h2>Question</h2>
+{text}{note}{supplement}<p class="muted question-credit">{credit}</p></section>'''
+
+
+def question_page(paper, question, latest):
+    route, ref = question["route"], question["ref"]
+    body = f'''<div class="wrap inner-page">
+{crumbs(route, [*paper_crumbs(paper), (paper["label"], paper["route"]), (ref, None)])}
+<header class="page-intro guide-intro">
+<p class="eyebrow">{esc(paper["label"])} · {esc(ref)} · {wording(question["marks"], "mark")}</p>
+<h1>{esc(question["topic"])}</h1></header>
+{question_card(paper, question)}
+<p class="muted official-status">Official answer pending · Official marking scheme pending</p></div>'''
+    return shell(route, f'{question["topic"]} · {paper["year"]} {ref}', body, latest)
 
 
 def guide_page(paper, question, latest):
@@ -536,7 +566,6 @@ def guide_page(paper, question, latest):
     else:
         inputs = f'''<label for="checkpoint">{esc(check["prompt"])}</label>
 <input id="checkpoint" name="checkpoint" type="text" inputmode="text" autocomplete="off" placeholder="Enter a number">'''
-    supplement = series_markup(question["supplement"]) if "supplement" in question else ""
     config = {"key": route, "check": check, "activity": guide["activity"]}
     official = []
     for field, label in (("officialAnswer", "Official answer"), ("markingScheme", "Official marking scheme")):
@@ -552,9 +581,7 @@ def guide_page(paper, question, latest):
 <h1>{esc(question["topic"])}</h1><p>{esc(guide["focus"])}</p>
 </header>
 <div class="guide-layout">
-<section class="guide-card guide-question" id="question"><h2>Question</h2>
-<div class="question-content">{guide["prompt"]}</div>
-{supplement}<p class="muted question-credit">Adapted from the VCAA exam question.</p></section>
+{question_card(paper, question)}
 <aside class="guide-sidebar" aria-label="Study controls">
 <div class="guide-sidebar-inner">
 <div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
@@ -649,8 +676,17 @@ def build(output):
         for question in paper["questions"]:
             if "guide" in question:
                 write_page(output, question["route"], guide_page(paper, question, latest))
+            elif "prompt" in question:
+                write_page(output, question["route"], question_page(paper, question, latest))
+            if "transcription" in question and question["transcription"]["figures"]:
+                transcription = question["transcription"]
+                assets = output / question["route"] / "figures"
+                assets.mkdir(parents=True, exist_ok=True)
+                for name in transcription["figures"]:
+                    shutil.copy2(transcription["path"].parent / "figures" / name, assets / name)
+    transcribed = sum("prompt" in question for paper in papers for question in paper["questions"])
     print(f"Built {len(papers)} papers, {count_questions(papers)} questions, "
-          f"and {count_guides(papers)} guides in {output}")
+          f"{transcribed} transcriptions and {count_guides(papers)} guides in {output}")
 
 
 if __name__ == "__main__":

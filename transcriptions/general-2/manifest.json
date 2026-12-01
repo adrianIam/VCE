@@ -1,0 +1,172 @@
+{
+  "source_sha256": "b142f415ed437f88ec7c945e14653b9268965d7430ce139e70ae0dec795e8275",
+  "questions": {
+    "Q1": {
+      "sha256": "9e1758b420a39fbe8b558fd48a30b01a4255654f2d1713699b804d90433edd76"
+    },
+    "Q2": {
+      "sha256": "ab7dc4adc1fef4fccb8c004a839124efc54eef934d6be31f40ef3c223f66929f",
+      "figures": {
+        "q2-histogram.png": {
+          "sha256": "95eeff611805e44505e39e3f327469c62010217264faa06af25c87939bdc869d",
+          "page": 5,
+          "clip": [
+            100.0,
+            151.0,
+            543.0,
+            419.0
+          ],
+          "alt": "Histogram of happiness index scores, with only three non-zero bars drawn: 1 to 2, 3 to 4, and 6 to 7."
+        }
+      }
+    },
+    "Q3": {
+      "sha256": "f30e89bc5279ec78cedd36cc2e38accabd4e875076215323855fd96e182cb1dd"
+    },
+    "Q4": {
+      "sha256": "3a7a4c4d7e0f1ad9cb60b276cd5d0a214105d99769ef88e911e80b442b52a606"
+    },
+    "Q5": {
+      "sha256": "c2e70aaea270b957bb48a443dfe1fae1ac155abbf5b1f11388df9b33d8f7920a",
+      "figures": {
+        "q5-income.png": {
+          "sha256": "418ced66cbf7948df70a516033dc4b4ff25b3eaa58cbb306d035ea10d6e0671a",
+          "page": 8,
+          "clip": [
+            94.0,
+            113.0,
+            475.0,
+            325.0
+          ],
+          "alt": "Scatterplot of happiness index against income in dollars, for 40 countries. Income ranges from 0 to 250 000 on the axis, and happiness index from 0.00 to 9.00."
+        }
+      }
+    },
+    "Q6": {
+      "sha256": "2f5ecfab6726a60565e6f0c491ba83332446840e146f934ca0aacbb6b78eea84",
+      "figures": {
+        "q6-time-series.png": {
+          "sha256": "29b6485c02a54ec1da4140ff4e8ab79c29bbce4ef7afd810ab437fa52e1e7853",
+          "page": 11,
+          "clip": [
+            149.0,
+            112.0,
+            531.0,
+            318.0
+          ],
+          "alt": "Time series of the happiness index plotted monthly, with axes from 0 to 50 months and index values from 0 to 10."
+        }
+      }
+    },
+    "Q7": {
+      "sha256": "673c9b1d94ddbab86063618d5fd8feb9a00bc77468678069c4edc30755e97c71"
+    },
+    "Q8": {
+      "sha256": "323eac627f3a23546c0d0701ad670c8dab7832dc29a4a35e87bd2d7ff79f970e"
+    },
+    "Q9": {
+      "sha256": "7b61c6cd797fc6a308ce63c979a3ce7dced365f7063728d66db38800baf638ca"
+    },
+    "Q10": {
+      "sha256": "fd44f497b8b8866a96da0153bfd6422aa0c872a808d3c36f57ae71a48aff4535",
+      "figures": {
+        "q10-annuity.png": {
+          "sha256": "8d050ad61fec416e01a867aa8fc700e12640f53c753cfde4dd763138d7d9993b",
+          "page": 14,
+          "clip": [
+            136.0,
+            171.0,
+            437.0,
+            335.0
+          ],
+          "alt": "Graph of annuity values at months 0 to 4, respectively $250 000.00, $249 050.00, $248 096.20, $247 138.58 and $246 177.14."
+        }
+      }
+    },
+    "Q11": {
+      "sha256": "a8ae50d4dc83da32d2276de30b34394d5bc02d972549c1cba74acff491ab4006"
+    },
+    "Q12": {
+      "sha256": "1e7d218b5a44de37a93fa58ac9a8efbabc021ab51ae637f261d0a002a4104634"
+    },
+    "Q13": {
+      "sha256": "a6e61829c52850a9c638002aac54e5204bc587dd2d17992ea416ef6005e4803b"
+    },
+    "Q14": {
+      "sha256": "679f64b75ac7397d5abe8f4654cf6a9e14bf0e8bd6fd7730633edf8566b741a0"
+    },
+    "Q15": {
+      "sha256": "b1c822b8e8bc4f350ee7335ed7509bce8092c206e6f5b2effdc8d91ac1cd2f7b"
+    },
+    "Q16": {
+      "sha256": "42ea4c3e4969a7d799dd9c1629bacb80eba5370bbaf71ea0cfddb131a200d07c",
+      "figures": {
+        "q16-electorates.png": {
+          "sha256": "c747df5e06af9df94a615401765d12ba7e2e3f84fd7a5bb5b5a29594cb775a0c",
+          "page": 22,
+          "clip": [
+            108.0,
+            147.0,
+            404.0,
+            459.0
+          ],
+          "alt": "Tasmania map partitioned into electorates A through E. The number of shared land borders for each pair is given in the matrix below."
+        },
+        "q16-graph.png": {
+          "sha256": "f4493a31a7205fadfc378349ef2aa50c49e02591854abbf8e47beb7365e2f355",
+          "page": 23,
+          "clip": [
+            250.0,
+            484.0,
+            363.0,
+            599.0
+          ],
+          "alt": "Incomplete electorate graph with vertices D, A, E and C. D is connected to A and E, C is connected to A and E, and D and C have two edges between them."
+        }
+      }
+    },
+    "Q17": {
+      "sha256": "6489f83135011b265691d97986ccd06e4395557ddd6662aa91a7c5850ef9b3c9",
+      "figures": {
+        "q17-votes.png": {
+          "sha256": "cbade555d7d91aa2c9fe9e6a60fb787b7aedaddaf25ab0ada4c53d95ed968fd4",
+          "page": 24,
+          "clip": [
+            47.0,
+            154.0,
+            470.0,
+            505.0
+          ],
+          "alt": "Weighted graph of eleven Tasmanian locations, including Hobart, Stanley and Ross. Edges are labelled with distances in kilometres."
+        }
+      }
+    },
+    "Q18": {
+      "sha256": "b8a331750f5714af860cfd157c06238f4d6682dff91e91c9c3711030f752f74a",
+      "figures": {
+        "q18-project.png": {
+          "sha256": "3e7568bca151d26f7236775ca06f1d57ea195f41ebe17a7d058f0cb10dfcb673",
+          "page": 26,
+          "clip": [
+            85.0,
+            154.0,
+            495.0,
+            304.0
+          ],
+          "alt": "Directed activity network from start to finish. Edges A through L are each labelled with their duration in days."
+        },
+        "q18-dummy.png": {
+          "sha256": "9fda39777faeb448b464eb52c1cef52d9e20ecffc5e57efde5823069a91b8183",
+          "page": 27,
+          "clip": [
+            108.0,
+            552.0,
+            521.0,
+            699.0
+          ],
+          "alt": "The same directed network, with edges A through L and no dummy activity added."
+        }
+      }
+    }
+  }
+}

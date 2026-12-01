@@ -1,0 +1,24 @@
+Consider the following algorithm, which estimates the volume of a solid of revolution obtained by rotating the graph of \(y=f(x)\) about the \(y\)-axis.
+\[
+\begin{array}{l}
+\text{define}\ f(x)\\
+\qquad\text{return}\ x^2+1\\
+\mathit{sum}\gets0\\
+\mathit{left}\gets2\\
+\text{while}\ \mathit{left}<3\\
+\qquad V\gets\pi\times\left(\dfrac{\mathit{left}+(\mathit{left}+0.5)}2\right)^2
+\times\bigl(f(\mathit{left}+0.5)-f(\mathit{left})\bigr)\\
+\qquad\mathit{sum}\gets\mathit{sum}+V\\
+\qquad\mathit{left}\gets\mathit{left}+0.5\\
+\text{end while}\\
+\text{print}\ \mathit{sum}
+\end{array}
+\]
+The algorithm above will print a value closest to
+
+\begin{enumerate}
+\item[A.] 101.1
+\item[B.] 101.5
+\item[C.] 102.1
+\item[D.] 107.8
+\end{enumerate}

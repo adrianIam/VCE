@@ -1,0 +1,51 @@
+{
+  "source_sha256": "f136167cff2b6071d4e7eca9e7f92c80f3f5820501d5bb1856c759dfa8627879",
+  "questions": {
+    "Q1": {
+      "sha256": "3b3528e1c03a15316605bd66aa17d90f6359dd3fa6419c2ed2341166b4a3ff15",
+      "figures": {
+        "q1-cubic.png": {
+          "sha256": "24ee7eab2a854b75c2708feb3d683ec03f261860367deb3ba640c2ffa04d39fd",
+          "page": 2,
+          "clip": [
+            101,
+            270,
+            472,
+            562
+          ],
+          "alt": "Graph of y = f(x) on a coordinate grid. The cubic crosses the x-axis at −2, turns at (−1, 1), passes through (0, 0.5) and touches the x-axis at x = 1 before rising."
+        }
+      }
+    },
+    "Q2": {
+      "sha256": "80f00bc75a253ff5a4e1e50772b1cc81464c21566d22e93c019decb1d329f276"
+    },
+    "Q3": {
+      "sha256": "091e5cd4242874103985337f290b6154c8f91fd91cd75673d3a36a4074a1169f"
+    },
+    "Q4": {
+      "sha256": "8bb0ded0459ff903cd44eaf631e39f1a9e8abbd228548416de7321b8ce239722"
+    },
+    "Q5": {
+      "sha256": "e41856e6ed71b393a54727d906e9869b5b8ae776c4c792ba8d0c88bb3c1a756d"
+    },
+    "Q6": {
+      "sha256": "6fd49fc2b0c55bf9beaa8c9cc3920000ec9c56079e1ff405096974494a3dc48d"
+    },
+    "Q7": {
+      "sha256": "5871a6623ec222bcb5c48839ae349afb6bcd448b43aaf05102dd23f57a2a868c"
+    },
+    "Q8": {
+      "sha256": "3913ac7c177047f9c82c6f0222a0794ac507a8c742b24f1e5657581ee914360b"
+    },
+    "Q9": {
+      "sha256": "6767e9cfb76b401ae2d87d05ea93a1eeeb1185cb748578c88383a3eeef3cde8c"
+    },
+    "Q10": {
+      "sha256": "0402bc50153bbc3893fcc9cba3da61aa70a1c29aeef7d08ac551dd5f2167ec35"
+    },
+    "Q11": {
+      "sha256": "5a8d1b3aa31215e54530e2d490c7bb633d7c49bff7f3f69f2670c17fc9de37f2"
+    }
+  }
+}
