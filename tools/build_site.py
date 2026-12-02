@@ -12,10 +12,12 @@ import subprocess
 from urllib.parse import urlsplit
 
 from bank import ORIGIN, ROOT, read_papers, read_transcriptions, require, validate_editorial
+from paper_text import plain_text
 
 SITE = ROOT / "site"
 KATEX = ROOT / "node_modules" / "katex"
 GITHUB = "https://github.com/adrianIam/VCE"
+PUBLISHED_SITE = "https://adrianiam.github.io/VCE/"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REF = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
 SECTIONS = {"A": "Section A · Multiple choice", "B": "Section B · Written response",
@@ -74,16 +76,21 @@ def run_markup(command, text, source):
     return result.stdout.strip()
 
 
+def markup_document(text, kind, source):
+    if kind == "latex":
+        # Pandoc drops optional LaTeX list labels. Keep them in the item body.
+        text = re.sub(r"\\item\[([^]]+)\]", r"\\item \\textbf{\1} ", text)
+    reader = "latex+raw_tex" if kind == "latex" else kind
+    return run_markup(["pandoc", "--from", reader, "--to", "json", "--fail-if-warnings"], text, source)
+
+
 def markup(text, kind, source):
     if kind == "latex":
         # The PDF diagram has a live counterpart in the specialist study page.
         text = re.sub(r"\\begin\{center\}\s*\\setlength\{\\unitlength\}.*?"
                       r"\\end\{center\}", "", text, flags=re.DOTALL)
         text = text.replace(r"\BankCheck", r"\par\textbf{Check.} ")
-        # Preserve printed part labels, which the LaTeX enumerate uses as explicit labels.
-        text = re.sub(r"\\item(?:\[([^]]+)\])", r"\\item \\textbf{\1} ", text)
-    reader = "latex+raw_tex" if kind == "latex" else kind
-    document = run_markup(["pandoc", "--from", reader, "--to", "json", "--fail-if-warnings"], text, source)
+    document = markup_document(text, kind, source)
     rendered = run_markup(["node", str(ROOT / "tools" / "render_math.mjs")], document, source)
     result = run_markup(["pandoc", "--from", "json", "--to", "html5", "--wrap=none", "--fail-if-warnings"],
                         rendered, source)
@@ -94,9 +101,7 @@ def markup(text, kind, source):
 
 
 def question_html(transcription):
-    # Pandoc drops optional labels on LaTeX \item, so render them in the item body.
-    content = re.sub(r"\\item\[([^]]+)\]", r"\\item \\textbf{\1} ", transcription["content"])
-    rendered = markup(content, "latex", transcription["path"])
+    rendered = markup(transcription["content"], "latex", transcription["path"])
     for name, figure in transcription["figures"].items():
         expected = f'<img src="{name}" alt="image"'
         require(expected in rendered, f'{transcription["path"]}: unrendered figure {name}')
@@ -145,7 +150,7 @@ def load_catalogue():
             require(not any(item["route"] == base for item in papers), f"Duplicate paper {base}")
             if "bank" in entry:
                 record = bank[entry["bank"]]
-                paper.update(source=ORIGIN + record["file"], minutes=record["minutes"],
+                paper.update(source=ORIGIN + record["file"], exam=record["exam"], minutes=record["minutes"],
                              equipment=record["equipment"], date=record["date"])
                 rows = record["questions"]
                 guide_prefix = entry["bank"]
@@ -445,7 +450,38 @@ def paper_crumbs(paper):
     return [(subject["name"], base), (paper["year"], f'{base}/{paper["year"]}')]
 
 
-def paper_page(paper, latest):
+def paper_clipboard_text(paper):
+    title = f'{paper["year"]} VCE {paper["subject"]["name"]} {paper["exam"]}'
+    parts = [title, f"Official paper: {source(paper)}"]
+    included_stimuli = set()
+    section = None
+    for question in paper["questions"]:
+        transcription = question["transcription"]
+
+        def figure_text(name):
+            figure = transcription["figures"][name]
+            url = f'{PUBLISHED_SITE}{question["route"]}/figures/{name}'
+            return f'[Figure: {figure["alt"]} See {url}]'
+
+        ref = question["ref"]
+        if ref[0] in {"A", "B"} and ref[0] != section:
+            section = ref[0]
+            parts.append(f"Section {section}")
+
+        stimulus = transcription["stimulus_path"]
+        if stimulus and stimulus not in included_stimuli:
+            document = markup_document(transcription["stimulus_content"], "latex", stimulus)
+            parts.append(plain_text(json.loads(document), figure_text, stimulus))
+            included_stimuli.add(stimulus)
+
+        parts.append(f'Question {ref[1:]} ({wording(question["marks"], "mark")})')
+        path = transcription["path"]
+        document = markup_document(transcription["question_content"], "latex", path)
+        parts.append(plain_text(json.loads(document), figure_text, path))
+    return "\n\n".join(parts) + "\n"
+
+
+def paper_page(paper, latest, clipboard_text=None):
     route = paper["route"]
     transcribed = sum("prompt" in question for question in paper["questions"])
     sections = {}
@@ -477,12 +513,20 @@ def paper_page(paper, latest):
     metadata = " · ".join(filter(None, [paper.get("date"),
                                        f'{paper["minutes"]} min writing' if paper.get("minutes") else "",
                                        paper.get("equipment")]))
+    buttons = f'<a class="button secondary" href="{esc(source(paper))}" target="_blank" rel="noopener">Open official paper</a>'
+    payload = ""
+    if clipboard_text:
+        buttons = f'''<div>
+<div class="paper-actions">{buttons}
+<button type="button" class="button secondary" id="copy-paper" hidden>Copy all questions</button></div>
+<div class="muted" id="copy-paper-status" role="status"></div></div>'''
+        payload = script_data(clipboard_text, "paper-clipboard-text")
     body = f'''<div class="wrap inner-page">
 {crumbs(route, [*paper_crumbs(paper), (paper["label"], None)])}
 <header class="page-intro with-action">
 <div><p class="eyebrow">{esc(paper["subject"]["name"])} · {paper["year"]}</p>
 <h1>{esc(paper["label"])}</h1><p>{esc(metadata)}</p></div>
-<a class="button secondary" href="{esc(source(paper))}" target="_blank" rel="noopener">Open official paper</a>
+{buttons}
 </header>
 <div class="paper-filter">
 <label><span class="sr-only">Filter this paper</span><input id="paper-filter" type="search" placeholder="Filter by topic or question…"></label>
@@ -492,7 +536,7 @@ def paper_page(paper, latest):
 </div>
 {"".join(tables)}
 <p id="paper-empty" hidden>No questions match those filters.</p>
-</div>'''
+</div>{payload}'''
     return shell(route, f'{paper["subject"]["name"]} {paper["year"]} {paper["label"]}', body, latest)
 
 
@@ -682,7 +726,11 @@ def build(output):
             write_page(output, f"{base}/{year}", year_page(subject, year,
                        [p for p in items if p["year"] == year], years, latest))
     for paper in papers:
-        write_page(output, paper["route"], paper_page(paper, latest))
+        clipboard_text = (paper_clipboard_text(paper)
+                          if "bank" in paper
+                          and all("transcription" in question for question in paper["questions"])
+                          else None)
+        write_page(output, paper["route"], paper_page(paper, latest, clipboard_text))
         for question in paper["questions"]:
             if "guide" in question:
                 write_page(output, question["route"], guide_page(paper, question, latest))

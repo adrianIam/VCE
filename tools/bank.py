@@ -235,13 +235,15 @@ def read_transcriptions(papers):
             record = questions[ref]
             path = directory / f"{ref}.tex"
             content, figures = read_transcription_file(path, record, key)
-            stimulus_path = None
+            question_content = content
+            stimulus_path, stimulus_content = None, ""
             if "stimulus" in record:
-                stimulus_path, intro, intro_figures = shared[record["stimulus"]]
-                content = f"{intro}\n\n{content}"
+                stimulus_path, stimulus_content, intro_figures = shared[record["stimulus"]]
+                content = f"{stimulus_content}\n\n{content}"
                 figures = intro_figures | figures
             transcriptions[key] = {"path": path, "stimulus_path": stimulus_path,
                                    "content": content, "figures": figures,
+                                   "question_content": question_content, "stimulus_content": stimulus_content,
                                    "marks": row["marks"], "source": ORIGIN + paper["file"],
                                    "open": row["open"], "last": row["last"]}
     return transcriptions

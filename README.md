@@ -57,6 +57,12 @@ the official question. Each pilot
 guide has an independent checkpoint and a related activity. Official answers
 and marking schemes have placeholders.
 
+On an exam index, **Copy all questions** copies the full paper's questions from
+the LaTeX bank. The clipboard text uses LaTeX equation delimiters, tab-separated
+table rows and links to the figures. In Word, paste an expression without its
+outer delimiters into a LaTeX equation field to typeset it. The button is
+available once the whole paper has been transcribed.
+
 ### Extend the archive
 
 - Register a subject in [site/subjects.json](site/subjects.json) using a stable
