@@ -88,6 +88,40 @@ function initGroupFilter() {
   });
 }
 
+function initPaperCopy() {
+  const button = document.getElementById("copy-paper");
+  if (!button) return;
+  const text = readJSON("paper-clipboard-text");
+  const status = document.getElementById("copy-paper-status");
+  const label = button.textContent;
+  let timer;
+  let copying = false;
+  button.hidden = false;
+
+  button.addEventListener("click", async () => {
+    if (copying) return;
+    copying = true;
+    clearTimeout(timer);
+    status.textContent = "";
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied!";
+      status.textContent = "Copied!";
+      status.classList.add("sr-only");
+      timer = setTimeout(() => {
+        button.textContent = label;
+        status.textContent = "";
+      }, 2000);
+    } catch {
+      button.textContent = label;
+      status.classList.remove("sr-only");
+      status.textContent = "Clipboard access failed. Allow clipboard access and try again.";
+    } finally {
+      copying = false;
+    }
+  });
+}
+
 function initPaperFilter() {
   const search = document.getElementById("paper-filter");
   if (!search) return;
@@ -431,6 +465,7 @@ function drawLights(canvas, time) {
 initGroupFilter();
 initSearch();
 initPaperFilter();
+initPaperCopy();
 initGuide();
 const heroGraph = document.querySelector("[data-hero-graph]");
 if (heroGraph) observeCanvas(heroGraph, () => drawTangent(heroGraph, 1, true));

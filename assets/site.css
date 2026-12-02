@@ -147,6 +147,7 @@ a.pill.available:hover { background: #d9efe4; }
 .page-intro p:not(.eyebrow) { color: var(--muted); max-width: 65ch; }
 .page-intro .subject-mark { background-color: white; }
 .page-intro.with-action { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.paper-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 .title-year { color: var(--blue-dark); }
 .year-tabs { display: flex; gap: .55rem; margin-top: .9rem; }
 .year-tabs a[aria-current] { color: white; background: var(--blue); }
