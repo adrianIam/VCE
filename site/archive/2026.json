@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "officialIndex": "https://www.vic.gov.au/vcaa-examinations-2026",
+  "officialIndex": "https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/examination-specifications-past-examinations-and-external-assessment-reports",
   "papers": [
     {"subject": "general-mathematics", "id": "exam-1", "bank": "general-1", "label": "Exam 1"},
     {"subject": "general-mathematics", "id": "exam-2", "bank": "general-2", "label": "Exam 2"},

@@ -11,7 +11,7 @@ import shutil
 import subprocess
 from urllib.parse import urlsplit
 
-from bank import ORIGIN, ROOT, read_papers, read_transcriptions, require, validate_editorial
+from bank import ROOT, read_papers, read_transcriptions, require, validate_editorial
 from paper_text import plain_text
 
 SITE = ROOT / "site"
@@ -150,7 +150,7 @@ def load_catalogue():
             require(not any(item["route"] == base for item in papers), f"Duplicate paper {base}")
             if "bank" in entry:
                 record = bank[entry["bank"]]
-                paper.update(source=ORIGIN + record["file"], exam=record["exam"], minutes=record["minutes"],
+                paper.update(source=record["source"], exam=record["exam"], minutes=record["minutes"],
                              equipment=record["equipment"], date=record["date"])
                 rows = record["questions"]
                 guide_prefix = entry["bank"]
