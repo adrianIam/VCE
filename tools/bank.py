@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate, verify and build the subject-separated 2026 VCE question bank."""
+"""Generate and verify the VCE question bank, or compile the 2026 edition."""
 
 import argparse
 import csv
@@ -102,21 +102,28 @@ def read_papers():
     return papers
 
 
+def editorial_groups(papers):
+    groups = {}
+    for paper in papers:
+        directory = (ROOT / paper["table"]).parent
+        groups.setdefault(directory, set()).update(
+            f"{paper['id']}:{row['ref']}" for row in paper["questions"])
+    return groups
+
+
 def validate_editorial(papers):
-    for subject in SUBJECTS:
-        keys = {f"{paper['id']}:{row['ref']}" for paper in papers if paper["subject"] == subject
-                for row in paper["questions"]}
-        guides = (ROOT / subject / "guides.tex").read_text(encoding="utf-8")
-        official = (ROOT / subject / "official.tex").read_text(encoding="utf-8")
+    for directory, keys in editorial_groups(papers).items():
+        guides = (directory / "guides.tex").read_text(encoding="utf-8")
+        official = (directory / "official.tex").read_text(encoding="utf-8")
         references = {}
         for kind, content in (("Hint", guides), ("Worked", guides),
                               ("OfficialAnswer", official), ("OfficialMarking", official)):
             matches = re.findall(r"^\s*\\" + kind + r"\{([^}]+)\}", content, re.MULTILINE)
             references[kind] = set(matches)
             require(len(matches) == len(references[kind]) and references[kind] <= keys,
-                    f"{subject}: duplicate or unknown {kind} key")
+                    f"{directory}: duplicate or unknown {kind} key")
         require(references["Hint"] == references["Worked"],
-                f"{subject}: every pilot guide needs a hint and a worked solution")
+                f"{directory}: every guide needs a hint and a worked solution")
 
 
 def write(path, content):
@@ -165,7 +172,8 @@ def generate(papers):
         write(ROOT / Path(paper["table"]).with_suffix(".tex"), content)
 
     for subject in ("all", *SUBJECTS):
-        active = [paper for paper in papers if subject in ("all", paper["subject"])]
+        active = [paper for paper in papers
+                  if paper["year"] == 2026 and subject in ("all", paper["subject"])]
         groups = list(dict.fromkeys(paper["subject"] for paper in active))
         questions = sum(len(paper["questions"]) for paper in active)
         marks = sum(int(row["marks"]) for paper in active for row in paper["questions"])
@@ -349,6 +357,8 @@ def main():
     papers = read_papers()
     validate_editorial(papers)
     active = [paper for paper in papers if args.subject in ("all", paper["subject"])]
+    if args.action == "build":
+        active = [paper for paper in active if paper["year"] == 2026]
     transcriptions = None
     if args.with_transcriptions:
         transcriptions = read_transcriptions(active)

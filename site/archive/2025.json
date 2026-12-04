@@ -1,0 +1,14 @@
+{
+  "year": 2025,
+  "officialIndex": "https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/mathematical-methods",
+  "papers": [
+    {
+      "subject": "mathematical-methods",
+      "id": "exam-1",
+      "bank": "methods-2025-1",
+      "label": "Exam 1",
+      "assessmentReport": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2026-01/2025-MathematicalMethods1-report.docx",
+      "assessmentGuide": "https://vcaatestenvprod.prod.acquia-sites.com/sites/default/files/2025-11/2025-MathMethods1-assessment-guide.docx"
+    }
+  ]
+}
