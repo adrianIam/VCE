@@ -11,12 +11,12 @@ from pathlib import Path
 import re
 import subprocess
 import urllib.request
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "sources"
 BUILD = ROOT / "build"
 TRANSCRIPTIONS = ROOT / "transcriptions"
-ORIGIN = "https://www.vic.gov.au/sites/default/files/2026-11/"
 SUBJECTS = {
     "general": "General Mathematics",
     "methods": "Mathematical Methods",
@@ -57,6 +57,9 @@ def read_papers():
         key = paper["id"]
         require(key not in seen, f"Duplicate paper {key}")
         seen.add(key)
+        url = urlsplit(paper["source"])
+        require(url.scheme == "https" and url.hostname and not url.fragment,
+                f"{key}: source must be an HTTPS URL without a fragment")
         with (ROOT / paper["table"]).open(encoding="utf-8", newline="") as source:
             rows = list(csv.DictReader(source, delimiter="|"))
         expected = []
@@ -127,7 +130,7 @@ def generate(papers):
         content = comment + macro("BankPaper", paper["id"], tex(paper["title"]),
                                   tex(paper["exam"]), tex(paper["date"]),
                                   tex(paper["equipment"]), paper["minutes"],
-                                  ORIGIN + paper["file"])
+                                  paper["source"])
         section = ""
         for row in paper["questions"]:
             if row["ref"][0] != section:
@@ -244,7 +247,7 @@ def read_transcriptions(papers):
             transcriptions[key] = {"path": path, "stimulus_path": stimulus_path,
                                    "content": content, "figures": figures,
                                    "question_content": question_content, "stimulus_content": stimulus_content,
-                                   "marks": row["marks"], "source": ORIGIN + paper["file"],
+                                   "marks": row["marks"], "source": paper["source"],
                                    "open": row["open"], "last": row["last"]}
     return transcriptions
 
@@ -261,7 +264,7 @@ def obtain(papers, cache=None):
         if cache:
             payload = (cache / target.name).read_bytes()
         else:
-            with urllib.request.urlopen(ORIGIN + target.name, timeout=45) as response:
+            with urllib.request.urlopen(paper["source"], timeout=45) as response:
                 payload = response.read()
         require(hashlib.sha256(payload).hexdigest() == expected,
                 f"{target.name}: downloaded file differs from the pinned edition")

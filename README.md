@@ -122,5 +122,5 @@ Edit the per-paper TSV to change catalogue entries, then run
 - © Victorian Curriculum and Assessment Authority. Questions and diagrams are
   reproduced with permission. Each question page links to the relevant
   official paper. See the
-  [Victorian Government's list of the 2026 papers](https://www.vic.gov.au/vcaa-examinations-2026)
+  [VCAA examination archive](https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/examination-specifications-past-examinations-and-external-assessment-reports)
   and the [VCAA copyright policy](https://www.vcaa.vic.edu.au/footer/copyright).

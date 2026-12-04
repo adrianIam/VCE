@@ -40,4 +40,4 @@ python3 tools/build_site.py
 
 © Victorian Curriculum and Assessment Authority. The official questions and
 diagrams are reproduced with permission. Current versions are available from
-the [Victorian Government's 2026 examinations listing](https://www.vic.gov.au/vcaa-examinations-2026#2026-mathematics-examinations).
+the [VCAA examination archive](https://www.vcaa.vic.edu.au/assessment/vce/examination-specifications-past-examinations-and-examination-reports/examination-specifications-past-examinations-and-external-assessment-reports).
