@@ -1,13 +1,14 @@
-# 2026 VCE Mathematics Question Bank
+# VCE Mathematics Question Bank
 
-A pilot transcribing all 161 numbered questions in the seven 2026 VCE mathematics
-papers. Each entry keeps the original paper, section, question number, marks,
-part labels and PDF pages. Each of the 161 questions has an independent study
-guide with hints, a checkpoint, a worked solution and a related practice item.
+The 2026 pilot transcribes all 161 numbered questions in seven VCE mathematics
+papers. The archive also includes all nine questions from 2025 Mathematical Methods
+Examination 1. Each entry keeps the original paper, section, question number, marks,
+part labels and PDF pages. Each question has an independent study guide with hints,
+a checkpoint, a worked solution and a related practice item.
 Question wording and mathematical notation follow the pinned public VCAA editions.
 See the source notes below for two figures omitted from the official Foundation paper.
 
-| Subject | LaTeX entry point | Papers | Indexed | Transcribed | Marks |
+| 2026 pilot subject | LaTeX entry point | Papers | Indexed | Transcribed | Marks |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | General Mathematics | [general/bank.tex](general/bank.tex) | 2 | 58 | 58 | 100 |
 | Mathematical Methods | [methods/bank.tex](methods/bank.tex) | 2 | 34 | 34 | 120 |
@@ -54,8 +55,8 @@ The pinned KaTeX package supplies local fonts and CSS, and each equation include
 MathML for accessibility. Unsupported LaTeX stops the build with the question
 or guide that needs review. Where transcription is pending, the guide links to
 the official question. Each pilot
-guide has an independent checkpoint and a related activity. Official answers
-and marking schemes have placeholders.
+guide has an independent checkpoint and a related activity. Guides show
+placeholders while official answers and marking schemes are pending.
 
 On an exam index, **Copy all questions** copies the full paper's questions from
 the LaTeX bank. The clipboard text uses LaTeX equation delimiters, tab-separated
@@ -69,15 +70,16 @@ available once the whole paper has been transcribed.
   URL slug and its learning-area name. Study flows and catalogue navigation are
   shared across subjects.
 - Put papers in one [site/archive/](site/archive/) JSON file per exam year. Paper
-  IDs are scoped to their subject and year. The 2026 maths papers point to their
-  existing bank records using `bank`. Other papers can supply `source` and a
+  IDs are scoped to their subject and year. LaTeX papers use `bank` to reference a
+  record from [data/papers.json](data/papers.json) that identifies the exam year,
+  pinned source and per-paper table. Other papers can supply `source` and a
   `questions` array directly, with each item's `ref`, `topic`, `marks`, optional
   `section`, and optional `first`, `last`, `open` and `note` fields. Paper
   `date`, `minutes` and `equipment` are optional.
 - Add a [site/guides/](site/guides/) JSON file keyed by year. Keys are
   `bank-id:ref` for LaTeX-bank papers, or `subject-id/paper-id:ref` for other
   subjects. Each guide contains a follow-up hint, a checkpoint and an
-  activity. The opening focus line is optional. The maths pilot loads its first
+  activity. The opening focus line is optional. Maths bank guides load their first
   hint and solution from LaTeX. Other guides can use `hintMarkdown` and
   `workedMarkdown` in their JSON.
   Add HTTPS URLs in `officialAnswer` and `markingScheme` as these become available.
@@ -100,11 +102,15 @@ records and pinned exam papers. Source verification uses Python and Poppler's
 
 ## Add a guide or official source
 
-Each subject folder owns its question tables, `guides.tex`, and `official.tex`.
+Keep the question tables, `guides.tex` and `official.tex` together in
+the subject folder for the 2026 pilot or in its year subfolder for other years.
 Stable keys combine the paper identifier and original question number, for
 example `methods-2:B1` and `general-1:Q2`. Use the same key for a `\Hint` and
-`\Worked` entry. Official answers and marking schemes have their own
-placeholders in each subject's `official.tex`.
+`\Worked` entry. Add a `\OfficialAnswer` entry when the examiner's report
+includes a sample answer. Include the report's HTTPS URL as `assessmentReport`
+in the paper's archive record and link the official marking guide as
+`assessmentGuide` when available. See the 2025 Mathematical Methods
+[sample answers](methods/2025/official.tex) for an example.
 
 Edit the per-paper TSV to change catalogue entries, then run
 `python3 tools/bank.py generate` to refresh the LaTeX tables.

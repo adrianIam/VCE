@@ -11,7 +11,7 @@ import shutil
 import subprocess
 from urllib.parse import urlsplit
 
-from bank import ROOT, read_papers, read_transcriptions, require, validate_editorial
+from bank import ROOT, editorial_groups, read_papers, read_transcriptions, require, validate_editorial
 from paper_text import plain_text
 
 SITE = ROOT / "site"
@@ -45,12 +45,12 @@ def https_url(value):
 
 
 def latex_macros(path):
-    """Read balanced groups for the two editorial macros used by the LaTeX bank."""
+    """Read balanced groups for the editorial macros rendered on the site."""
     source = path.read_text(encoding="utf-8")
-    for match in re.finditer(r"^\\(Hint|Worked)\{", source, re.MULTILINE):
+    for match in re.finditer(r"^\s*\\(Hint|Worked|OfficialAnswer)\{", source, re.MULTILINE):
         cursor = match.end() - 1
         args = []
-        for _ in range(2 if match[1] == "Hint" else 3):
+        for _ in range(3 if match[1] == "Worked" else 2):
             require(source[cursor] == "{", f"{path}: expected argument for {match[1]}")
             depth = 1
             first = cursor + 1
@@ -100,12 +100,18 @@ def markup(text, kind, source):
     return result
 
 
+def render_figures(rendered, figures, source):
+    for name, alt in figures.items():
+        expected = f'<img src="{name}" alt="image"'
+        require(expected in rendered, f"{source}: unrendered figure {name}")
+        rendered = rendered.replace(expected, f'<img src="figures/{name}" alt="{esc(alt)}"')
+    return rendered
+
+
 def question_html(transcription):
     rendered = markup(transcription["content"], "latex", transcription["path"])
-    for name, figure in transcription["figures"].items():
-        expected = f'<img src="{name}" alt="image"'
-        require(expected in rendered, f'{transcription["path"]}: unrendered figure {name}')
-        rendered = rendered.replace(expected, f'<img src="figures/{name}" alt="{esc(figure["alt"])}"')
+    rendered = render_figures(rendered, {name: figure["alt"] for name, figure in
+                              transcription["figures"].items()}, transcription["path"])
     rendered = re.sub(
         r"<table\b[^>]*>.*?</table>",
         lambda table: '<div class="table-scroll" role="region" aria-label="Question table" tabindex="0">'
@@ -126,12 +132,15 @@ def load_catalogue():
     bank = {paper["id"]: paper for paper in bank_papers}
     transcriptions = read_transcriptions(bank_papers)
     editorial = {}
-    for subject in {paper["subject"] for paper in bank_papers}:
-        for kind, args in latex_macros(ROOT / subject / "guides.tex"):
+    official_answers = {}
+    for directory in editorial_groups(bank_papers):
+        for kind, args in latex_macros(directory / "guides.tex"):
             editorial.setdefault(args[0], {})[kind] = args[1:]
+        for _, (key, answer) in latex_macros(directory / "official.tex"):
+            official_answers[key] = answer
     papers = []
     archive_index = {}
-    for archive_file in sorted((SITE / "archive").glob("*.json")):
+    for archive_file in sorted((SITE / "archive").glob("*.json"), reverse=True):
         archive = read_json(archive_file)
         year = archive["year"]
         require(isinstance(year, int) and 1900 <= year <= 9999 and str(year) == archive_file.stem
@@ -150,6 +159,8 @@ def load_catalogue():
             require(not any(item["route"] == base for item in papers), f"Duplicate paper {base}")
             if "bank" in entry:
                 record = bank[entry["bank"]]
+                require(record["year"] == year and record["title"] == subject["name"],
+                        f"Archive year or subject differs from the bank for {base}")
                 paper.update(source=record["source"], exam=record["exam"], minutes=record["minutes"],
                              equipment=record["equipment"], date=record["date"])
                 rows = record["questions"]
@@ -158,6 +169,9 @@ def load_catalogue():
                 rows = entry["questions"]
                 guide_prefix = f'{subject["id"]}/{paper_slug}'
             https_url(paper["source"])
+            for field in ("assessmentReport", "assessmentGuide"):
+                if field in paper:
+                    https_url(paper[field])
             paper["questions"] = []
             seen_refs = set()
             for row in rows:
@@ -190,6 +204,28 @@ def load_catalogue():
                         worked = markup(guide["workedMarkdown"], "markdown", f"{key} worked")
                     require(hint and worked, f"Empty guide text for {key}")
                     question["guide"] = {**guide, "hint": hint, "worked": worked}
+                    official_text = official_answers.get(key)
+                    figures = guide.get("officialFigures", {})
+                    if official_text is not None:
+                        require(official_text and paper.get("assessmentReport"),
+                                f"{key}: official solution needs text and an assessment report")
+                        names = set(re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}",
+                                               official_text))
+                        require(names == figures.keys() and not names & question.get(
+                            "transcription", {}).get("figures", {}).keys(),
+                            f"{key}: official solution figures must match their records and have unique names")
+                        figure_dir = (ROOT / record["table"]).parent / "figures"
+                        assets = {}
+                        for name, alt in figures.items():
+                            path = figure_dir / name
+                            require(re.fullmatch(r"[a-z0-9-]+\.png", name) and alt.strip()
+                                    and path.is_file(), f"{key}: invalid official solution figure {name}")
+                            assets[name] = path
+                        answer = markup(official_text, "latex", f"{key} official solution")
+                        question["guide"]["officialSolution"] = render_figures(answer, figures, key)
+                        question["officialAssets"] = assets
+                    else:
+                        require(not figures, f"{key}: official solution figures need an answer")
                 paper["questions"].append(question)
             require(paper["questions"], f"Paper {base} has no questions")
             papers.append(paper)
@@ -228,6 +264,13 @@ def home_href(current):
 
 def source(paper, question=None):
     return paper["source"] + (f'#page={question["open"]}' if question and "open" in question else "")
+
+
+def assessment_links(paper):
+    return [f'<a href="{esc(paper[field])}" target="_blank" rel="noopener">{label}</a>'
+            for field, label in (("assessmentReport", "VCAA external assessment report (Word)"),
+                                 ("assessmentGuide", "VCAA assessment guide (Word)"))
+            if field in paper]
 
 
 def source_pages(question):
@@ -622,7 +665,19 @@ def guide_page(paper, question, latest):
             official.append(f'<a href="{esc(guide[field])}" target="_blank" rel="noopener">{label}</a>')
         else:
             official.append(f"{label} pending")
-    official_status = " · ".join(official)
+    official_status = f'<p class="muted official-status">{" · ".join(official)}</p>'
+    official_section = ""
+    official_nav = ""
+    if "officialSolution" in guide:
+        official_status = ""
+        official_nav = '<a href="#official-solutions">Official solutions</a>'
+        official_section = f'''<section class="guide-card" id="official-solutions"><h2>Official solutions</h2>
+<details><summary>Show VCAA sample answers</summary><div class="details-content worked-content">
+<p>Sample answers adapted from the VCAA external assessment report for this paper.</p>
+{guide["officialSolution"]}
+</div></details>
+<p class="muted official-status">{" · ".join(assessment_links(paper))}</p></section>
+'''
     body = f'''<div class="wrap inner-page">
 {crumbs(route, [*paper_crumbs(paper), (paper["label"], paper["route"]), (ref, None)])}
 <header class="page-intro guide-intro">
@@ -635,7 +690,7 @@ def guide_page(paper, question, latest):
 <div class="guide-sidebar-inner">
 <div class="mode" role="group" aria-label="Study mode"><button type="button" data-mode="practice" aria-pressed="true">Practice</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div>
 <p id="mode-description" class="muted">Reveal hints or worked reasoning when you need them.</p>
-<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a><a href="#activity">Related activity</a></nav>
+<nav aria-label="On this guide"><a href="#question">Question</a><a href="#attempt">Your attempt</a><a href="#hints">Hints</a><a href="#reasoning">Worked solution</a>{official_nav}<a href="#activity">Related activity</a></nav>
 <button class="plain-button" id="reset-attempt" type="button">Reset this attempt</button>
 </div></aside>
 <div class="guide-main">
@@ -652,8 +707,8 @@ def guide_page(paper, question, latest):
 <button class="button secondary" id="reveal-hint" type="button">Reveal first hint</button></section>
 <section class="guide-card" id="reasoning"><h2>Worked solution</h2>
 <details id="worked"><summary>Show worked reasoning</summary><div class="details-content worked-content">{guide["worked"]}</div></details>
-<p class="muted official-status">{official_status}</p></section>
-<section class="guide-card" id="activity"><h2>Related activity</h2>{activity_markup(guide["activity"])}</section>
+{official_status}</section>
+{official_section}<section class="guide-card" id="activity"><h2>Related activity</h2>{activity_markup(guide["activity"])}</section>
 <section class="guide-card completion">
 <div><h2>Practice progress</h2><p id="completion-status" class="muted" role="status">This question is still in progress.</p></div>
 <button class="button secondary" type="button" id="mark-practised" aria-pressed="false">Mark as practised</button>
@@ -684,14 +739,15 @@ def sources_page(papers, indexes, latest):
         rows = []
         for p in papers:
             if p["year"] == year:
-                rows.append(f'<li><a href="{esc(source(p))}" target="_blank" rel="noopener">'
-                            f'{esc(p["subject"]["name"])} · {esc(p["label"])}</a></li>')
+                paper_link = (f'<a href="{esc(source(p))}" target="_blank" rel="noopener">'
+                              f'{esc(p["subject"]["name"])} · {esc(p["label"])}</a>')
+                rows.append(f'<li>{" · ".join([paper_link, *assessment_links(p)])}</li>')
         groups.append(f'<section class="page-section"><h2>{year}</h2><p><a href="{esc(index)}">'
                       f'Official examination listing</a></p><ul class="source-list">{"".join(rows)}</ul></section>')
     body = f'''<div class="wrap inner-page">
 {crumbs(route, [("Sources", None)])}
 <header class="page-intro"><h1>Sources and attribution</h1>
-<p>The Victorian Curriculum and Assessment Authority owns the original exam papers. The study guides provide independent hints, activities and worked solutions.</p></header>
+<p>The Victorian Curriculum and Assessment Authority owns the original exam papers and assessment materials. The study guides provide independent hints, activities and worked solutions.</p></header>
 {"".join(groups)}</div>'''
     return shell(route, "Sources and attribution", body, latest, active="sources")
 
@@ -736,12 +792,16 @@ def build(output):
                 write_page(output, question["route"], guide_page(paper, question, latest))
             elif "prompt" in question:
                 write_page(output, question["route"], question_page(paper, question, latest))
-            if "transcription" in question and question["transcription"]["figures"]:
+            figures = question.get("officialAssets", {}).copy()
+            if "transcription" in question:
                 transcription = question["transcription"]
+                figures.update({name: transcription["path"].parent / "figures" / name
+                                for name in transcription["figures"]})
+            if figures:
                 assets = output / question["route"] / "figures"
                 assets.mkdir(parents=True, exist_ok=True)
-                for name in transcription["figures"]:
-                    shutil.copy2(transcription["path"].parent / "figures" / name, assets / name)
+                for name, path in figures.items():
+                    shutil.copy2(path, assets / name)
     transcribed = sum("prompt" in question for paper in papers for question in paper["questions"])
     print(f"Built {len(papers)} papers, {count_questions(papers)} questions, "
           f"{transcribed} transcriptions and {count_guides(papers)} guides in {output}")

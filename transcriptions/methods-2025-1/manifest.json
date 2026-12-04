@@ -1,0 +1,58 @@
+{
+  "source_sha256": "ff9f37e27e5784e346839040236f210565d6bd7e871f2ec5c51fa5892a1731ad",
+  "questions": {
+    "Q1": {
+      "sha256": "6dbacdcf36df7356f7c0e9a7cd6f96e2c99db4012ad7fc62583ada6d88f44d1a"
+    },
+    "Q2": {
+      "sha256": "f204615ae3c2dc469ab097a08eae621c2d0a4ecb3525c59095ee57371314f6c9"
+    },
+    "Q3": {
+      "sha256": "6c811d0351a03e5583f5ad6f2dfcb083a27e5e1677b594e15e0d4c787715272f",
+      "figures": {
+        "q3-axes.png": {
+          "sha256": "5437b0c05a1b8ee48bd7426e368d6d1487caf32ca6c99c11611fb9c1af4a08c0",
+          "page": 4,
+          "clip": [
+            106,
+            516,
+            409,
+            766
+          ],
+          "alt": "Blank coordinate grid for the cosine sketch. The x-axis is labelled at π/2, π, 3π/2 and 2π, and the y-axis from −2 to 3."
+        }
+      }
+    },
+    "Q4": {
+      "sha256": "333d7974aed6a3f6d9de5d82cd6d34c21de13fded2d75afb9c2bb74606788550"
+    },
+    "Q5": {
+      "sha256": "41d45c6f4120841b191357dd46ec522608aed8038d099bc526507484d4f96a46"
+    },
+    "Q6": {
+      "sha256": "449fe46ed20edc01a9ad0bba7bb1bb883ed5c6b00e6b6aa7fd79587519e556c9"
+    },
+    "Q7": {
+      "sha256": "7c38930a80371e343688939ff4109fdd420988532a6558303635fbf032c234f1",
+      "figures": {
+        "q7-intercepts.png": {
+          "sha256": "cc12362b1a5b68850aeb5abf0a4bb5e4736296b7284380f379db1efb80f71184",
+          "page": 9,
+          "clip": [
+            103,
+            100,
+            514,
+            398
+          ],
+          "alt": "Graph of y = f(x) with three incomplete coordinate labels. The curve touches the x-axis to the left of the origin, crosses it to the right, and crosses the y-axis below the origin."
+        }
+      }
+    },
+    "Q8": {
+      "sha256": "abcf9a0244d6111e591f8ddf872bc896b4fe6a27fba3cda208863a301e25c612"
+    },
+    "Q9": {
+      "sha256": "8b09ea6315bb6168198de99e2bc093699c000f3adfca32a888df4cd613029d70"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "methods-2025-1:Q1": {
+    "focus": "Choose the differentiation rule that matches each expression.",
+    "nextHint": "The constant 5 contributes zero to the derivative. Evaluate the derivative at 8 to get the gradient.",
+    "check": {"prompt": "What is the gradient in part (b)?", "value": 1, "success": "Yes. The derivative at 8 is 3 divided by the square root of 9."},
+    "activity": {"kind": "choice", "title": "Differentiate a related product", "prompt": "Which expression is the derivative of x² sin(x)?", "options": ["2x cos(x)", "2x sin(x) + x² cos(x)", "2x sin(x) − x² cos(x)"], "answer": 1, "reason": "Apply the product rule and differentiate sin(x) to cos(x)."}
+  },
+  "methods-2025-1:Q2": {
+    "focus": "Use an initial value to fix the constant of integration.",
+    "nextHint": "The logarithm comes with a factor of 1/2. Use g(1) = 0 after adding the integration constant.",
+    "check": {"prompt": "What coefficient multiplies logₑ(2x + 3) in the antiderivative?", "value": 0.5, "success": "Yes. The factor 1/2 cancels the 2 introduced by the chain rule."},
+    "activity": {"kind": "choice", "title": "Change the initial value", "prompt": "Keep the same derivative and change g(1) from 0 to 2. How does g change?", "options": ["Shift up 2", "Shift right 2", "Double every value"], "answer": 0, "reason": "Increasing the constant of integration by 2 changes the initial value by 2 while preserving the derivative."}
+  },
+  "methods-2025-1:Q3": {
+    "focus": "Use the range and period of a transformed cosine to identify key points.",
+    "nextHint": "Cosine is −1/2 at 2π/3 and 4π/3 in the first cycle. Include the corresponding angles in the second cycle before halving.",
+    "check": {"prompt": "How many roots should you have on the entire domain in part (b)?", "value": 4, "success": "Yes. Each of the two complete cosine cycles contains two roots."},
+    "activity": {"kind": "choice", "title": "Change the vertical shift", "prompt": "What is the range of 2 cos(2x) − 1 for x from 0 to 2π?", "options": ["[−1, 3]", "[−2, 2]", "[−3, 1]"], "answer": 2, "reason": "The scaled cosine ranges from −2 to 2. Subtract 1 from each endpoint."},
+    "officialFigures": {"q3-official-sketch.png": "VCAA sample sketch of one cosine cycle. It starts at (π/2, −1), peaks at (π, 3), and ends at (3π/2, −1)."}
+  },
+  "methods-2025-1:Q4": {
+    "focus": "Use the total probability and turn the distribution table into weighted sums.",
+    "nextHint": "The total simplifies to 6/k + k/25. Multiply the equation by 25k, which is nonzero because k is positive.",
+    "check": {"prompt": "With k = 15, enter Pr(X > 1) as a fraction or decimal.", "value": 0.3333333333333333, "tolerance": 0.00005, "success": "Yes. Add 15/75 and 2/15 for the two qualifying outcomes."},
+    "activity": {"kind": "choice", "title": "Use the other value of k", "prompt": "If k = 10, what is Pr(X ≤ 1)?", "options": ["2/5", "2/3", "3/5"], "answer": 1, "reason": "Include outcomes 0 and 1. Their probabilities add to 4/10 + 20/75 = 2/3."}
+  },
+  "methods-2025-1:Q5": {
+    "focus": "Use a quadratic in eˣ to locate its roots and the turning point.",
+    "nextHint": "The midpoint of the two roots in the variable t = eˣ gives the vertex in t. Convert the vertex back to x for the inverse domain.",
+    "check": {"prompt": "What is the value of eˣ at the minimum?", "value": 4, "success": "Yes. The quadratic in eˣ has its vertex halfway between 1 and 7."},
+    "activity": {"kind": "choice", "title": "Use the increasing branch", "prompt": "Which interval starts at the minimum and gives a one-to-one increasing branch of g?", "options": ["(−∞, logₑ(4)]", "[0, ∞)", "[logₑ(4), ∞)"], "answer": 2, "reason": "The exponential is increasing and the quadratic increases for t ≥ 4, so the increasing branch starts at x = logₑ(4)."}
+  },
+  "methods-2025-1:Q6": {
+    "focus": "Identify the outcomes in a binomial tail and simplify using powers of two.",
+    "nextHint": "For five successes, choose one of six positions for the failure. Use a shared denominator of 4⁶ for the two terms.",
+    "check": {"prompt": "What exponent b is needed in part (b) when the numerator is odd?", "value": 12, "success": "Yes. Both terms have denominator 4⁶ = 2¹², and the combined numerator is odd."},
+    "activity": {"kind": "choice", "title": "Switch successes and failures", "prompt": "If the success probability changes to 3/4 with six trials, what happens to the variance?", "options": ["It stays the same", "It triples", "It is divided by three"], "answer": 0, "reason": "Changing p from 1/4 to 3/4 switches the factors p and 1 − p in the variance."}
+  },
+  "methods-2025-1:Q7": {
+    "focus": "Read intercepts, local shape and signs from polynomial factors.",
+    "nextHint": "The factor x + 2 occurs twice in f and gains another power in the product. Test signs on both sides of each distinct root.",
+    "check": {"prompt": "What is the x-coordinate of the stationary point of inflection in part (d)(i)?", "value": -2, "success": "Yes. The product has a triple root at −2."},
+    "activity": {"kind": "choice", "title": "Change the root multiplicity", "prompt": "For y = (x + 2)⁴(x − 5), what does the curve do at x = −2?", "options": ["Cross the axis with nonzero gradient", "Cross with a horizontal tangent", "Touch the axis and stay on the same side locally"], "answer": 2, "reason": "The fourth power has even multiplicity and the other factor is negative near −2."}
+  },
+  "methods-2025-1:Q8": {
+    "focus": "Use density areas and linearity of integration.",
+    "nextHint": "The upper-tail triangle has base 4/3 − k and height f(k). Both factors contain 4 − 3k.",
+    "check": {"prompt": "What is the total area under f on [0, 4/3]?", "value": 1, "success": "Yes. The full support of a probability density contains total probability 1."},
+    "activity": {"kind": "choice", "title": "Double the density height", "prompt": "If h(x) = 2f(x) on [0, 4/3], what is the area under h on that interval?", "options": ["1/2", "1", "2"], "answer": 2, "reason": "Doubling each height doubles the total area while the width stays fixed."}
+  },
+  "methods-2025-1:Q9": {
+    "focus": "Count intersections between a quadratic and two horizontal lines.",
+    "nextHint": "When w is positive, the line y = w always intersects twice. For exactly three solutions, place y = −w at the quadratic's minimum.",
+    "check": {"prompt": "Which x-coordinate must be excluded from each solution set?", "value": 1, "success": "Yes. The denominator of f is zero at 1."},
+    "activity": {"kind": "choice", "title": "Count the intersections at w = 1", "prompt": "For w = 1, how many distinct solutions does f(x) = g(x) have?", "options": ["One", "Two", "Four"], "answer": 1, "reason": "The quadratic becomes (x − 1)², which meets y = 1 at x = 0 and x = 2. It cannot meet y = −1."}
+  }
+}
